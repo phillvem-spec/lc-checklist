@@ -1,4 +1,4 @@
-const CACHE_NAME = "lc-checklist-pwa-v8";
+const CACHE_NAME = "lc-checklist-pwa-v9";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

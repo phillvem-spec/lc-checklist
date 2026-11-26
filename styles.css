@@ -578,6 +578,63 @@ input:focus, select:focus, textarea:focus {
   background: #ffffff;
 }
 
+.mode-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.mode-choice-btn {
+  padding: 15px 16px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.mode-choice-btn:hover {
+  border-color: var(--accent);
+  background: #f0f9ff;
+}
+
+.mode-choice-btn.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.existing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.existing-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: start;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.existing-item-btn:hover {
+  border-color: var(--accent);
+  background: #f8fafc;
+}
+
 .toast {
   position: fixed;
   bottom: 20px;

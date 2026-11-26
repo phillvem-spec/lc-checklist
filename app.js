@@ -18,6 +18,7 @@
     lang: localStorage.getItem(STORAGE_LANG) || "en",
     activeTab: "create",
     createStage: "add", // "add" (Steps 1-2) | "edit" (Step 3 Draft Editor)
+    createMode: null, // null | "create" | "existing"
     presets: [],
     savedChecklists: [],
     alerts: { gmPhone: "", tgToken: "", tgChat: "" },
@@ -85,6 +86,18 @@
     const step3Panel = $("#step3Panel");
     if (addPanel) addPanel.classList.toggle("hidden", isEdit);
     if (step3Panel) step3Panel.classList.toggle("hidden", !isEdit);
+
+    const btnCreate = $("#btnModeCreate");
+    const btnExisting = $("#btnModeExisting");
+    if (btnCreate) btnCreate.classList.toggle("active", state.createMode === "create");
+    if (btnExisting) btnExisting.classList.toggle("active", state.createMode === "existing");
+
+    $("#createDetailsWrap")?.classList.toggle("hidden", state.createMode !== "create");
+    $("#existingPanel")?.classList.toggle("hidden", state.createMode !== "existing");
+
+    if (state.createMode === "existing") {
+      renderExistingList();
+    }
   }
 
   function applyLang() {
@@ -138,11 +151,13 @@
         state.checklist.restaurant = val;
       }
       persistActive();
+      if (state.createMode === "existing") renderExistingList();
     });
 
     $("#inpCustomRestaurant").addEventListener("input", () => {
       state.checklist.restaurant = $("#inpCustomRestaurant").value.trim() || "Restaurant";
       persistActive();
+      if (state.createMode === "existing") renderExistingList();
     });
 
     $("#selStation").addEventListener("change", () => {
@@ -444,25 +459,85 @@
     return Array.from(set);
   }
 
-  // ==================== SAVE DRAFTS & LOAD PRESETS ====================
+  // ==================== SAVE DRAFTS & LOAD EXISTING ====================
+  function renderExistingList() {
+    const container = $("#existingList");
+    if (!container) return;
+    const restName = state.checklist.restaurant || "Le Garage El Gouna";
+    const savedForRest = state.savedChecklists.filter((c) => c.restaurant === restName);
+    const presetsForRest = state.presets.filter((p) => p.restaurant === restName);
+
+    if (!savedForRest.length && !presetsForRest.length) {
+      container.innerHTML = `<p style="color:var(--muted);font-size:13px;margin:0;">${escapeHtml(t("noExistingHint"))}</p>`;
+      return;
+    }
+
+    const savedHtml = savedForRest
+      .map((c) => {
+        const isReady = c.status === "ready";
+        const badge = isReady ? t("badgeReady") : t("badgeDraft");
+        return `
+          <button type="button" class="existing-item-btn" data-open-saved="${escapeHtml(c.id)}">
+            <span>
+              <span class="status-pill ${isReady ? "ready" : "draft"}" style="margin-inline-end:6px;">${escapeHtml(badge)}</span>
+              <strong>${escapeHtml(c.station)}</strong> · ${escapeHtml(c.shiftType)} (${c.steps.length})
+            </span>
+            <span style="color:var(--accent);font-weight:800;">→</span>
+          </button>`;
+      })
+      .join("");
+
+    const presetHtml = presetsForRest
+      .map(
+        (p) => `
+          <button type="button" class="existing-item-btn" data-open-preset="${escapeHtml(p.id)}">
+            <span>
+              <strong>${escapeHtml(p.department)}</strong> · ${escapeHtml(p.shiftType)} (${p.itemCount})
+            </span>
+            <span style="color:var(--accent);font-weight:800;">→</span>
+          </button>`
+      )
+      .join("");
+
+    container.innerHTML = savedHtml + presetHtml;
+
+    container.querySelectorAll("[data-open-saved]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = state.savedChecklists.find((x) => x.id === btn.dataset.openSaved);
+        if (!found) return;
+        state.checklist = JSON.parse(JSON.stringify(found));
+        state.walkRestaurant = found.restaurant;
+        state.walk.items = {};
+        state.walk.signatureDataUrl = "";
+        state.createStage = "edit";
+        syncFormFromChecklist();
+        syncCreateStage();
+        renderSavedDropdowns();
+        persistActive();
+        renderDraftList();
+      });
+    });
+
+    container.querySelectorAll("[data-open-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = state.presets.find((x) => x.id === btn.dataset.openPreset);
+        if (!p) return;
+        state.checklist = convertPresetToSimpleChecklist(p);
+        state.walkRestaurant = p.restaurant;
+        state.walk.items = {};
+        state.walk.signatureDataUrl = "";
+        state.createStage = "edit";
+        syncFormFromChecklist();
+        syncCreateStage();
+        renderSavedDropdowns();
+        persistActive();
+        renderDraftList();
+      });
+    });
+  }
+
   function renderSavedDropdowns() {
-    const savedSel = $("#savedSelect");
-    const savedOpts = [`<option value="">${escapeHtml(t("draftSelectPh"))}</option>`];
-    state.savedChecklists.forEach((c) => {
-      const badge = c.status === "ready" ? t("badgeReady") : t("badgeDraft");
-      savedOpts.push(
-        `<option value="${escapeHtml(c.id)}">[${escapeHtml(badge)}] ${escapeHtml(c.restaurant)} — ${escapeHtml(c.station)} (${escapeHtml(c.shiftType)}, ${c.steps.length})</option>`
-      );
-    });
-    savedSel.innerHTML = savedOpts.join("");
-
-    const presetSel = $("#presetSelect");
-    const presetOpts = [`<option value="">${escapeHtml(t("presetSelectPh"))}</option>`];
-    state.presets.forEach((p) => {
-      presetOpts.push(`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${p.itemCount})</option>`);
-    });
-    presetSel.innerHTML = presetOpts.join("");
-
+    renderExistingList();
     renderWalkSelectors();
   }
 
@@ -1180,41 +1255,24 @@
       });
     });
 
-    // Saved / Preset dropdowns (with restaurant password protection)
-    $("#savedSelect").addEventListener("change", () => {
-      const id = $("#savedSelect").value;
-      const found = state.savedChecklists.find((x) => x.id === id);
-      if (!found) return;
-      requireRestaurantAccess(found.restaurant, () => {
-        state.checklist = JSON.parse(JSON.stringify(found));
-        state.walkRestaurant = found.restaurant;
+    // Step 1 Mode selection: Create new checklist vs Open existing for selected restaurant
+    $("#btnModeCreate").addEventListener("click", () => {
+      if (!state.checklist.id || !String(state.checklist.id).startsWith("draft_") || state.checklist.status === "ready") {
+        state.checklist.id = "draft_" + Date.now().toString(36);
+        state.checklist.status = "draft";
+        state.checklist.steps = [];
         state.walk.items = {};
         state.walk.signatureDataUrl = "";
-        state.createStage = "edit";
-        syncFormFromChecklist();
-        syncCreateStage();
-        renderSavedDropdowns();
-        persistActive();
-        renderDraftList();
-      });
+      }
+      state.createMode = "create";
+      syncFormFromChecklist();
+      syncCreateStage();
+      persistActive();
     });
 
-    $("#presetSelect").addEventListener("change", () => {
-      const id = $("#presetSelect").value;
-      const p = state.presets.find((x) => x.id === id);
-      if (!p) return;
-      requireRestaurantAccess(p.restaurant, () => {
-        state.checklist = convertPresetToSimpleChecklist(p);
-        state.walkRestaurant = p.restaurant;
-        state.walk.items = {};
-        state.walk.signatureDataUrl = "";
-        state.createStage = "edit";
-        syncFormFromChecklist();
-        syncCreateStage();
-        renderSavedDropdowns();
-        persistActive();
-        renderDraftList();
-      });
+    $("#btnModeExisting").addEventListener("click", () => {
+      state.createMode = "existing";
+      syncCreateStage();
     });
 
     // Tablet Walk Restaurant & Station selectors
@@ -1225,21 +1283,6 @@
 
     $("#walkStationSelect").addEventListener("change", () => {
       loadWalkStationByKey($("#walkStationSelect").value, true);
-    });
-
-    $("#btnNewChecklist").addEventListener("click", () => {
-      state.checklist.id = "draft_" + Date.now().toString(36);
-      state.checklist.status = "draft";
-      state.checklist.steps = [];
-      state.walk.items = {};
-      state.queuePhotos = [];
-      if ($("#rawInstructions")) $("#rawInstructions").value = "";
-      state.createStage = "add";
-      syncFormFromChecklist();
-      syncCreateStage();
-      renderQueue();
-      persistActive();
-      renderDraftList();
     });
 
     // Dropzone & Photo picker
@@ -1273,6 +1316,7 @@
     $("#btnCreateDraft").addEventListener("click", createDraftFromInputs);
     $("#btnBackToAdd").addEventListener("click", () => {
       state.createStage = "add";
+      if (!state.createMode) state.createMode = "existing";
       syncCreateStage();
       renderQueue();
     });

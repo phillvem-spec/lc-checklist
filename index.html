@@ -38,23 +38,11 @@
   <main class="container">
     <!-- ==================== TAB 1: CREATE & DRAFTS ==================== -->
     <section id="viewCreate">
-      <!-- Saved Drafts & Templates Bar -->
-      <div class="panel">
-        <div class="row-flex" style="justify-content: space-between; margin-bottom: 8px;">
-          <h2 class="panel-title" style="margin: 0;" data-i18n="savedBarTitle">Saved Drafts & Ready Checklists</h2>
-          <button class="btn btn-sm" id="btnNewChecklist" data-i18n="btnNewChecklist">+ New Checklist</button>
-        </div>
-        <div class="row-flex">
-          <select id="savedSelect" style="flex: 1.3; min-width: 220px;"></select>
-          <select id="presetSelect" style="flex: 1.3; min-width: 220px;"></select>
-        </div>
-      </div>
-
       <div id="addStagePanel">
-        <!-- Step 1: Simple Setup -->
+        <!-- Step 1: Choose Restaurant + Create vs Open Existing -->
         <div class="panel">
-          <h2 class="panel-title" data-i18n="step1Title">1. Choose Restaurant & Station</h2>
-          <div class="form-grid">
+          <h2 class="panel-title" data-i18n="step1Title">1. Choose Restaurant</h2>
+          <div class="form-grid" style="margin-bottom: 14px;">
             <div class="field">
               <label data-i18n="lblRestaurant">Restaurant</label>
               <select id="selRestaurant">
@@ -69,63 +57,84 @@
               <label data-i18n="lblCustomRestaurant">Restaurant Name</label>
               <input type="text" id="inpCustomRestaurant" placeholder="Restaurant Name" />
             </div>
-            <div class="field">
-              <label data-i18n="lblStation">Station / Area</label>
-              <select id="selStation">
-                <option value="Kitchen">Kitchen</option>
-                <option value="Bar">Bar</option>
-                <option value="FOH / Dining Hall">FOH / Dining Hall</option>
-                <option value="Housekeeping">Housekeeping</option>
-              </select>
-            </div>
-            <div class="field">
-              <label data-i18n="lblShift">Shift</label>
-              <select id="selShift">
-                <option value="Opening">Opening</option>
-                <option value="Closing">Closing</option>
-                <option value="Deep Clean">Deep Clean</option>
-              </select>
-            </div>
-            <div class="field">
-              <label data-i18n="lblChecklistLang">Checklist Language</label>
-              <select id="selChecklistLang">
-                <option value="en">English</option>
-                <option value="ar">Arabic (العربية)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label data-i18n="lblPreparedBy">Prepared By</label>
-              <input type="text" id="inpPreparedBy" data-i18n-ph="phPreparedBy" placeholder="Your name" />
-            </div>
+          </div>
+
+          <div style="font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 8px;" data-i18n="lblActionChoice">What would you like to do for this restaurant?</div>
+          <div class="mode-choice-grid">
+            <button type="button" class="mode-choice-btn" id="btnModeCreate" data-i18n="btnModeCreate">+ Create a Checklist</button>
+            <button type="button" class="mode-choice-btn" id="btnModeExisting" data-i18n="btnModeExisting">Open Existing Checklist</button>
           </div>
         </div>
 
-        <!-- Step 2: Add Pictures & Instructions -->
-        <div class="panel">
-          <h2 class="panel-title" data-i18n="step2Title">2. Add Your Pictures & Instructions</h2>
-          <div id="dropzone" class="dropzone">
-            <strong style="font-size: 14px;" data-i18n="dropTitle">Tap here or drop your pictures</strong>
-            <p style="margin: 4px 0 10px; font-size: 12px; color: var(--muted);" data-i18n="dropSub">JPG, PNG, HEIC supported · Missing photos can be added later in your Draft</p>
-            <input type="file" id="fileInput" multiple accept="image/*,.heic,.HEIC" class="hidden" />
-            <button type="button" class="btn btn-dark" id="btnPickPhotos" data-i18n="btnPickPhotos">Add Your Pictures</button>
-          </div>
+        <!-- Existing Checklists for Chosen Restaurant -->
+        <div id="existingPanel" class="panel hidden">
+          <h2 class="panel-title" data-i18n="existingTitle">Existing Checklists for This Restaurant</h2>
+          <div id="existingList" class="existing-list"></div>
+        </div>
 
-          <div id="queueThumbs" class="queue-thumbs hidden"></div>
-          <div id="addedLogBox" class="added-log-box hidden">
-            <div class="row-flex" style="justify-content: space-between; margin-bottom: 6px;">
-              <strong style="font-size: 12px; color: #065f46;" data-i18n="addedLogTitle">Added to queue (click Next when ready)</strong>
-              <button type="button" class="btn btn-sm hidden" id="btnClearQueue" data-i18n="btnClearQueue">Clear</button>
+        <!-- Create Mode: Details + Add Pictures -->
+        <div id="createDetailsWrap" class="hidden">
+          <div class="panel">
+            <h2 class="panel-title" data-i18n="createDetailsTitle">Checklist Details</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label data-i18n="lblStation">Station / Area</label>
+                <select id="selStation">
+                  <option value="Kitchen">Kitchen</option>
+                  <option value="Bar">Bar</option>
+                  <option value="FOH / Dining Hall">FOH / Dining Hall</option>
+                  <option value="Housekeeping">Housekeeping</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-i18n="lblShift">Shift</label>
+                <select id="selShift">
+                  <option value="Opening">Opening</option>
+                  <option value="Closing">Closing</option>
+                  <option value="Deep Clean">Deep Clean</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-i18n="lblChecklistLang">Checklist Language</label>
+                <select id="selChecklistLang">
+                  <option value="en">English</option>
+                  <option value="ar">Arabic (العربية)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-i18n="lblPreparedBy">Prepared By</label>
+                <input type="text" id="inpPreparedBy" data-i18n-ph="phPreparedBy" placeholder="Your name" />
+              </div>
             </div>
-            <div id="addedLogList" class="added-log-list"></div>
           </div>
 
-          <div class="field" style="margin-top: 12px;">
-            <label data-i18n="lblInstructions">Add Instructions (one line per step — optional)</label>
-            <textarea id="rawInstructions" rows="4" data-i18n-ph="phInstructions" placeholder="Example..."></textarea>
-          </div>
+          <!-- Step 2: Add Pictures & Instructions -->
+          <div class="panel">
+            <h2 class="panel-title" data-i18n="step2Title">2. Add Your Pictures & Instructions</h2>
+            <div id="dropzone" class="dropzone">
+              <strong style="font-size: 14px;" data-i18n="dropTitle">Tap here or drop your pictures</strong>
+              <p style="margin: 4px 0 10px; font-size: 12px; color: var(--muted);" data-i18n="dropSub">JPG, PNG, HEIC supported · Missing photos can be added later in your Draft</p>
+              <input type="file" id="fileInput" multiple accept="image/*,.heic,.HEIC" class="hidden" />
+              <button type="button" class="btn btn-dark" id="btnPickPhotos" data-i18n="btnPickPhotos">Add Your Pictures</button>
+            </div>
 
-          <div style="margin-top: 12px;">
-            <button type="button" class="btn btn-primary btn-lg" id="btnCreateDraft" data-i18n="btnCreateDraft">Next → Edit Draft</button>
+            <div id="queueThumbs" class="queue-thumbs hidden"></div>
+            <div id="addedLogBox" class="added-log-box hidden">
+              <div class="row-flex" style="justify-content: space-between; margin-bottom: 6px;">
+                <strong style="font-size: 12px; color: #065f46;" data-i18n="addedLogTitle">Added to queue (click Next when ready)</strong>
+                <button type="button" class="btn btn-sm hidden" id="btnClearQueue" data-i18n="btnClearQueue">Clear</button>
+              </div>
+              <div id="addedLogList" class="added-log-list"></div>
+            </div>
+
+            <div class="field" style="margin-top: 12px;">
+              <label data-i18n="lblInstructions">Add Instructions (one line per step — optional)</label>
+              <textarea id="rawInstructions" rows="4" data-i18n-ph="phInstructions" placeholder="Example..."></textarea>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <button type="button" class="btn btn-primary btn-lg" id="btnCreateDraft" data-i18n="btnCreateDraft">Next → Edit Draft</button>
+            </div>
           </div>
         </div>
       </div>
