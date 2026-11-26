@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>L&C Checklist — Simple Restaurant Checklists</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <img src="./icon.svg" alt="L&C Checklist" />
+      <div>
+        <div class="brand-title" data-i18n="appName">L&C Checklist</div>
+        <div class="brand-sub" data-i18n="appSub">Simple Restaurant Checklists</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="create" data-i18n="tabCreate">Create & Drafts</button>
+      <button class="nav-tab" data-tab="walk" data-i18n="tabWalk">Tablet Walk</button>
+      <button class="nav-tab" data-tab="print" data-i18n="tabPrint">Print / PDF</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+      </div>
+      <button class="btn btn-sm" id="btnOpenAlerts" data-i18n="btnAlerts">GM Alerts</button>
+      <button class="btn btn-primary btn-sm hidden" id="btnInstallPwa" data-i18n="btnInstall">Install App</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: CREATE & DRAFTS ==================== -->
+    <section id="viewCreate">
+      <!-- Saved Drafts & Templates Bar -->
+      <div class="panel">
+        <div class="row-flex" style="justify-content: space-between; margin-bottom: 8px;">
+          <h2 class="panel-title" style="margin: 0;" data-i18n="savedBarTitle">Saved Drafts & Ready Checklists</h2>
+          <button class="btn btn-sm" id="btnNewChecklist" data-i18n="btnNewChecklist">+ New Checklist</button>
+        </div>
+        <div class="row-flex">
+          <select id="savedSelect" style="flex: 1.3; min-width: 220px;"></select>
+          <select id="presetSelect" style="flex: 1.3; min-width: 220px;"></select>
+        </div>
+      </div>
+
+      <div id="addStagePanel">
+        <!-- Step 1: Simple Setup -->
+        <div class="panel">
+          <h2 class="panel-title" data-i18n="step1Title">1. Choose Restaurant & Station</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label data-i18n="lblRestaurant">Restaurant</label>
+              <select id="selRestaurant">
+                <option value="Le Garage El Gouna">Le Garage El Gouna</option>
+                <option value="Le Garage Cairo">Le Garage Cairo</option>
+                <option value="BOHO Cafe & Restaurant">BOHO Cafe & Restaurant</option>
+                <option value="Saigon Restaurant & Bar">Saigon Restaurant & Bar</option>
+                <option value="__other__" data-i18n="optOtherRestaurant">Other (type name)...</option>
+              </select>
+            </div>
+            <div class="field hidden" id="customRestaurantWrap">
+              <label data-i18n="lblCustomRestaurant">Restaurant Name</label>
+              <input type="text" id="inpCustomRestaurant" placeholder="Restaurant Name" />
+            </div>
+            <div class="field">
+              <label data-i18n="lblStation">Station / Area</label>
+              <select id="selStation">
+                <option value="Kitchen">Kitchen</option>
+                <option value="Bar">Bar</option>
+                <option value="FOH / Dining Hall">FOH / Dining Hall</option>
+                <option value="Housekeeping">Housekeeping</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="lblShift">Shift</label>
+              <select id="selShift">
+                <option value="Opening">Opening</option>
+                <option value="Closing">Closing</option>
+                <option value="Deep Clean">Deep Clean</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="lblChecklistLang">Checklist Language</label>
+              <select id="selChecklistLang">
+                <option value="en">English</option>
+                <option value="ar">Arabic (العربية)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="lblPreparedBy">Prepared By</label>
+              <input type="text" id="inpPreparedBy" data-i18n-ph="phPreparedBy" placeholder="Your name" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Add Pictures & Instructions -->
+        <div class="panel">
+          <h2 class="panel-title" data-i18n="step2Title">2. Add Your Pictures & Instructions</h2>
+          <div id="dropzone" class="dropzone">
+            <strong style="font-size: 14px;" data-i18n="dropTitle">Tap here or drop your pictures</strong>
+            <p style="margin: 4px 0 10px; font-size: 12px; color: var(--muted);" data-i18n="dropSub">JPG, PNG, HEIC supported · Missing photos can be added later in your Draft</p>
+            <input type="file" id="fileInput" multiple accept="image/*,.heic,.HEIC" class="hidden" />
+            <button type="button" class="btn btn-dark" id="btnPickPhotos" data-i18n="btnPickPhotos">Add Your Pictures</button>
+          </div>
+
+          <div id="queueThumbs" class="queue-thumbs hidden"></div>
+          <div id="addedLogBox" class="added-log-box hidden">
+            <div class="row-flex" style="justify-content: space-between; margin-bottom: 6px;">
+              <strong style="font-size: 12px; color: #065f46;" data-i18n="addedLogTitle">Added to queue (click Next when ready)</strong>
+              <button type="button" class="btn btn-sm hidden" id="btnClearQueue" data-i18n="btnClearQueue">Clear</button>
+            </div>
+            <div id="addedLogList" class="added-log-list"></div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label data-i18n="lblInstructions">Add Instructions (one line per step — optional)</label>
+            <textarea id="rawInstructions" rows="4" data-i18n-ph="phInstructions" placeholder="Example..."></textarea>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <button type="button" class="btn btn-primary btn-lg" id="btnCreateDraft" data-i18n="btnCreateDraft">Next → Edit Draft</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Draft Editor (revealed after clicking Next or opening a Draft) -->
+      <div id="step3Panel" class="panel hidden">
+        <div class="row-flex" style="justify-content: space-between; margin-bottom: 12px;">
+          <div class="row-flex">
+            <button type="button" class="btn btn-sm" id="btnBackToAdd" data-i18n="btnBackToAdd">← Back / Add More</button>
+            <h2 class="panel-title" style="margin: 0;" data-i18n="draftTitle">3. Edit Draft (Fix, Add Missing Photos & Save)</h2>
+            <span id="draftStatusBadge" class="status-pill draft">DRAFT</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnAddEmptyRow" data-i18n="btnAddEmptyRow">+ Add Step Without Photo</button>
+        </div>
+
+        <div id="draftList" class="builder-list"></div>
+
+        <div class="row-flex" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); justify-content: flex-end;">
+          <button type="button" class="btn btn-dark" id="btnSaveDraft" data-i18n="btnSaveDraft">Save Draft</button>
+          <button type="button" class="btn btn-ok" id="btnMarkReady" data-i18n="btnMarkReady">Save as Ready & Open Walk →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TABLET WALK ==================== -->
+    <section id="viewWalk" class="hidden">
+      <div class="walk-sticky">
+        <div>
+          <div style="font-size: 16px; font-weight: 800;" id="walkTitleDisplay">Checklist Walk</div>
+          <div style="font-size: 12px; color: #94a3b8;" id="walkMetaDisplay"></div>
+        </div>
+        <div class="stats-pills">
+          <div class="stat-pill ok"><span data-i18n="statOk">OK</span>: <span id="statOk">0</span></div>
+          <div class="stat-pill bad"><span data-i18n="statIssues">Not Done</span>: <span id="statIssues">0</span></div>
+          <div class="stat-pill"><span data-i18n="statLeft">Left</span>: <span id="statLeft">0</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="form-grid" style="align-items: end;">
+          <div class="field">
+            <label data-i18n="walkSelectRestaurant">Restaurant</label>
+            <select id="walkRestaurantSelect"></select>
+          </div>
+          <div class="field" id="walkStationField">
+            <label data-i18n="walkSelectStation">Station / Checklist</label>
+            <select id="walkStationSelect"></select>
+          </div>
+          <div class="field" id="walkTopInspectorField">
+            <label data-i18n="lblInspector">Checked By (Manager)</label>
+            <input type="text" id="walkInspector" data-i18n-ph="phInspector" placeholder="Manager name" />
+          </div>
+        </div>
+      </div>
+
+      <div id="walkCards"></div>
+
+      <!-- Bottom Sign-Off & Save at the end of the checklist -->
+      <div id="walkFooterPanel" class="panel hidden" style="margin-top: 14px; border: 2px solid #cbd5e1;">
+        <h2 class="panel-title" data-i18n="signOffHeading">Final Sign-Off & Save</h2>
+        <div class="form-grid" style="margin-bottom: 12px;">
+          <div class="field">
+            <label data-i18n="lblInspector">Checked By (Manager)</label>
+            <input type="text" id="walkInspectorBottom" data-i18n-ph="phInspector" placeholder="Manager name" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 12px;">
+          <div class="row-flex" style="justify-content: space-between; margin-bottom: 4px;">
+            <label style="margin: 0;" data-i18n="lblSignature">Manager Signature (sign inside the box)</label>
+            <button type="button" class="btn btn-sm" id="btnClearSig" data-i18n="btnClearSig">Clear Signature</button>
+          </div>
+          <div class="sig-pad-wrap">
+            <canvas id="walkSignatureCanvas" width="560" height="140"></canvas>
+          </div>
+        </div>
+        <div class="row-flex" style="justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border);">
+          <button type="button" class="btn" id="btnResetWalk" data-i18n="btnResetWalk">Reset</button>
+          <button type="button" class="btn btn-ok btn-lg" id="btnSaveWalk" data-i18n="btnSaveWalk">Save & View Report →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PRINT / PDF ==================== -->
+    <section id="viewPrint" class="hidden">
+      <div class="panel no-print">
+        <div class="row-flex" style="justify-content: space-between;">
+          <h2 class="panel-title" style="margin: 0;" data-i18n="printTitle">Print / Save as PDF</h2>
+          <div class="row-flex">
+            <label class="checkbox-lbl">
+              <input type="checkbox" id="chkIncludeWalk" checked />
+              <span data-i18n="chkIncludeWalk">Show Tablet Walk Results & Issue Photos</span>
+            </label>
+            <button type="button" class="btn" id="btnSendReportWa" data-i18n="btnSendReportWa">Send via WhatsApp</button>
+            <button type="button" class="btn btn-dark" id="btnSendReportTg" data-i18n="btnSendReportTg">Send to GM Telegram</button>
+            <button type="button" class="btn" id="btnShareReport" data-i18n="btnShareReport">Share Report</button>
+            <button type="button" class="btn" id="btnDownloadHtml" data-i18n="btnDownloadHtml">Download HTML</button>
+            <button type="button" class="btn btn-primary" id="btnPrintPdf" data-i18n="btnPrintPdf">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="printSheet" class="print-sheet-wrapper"></div>
+    </section>
+  </main>
+
+  <!-- ==================== ALERTS MODAL ==================== -->
+  <div id="alertsModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-height: 90vh; overflow-y: auto;">
+      <div class="row-flex" style="justify-content: space-between; margin-bottom: 14px;">
+        <h3 style="margin: 0;" data-i18n="btnAlerts">GM Alerts</h3>
+        <button class="btn btn-sm" id="btnCloseAlerts" data-i18n="btnClose">Close</button>
+      </div>
+      <div class="field" style="margin-bottom: 12px;">
+        <label data-i18n="lblGmPhone">GM / Owner WhatsApp Number (with country code)</label>
+        <input type="text" id="setGmPhone" placeholder="2010XXXXXXXX" />
+      </div>
+      <div class="field" style="margin-bottom: 12px;">
+        <label data-i18n="lblTgToken">Telegram Bot Token (optional auto-send with photo)</label>
+        <input type="password" id="setTgToken" placeholder="123456:ABC..." />
+      </div>
+      <div class="field" style="margin-bottom: 14px;">
+        <label data-i18n="lblTgChat">GM / Owner Telegram Chat ID</label>
+        <input type="text" id="setTgChat" placeholder="123456789 or -100..." />
+      </div>
+      <div class="row-flex" style="justify-content: flex-end;">
+        <button class="btn btn-primary" id="btnSaveAlerts" data-i18n="btnSaveAlerts">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom lightbox -->
+  <div id="photoLightbox" class="modal-backdrop hidden" onclick="this.classList.add('hidden')">
+    <img id="lightboxImg" src="" style="max-width: 92vw; max-height: 90vh; border-radius: 10px;" />
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

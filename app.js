@@ -1,0 +1,1432 @@
+(() => {
+  "use strict";
+
+  const STORAGE_ALERTS = "opscheck_alerts_v2";
+  const STORAGE_SAVED = "opscheck_saved_v2";
+  const STORAGE_ACTIVE = "opscheck_active_v2";
+  const STORAGE_LANG = "opscheck_ui_lang_v2";
+  const STORAGE_UNLOCKED = "lnc_unlocked_restaurants_v1";
+
+  const KNOWN_RESTAURANTS = [
+    "Le Garage El Gouna",
+    "Le Garage Cairo",
+    "BOHO Cafe & Restaurant",
+    "Saigon Restaurant & Bar",
+  ];
+
+  const state = {
+    lang: localStorage.getItem(STORAGE_LANG) || "en",
+    activeTab: "create",
+    createStage: "add", // "add" (Steps 1-2) | "edit" (Step 3 Draft Editor)
+    presets: [],
+    savedChecklists: [],
+    alerts: { gmPhone: "", tgToken: "", tgChat: "" },
+    unlockedRestaurants: {}, // { [restaurantName]: true }
+    walkRestaurant: "Le Garage El Gouna",
+    pendingUnlock: null, // { restaurant, onSuccess }
+    queuePhotos: [], // [{ id, name, dataUrl }]
+    checklist: {
+      id: "draft_" + Date.now().toString(36),
+      status: "draft", // "draft" | "ready"
+      restaurant: "Le Garage El Gouna",
+      station: "Housekeeping",
+      shiftType: "Opening",
+      outputLang: "en",
+      preparedBy: "",
+      steps: [], // [{ num, title, rule, photoUrl, needsTemp }]
+    },
+    walk: {
+      inspector: "",
+      signatureDataUrl: "",
+      items: {}, // { [stepIdx]: { status: 'ok'|'issue'|'', temp: '', note: '', issuePhoto: '' } }
+    },
+    deferredInstallPrompt: null,
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function t(key) {
+    return (window.I18N[state.lang] && window.I18N[state.lang][key]) || window.I18N.en[key] || key;
+  }
+
+  function showToast(msg, isError = false) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.style.background = isError ? "#b91c1c" : "#0f172a";
+    el.classList.remove("hidden");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function persistActive() {
+    try {
+      localStorage.setItem(STORAGE_ACTIVE, JSON.stringify({ checklist: state.checklist, walk: state.walk }));
+    } catch (_) {}
+  }
+
+  function renumberSteps() {
+    state.checklist.steps.forEach((s, idx) => {
+      s.num = String(idx + 1).padStart(2, "0");
+    });
+  }
+
+  function syncCreateStage() {
+    const isEdit = state.createStage === "edit";
+    const addPanel = $("#addStagePanel");
+    const step3Panel = $("#step3Panel");
+    if (addPanel) addPanel.classList.toggle("hidden", isEdit);
+    if (step3Panel) step3Panel.classList.toggle("hidden", !isEdit);
+  }
+
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+    $$("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    $$("[data-i18n-ph]").forEach((el) => {
+      el.placeholder = t(el.getAttribute("data-i18n-ph"));
+    });
+    syncFormFromChecklist();
+    syncCreateStage();
+    renderQueue();
+    renderSavedDropdowns();
+    renderDraftList();
+    if (state.activeTab === "walk") renderWalkCards();
+    if (state.activeTab === "print") renderPrintSheet();
+  }
+
+  function syncFormFromChecklist() {
+    const c = state.checklist;
+    const isKnown = KNOWN_RESTAURANTS.includes(c.restaurant);
+    $("#selRestaurant").value = isKnown ? c.restaurant : "__other__";
+    $("#customRestaurantWrap").classList.toggle("hidden", isKnown);
+    $("#inpCustomRestaurant").value = isKnown ? "" : (c.restaurant || "");
+
+    $("#selStation").value = c.station || "Kitchen";
+    $("#selShift").value = c.shiftType || "Opening";
+    $("#selChecklistLang").value = c.outputLang || "en";
+    $("#inpPreparedBy").value = c.preparedBy || "";
+
+    const badge = $("#draftStatusBadge");
+    const isReady = c.status === "ready";
+    badge.className = `status-pill ${isReady ? "ready" : "draft"}`;
+    badge.textContent = isReady ? t("badgeReady") : t("badgeDraft");
+
+    const accent = c.shiftType === "Closing" ? "#1d4ed8" : "#0e7490";
+    document.documentElement.style.setProperty("--accent", accent);
+  }
+
+  function bindFormInputs() {
+    $("#selRestaurant").addEventListener("change", () => {
+      const val = $("#selRestaurant").value;
+      if (val === "__other__") {
+        $("#customRestaurantWrap").classList.remove("hidden");
+        state.checklist.restaurant = $("#inpCustomRestaurant").value.trim() || "Restaurant";
+      } else {
+        $("#customRestaurantWrap").classList.add("hidden");
+        state.checklist.restaurant = val;
+      }
+      persistActive();
+    });
+
+    $("#inpCustomRestaurant").addEventListener("input", () => {
+      state.checklist.restaurant = $("#inpCustomRestaurant").value.trim() || "Restaurant";
+      persistActive();
+    });
+
+    $("#selStation").addEventListener("change", () => {
+      state.checklist.station = $("#selStation").value;
+      persistActive();
+    });
+
+    $("#selShift").addEventListener("change", () => {
+      state.checklist.shiftType = $("#selShift").value;
+      syncFormFromChecklist();
+      persistActive();
+    });
+
+    $("#selChecklistLang").addEventListener("change", () => {
+      state.checklist.outputLang = $("#selChecklistLang").value;
+      persistActive();
+    });
+
+    $("#inpPreparedBy").addEventListener("input", () => {
+      state.checklist.preparedBy = $("#inpPreparedBy").value;
+      persistActive();
+    });
+  }
+
+  // ==================== IMAGE COMPRESSION ====================
+  async function fileToCompressedDataUrl(file) {
+    const lower = (file.name || "").toLowerCase();
+    if (lower.endsWith(".heic") || lower.endsWith(".heif") || file.type === "image/heic") {
+      const rawB64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const res = await fetch("/api/convert-heic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ base64: rawB64 }),
+      });
+      if (!res.ok) throw new Error("HEIC conversion failed");
+      const json = await res.json();
+      return json.dataUrl;
+    }
+
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 960;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.84));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleQueuedFiles(fileList) {
+    for (const file of Array.from(fileList || [])) {
+      try {
+        const dataUrl = await fileToCompressedDataUrl(file);
+        state.queuePhotos.push({ id: "q_" + Math.random().toString(36).slice(2, 8), name: file.name, dataUrl });
+      } catch (e) {
+        showToast(`${file.name}: ${e.message}`, true);
+      }
+    }
+    renderQueue();
+  }
+
+  function renderQueue() {
+    const wrap = $("#queueThumbs");
+    const clearBtn = $("#btnClearQueue");
+    const logBox = $("#addedLogBox");
+    const logList = $("#addedLogList");
+
+    const rawLines = ($("#rawInstructions")?.value || "")
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (!state.queuePhotos.length) {
+      wrap.classList.add("hidden");
+      clearBtn.classList.add("hidden");
+      wrap.innerHTML = "";
+    } else {
+      wrap.classList.remove("hidden");
+      clearBtn.classList.remove("hidden");
+      wrap.innerHTML = state.queuePhotos
+        .map(
+          (p, i) => `
+        <div class="thumb-item">
+          <img src="${p.dataUrl}" alt="" />
+          <button class="thumb-remove" data-qidx="${i}">&times;</button>
+          <span class="thumb-badge">#${i + 1}</span>
+        </div>`
+        )
+        .join("");
+      wrap.querySelectorAll(".thumb-remove").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.queuePhotos.splice(Number(btn.dataset.qidx), 1);
+          renderQueue();
+        });
+      });
+    }
+
+    const totalQueued = Math.max(state.queuePhotos.length, rawLines.length);
+    if (!totalQueued) {
+      logBox.classList.add("hidden");
+      logList.innerHTML = "";
+      return;
+    }
+
+    logBox.classList.remove("hidden");
+    const rowsHtml = [];
+    for (let i = 0; i < totalQueued; i++) {
+      const p = state.queuePhotos[i];
+      const line = rawLines[i];
+      const parts = [];
+      if (p) parts.push(`${t("addedPhotoLabel")} (${escapeHtml(p.name)})`);
+      if (line) parts.push(`${t("addedLineLabel")}: ${escapeHtml(line.slice(0, 48))}`);
+      rowsHtml.push(`
+        <div class="added-log-row">
+          <span><strong>#${i + 1}</strong> · ${parts.join(" + ")}</span>
+          <span class="added-badge">${escapeHtml(t("badgeAdded"))}</span>
+        </div>`);
+    }
+    logList.innerHTML = rowsHtml.join("");
+  }
+
+  // ==================== CREATE DRAFT ====================
+  function createDraftFromInputs() {
+    const lines = ($("#rawInstructions").value || "")
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (!state.queuePhotos.length && !lines.length) {
+      showToast(state.lang === "ar" ? "أضف صوراً أو تعليمات أولاً" : "Add your pictures or instructions first", true);
+      return;
+    }
+
+    const count = Math.max(state.queuePhotos.length, lines.length);
+    for (let i = 0; i < count; i++) {
+      const p = state.queuePhotos[i];
+      const line = lines[i] || "";
+      const cleanName = p ? p.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ") : "";
+      const title = line ? line.slice(0, 58) : cleanName || `Step ${state.checklist.steps.length + 1}`;
+      const needsTemp = /temp|fridge|freezer|chiller|°c|حرارة|ثلاجة|فريزر/i.test(line + " " + cleanName);
+
+      state.checklist.steps.push({
+        num: "00",
+        title,
+        rule: line || (state.checklist.outputLang === "ar" ? "تأكد من النظافة والجاهزية." : "Check clean, arranged, and working properly."),
+        photoUrl: p ? p.dataUrl : "",
+        needsTemp,
+      });
+    }
+
+    state.checklist.status = "draft";
+    state.createStage = "edit";
+    renumberSteps();
+    state.queuePhotos = [];
+    $("#rawInstructions").value = "";
+    renderQueue();
+    syncFormFromChecklist();
+    syncCreateStage();
+    persistActive();
+    renderDraftList();
+    showToast(t("msgDraftCreated"));
+  }
+
+  function renderDraftList() {
+    const container = $("#draftList");
+    if (!state.checklist.steps.length) {
+      container.innerHTML = `<p style="color:var(--muted);font-size:13.5px;margin:0;">${escapeHtml(t("emptyDraftHint"))}</p>`;
+      return;
+    }
+
+    container.innerHTML = state.checklist.steps
+      .map(
+        (s, idx) => `
+      <div class="station-card">
+        <label class="station-photo-box ${s.photoUrl ? "has-photo" : ""}">
+          ${
+            s.photoUrl
+              ? `<img src="${s.photoUrl}" alt="" /><span class="swap-photo-pill">${escapeHtml(t("lblSwapPhoto"))}</span>`
+              : `<span style="font-size:24px;">📷</span><strong style="font-size:12px;color:#0f172a;margin-top:4px;">${escapeHtml(t("lblAddPhotoSlot"))}</strong>`
+          }
+          <input type="file" accept="image/*,.heic,.HEIC" capture="environment" class="hidden draft-photo-input" data-idx="${idx}" />
+        </label>
+        <div>
+          <div class="row-flex" style="justify-content: space-between; margin-bottom: 8px;">
+            <div class="row-flex" style="flex:1;">
+              <span style="background:#e2e8f0;padding:4px 9px;border-radius:6px;font-weight:800;font-size:12px;">${escapeHtml(s.num)}</span>
+              <input type="text" value="${escapeHtml(s.title)}" placeholder="${escapeHtml(t("phStepTitle"))}" data-sfield="title" data-idx="${idx}" style="flex:1;font-weight:700;" />
+            </div>
+            <div class="row-flex">
+              <button type="button" class="btn btn-sm" data-move="${idx}" data-dir="-1" title="${escapeHtml(t("tipMoveUp"))}" ${idx === 0 ? "disabled" : ""}>↑</button>
+              <button type="button" class="btn btn-sm" data-move="${idx}" data-dir="1" title="${escapeHtml(t("tipMoveDown"))}" ${idx === state.checklist.steps.length - 1 ? "disabled" : ""}>↓</button>
+              <button type="button" class="btn btn-sm btn-danger" data-del="${idx}" title="${escapeHtml(t("tipDelete"))}">✕</button>
+            </div>
+          </div>
+          <textarea rows="2" placeholder="${escapeHtml(t("phStepRule"))}" data-sfield="rule" data-idx="${idx}">${escapeHtml(s.rule)}</textarea>
+          <div style="margin-top:8px;">
+            <label class="checkbox-lbl" style="font-size:12px;">
+              <input type="checkbox" ${s.needsTemp ? "checked" : ""} data-stemp="${idx}" />
+              <span>${escapeHtml(t("lblNeedsTemp"))}</span>
+            </label>
+          </div>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    container.querySelectorAll("[data-sfield]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        state.checklist.steps[Number(inp.dataset.idx)][inp.dataset.sfield] = inp.value;
+        persistActive();
+      });
+    });
+
+    container.querySelectorAll("[data-stemp]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.checklist.steps[Number(cb.dataset.stemp)].needsTemp = cb.checked;
+        persistActive();
+      });
+    });
+
+    container.querySelectorAll("[data-move]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.move);
+        const j = i + Number(btn.dataset.dir);
+        if (j < 0 || j >= state.checklist.steps.length) return;
+        const tmp = state.checklist.steps[i];
+        state.checklist.steps[i] = state.checklist.steps[j];
+        state.checklist.steps[j] = tmp;
+        renumberSteps();
+        persistActive();
+        renderDraftList();
+      });
+    });
+
+    container.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.checklist.steps.splice(Number(btn.dataset.del), 1);
+        renumberSteps();
+        persistActive();
+        renderDraftList();
+      });
+    });
+
+    container.querySelectorAll(".draft-photo-input").forEach((inp) => {
+      inp.addEventListener("change", async () => {
+        if (!inp.files || !inp.files[0]) return;
+        try {
+          const url = await fileToCompressedDataUrl(inp.files[0]);
+          state.checklist.steps[Number(inp.dataset.idx)].photoUrl = url;
+          persistActive();
+          renderDraftList();
+        } catch (e) {
+          showToast(e.message, true);
+        }
+      });
+    });
+  }
+
+  // ==================== RESTAURANT ACCESS (OPEN DEMO MODE) ====================
+  function isRestaurantUnlocked(_name) {
+    return true;
+  }
+
+  function requireRestaurantAccess(_restaurant, onSuccess) {
+    onSuccess();
+  }
+
+  function getAllRestaurants() {
+    const set = new Set(KNOWN_RESTAURANTS);
+    state.presets.forEach((p) => { if (p.restaurant) set.add(p.restaurant); });
+    state.savedChecklists.forEach((c) => { if (c.restaurant) set.add(c.restaurant); });
+    return Array.from(set);
+  }
+
+  // ==================== SAVE DRAFTS & LOAD PRESETS ====================
+  function renderSavedDropdowns() {
+    const savedSel = $("#savedSelect");
+    const savedOpts = [`<option value="">${escapeHtml(t("draftSelectPh"))}</option>`];
+    state.savedChecklists.forEach((c) => {
+      const badge = c.status === "ready" ? t("badgeReady") : t("badgeDraft");
+      savedOpts.push(
+        `<option value="${escapeHtml(c.id)}">[${escapeHtml(badge)}] ${escapeHtml(c.restaurant)} — ${escapeHtml(c.station)} (${escapeHtml(c.shiftType)}, ${c.steps.length})</option>`
+      );
+    });
+    savedSel.innerHTML = savedOpts.join("");
+
+    const presetSel = $("#presetSelect");
+    const presetOpts = [`<option value="">${escapeHtml(t("presetSelectPh"))}</option>`];
+    state.presets.forEach((p) => {
+      presetOpts.push(`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${p.itemCount})</option>`);
+    });
+    presetSel.innerHTML = presetOpts.join("");
+
+    renderWalkSelectors();
+  }
+
+  function getStationsForRestaurant(restName) {
+    const options = [];
+    const seenIds = new Set();
+
+    if (
+      state.checklist &&
+      state.checklist.restaurant === restName &&
+      Array.isArray(state.checklist.steps) &&
+      state.checklist.steps.length > 0
+    ) {
+      seenIds.add(state.checklist.id);
+      options.push({
+        key: "active",
+        label: `${state.checklist.station} (${state.checklist.shiftType}) · ${state.checklist.steps.length}`,
+      });
+    }
+
+    state.savedChecklists.forEach((c) => {
+      if (c.restaurant !== restName || seenIds.has(c.id)) return;
+      seenIds.add(c.id);
+      const badge = c.status === "ready" ? t("badgeReady") : t("badgeDraft");
+      options.push({
+        key: `saved:${c.id}`,
+        label: `[${badge}] ${c.station} (${c.shiftType}) · ${c.steps.length}`,
+      });
+    });
+
+    state.presets.forEach((p) => {
+      if (p.restaurant !== restName) return;
+      options.push({
+        key: `preset:${p.id}`,
+        label: `${p.department} (${p.shiftType}) · ${p.itemCount}`,
+      });
+    });
+
+    return options;
+  }
+
+  function renderWalkSelectors() {
+    const restSel = $("#walkRestaurantSelect");
+    if (!restSel) return;
+    const allRests = getAllRestaurants();
+    if (!state.walkRestaurant || !allRests.includes(state.walkRestaurant)) {
+      state.walkRestaurant = allRests[0] || "Le Garage El Gouna";
+    }
+    restSel.innerHTML = allRests
+      .map((r) => `<option value="${escapeHtml(r)}" ${r === state.walkRestaurant ? "selected" : ""}>${escapeHtml(r)}</option>`)
+      .join("");
+
+    $("#walkStationField")?.classList.remove("hidden");
+    $("#walkTopInspectorField")?.classList.remove("hidden");
+    $("#walkCards")?.classList.remove("hidden");
+    $("#walkFooterPanel")?.classList.remove("hidden");
+
+    const stations = getStationsForRestaurant(state.walkRestaurant);
+    const stationSel = $("#walkStationSelect");
+    if (!stations.length) {
+      stationSel.innerHTML = `<option value="">—</option>`;
+      return;
+    }
+
+    // If current checklist is not for this restaurant (or empty), auto-load first station
+    const activeMatch =
+      state.checklist.restaurant === state.walkRestaurant && state.checklist.steps.length > 0;
+    if (!activeMatch) {
+      loadWalkStationByKey(stations[0].key, false);
+    }
+
+    const updatedStations = getStationsForRestaurant(state.walkRestaurant);
+    stationSel.innerHTML = updatedStations
+      .map((st) => `<option value="${escapeHtml(st.key)}">${escapeHtml(st.label)}</option>`)
+      .join("");
+    if (updatedStations.some((st) => st.key === "active")) {
+      stationSel.value = "active";
+    }
+  }
+
+  function loadWalkStationByKey(val, shouldRender = true) {
+    if (!val || val === "active") return;
+    if (val.startsWith("saved:")) {
+      const found = state.savedChecklists.find((x) => x.id === val.slice(6));
+      if (found) state.checklist = JSON.parse(JSON.stringify(found));
+    } else if (val.startsWith("preset:")) {
+      const p = state.presets.find((x) => x.id === val.slice(7));
+      if (p) state.checklist = convertPresetToSimpleChecklist(p);
+    }
+    state.walk.items = {};
+    state.walk.signatureDataUrl = "";
+    clearSignatureCanvas();
+    syncFormFromChecklist();
+    persistActive();
+    if (shouldRender) {
+      renderWalkSelectors();
+      renderWalkCards();
+    }
+  }
+
+  async function saveChecklistWithStatus(status) {
+    state.checklist.status = status;
+    if (!state.checklist.id) state.checklist.id = "cl_" + Date.now().toString(36);
+    const copy = JSON.parse(JSON.stringify(state.checklist));
+
+    const idx = state.savedChecklists.findIndex((x) => x.id === copy.id);
+    if (idx >= 0) state.savedChecklists[idx] = copy;
+    else state.savedChecklists.unshift(copy);
+
+    try {
+      localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedChecklists));
+    } catch (_) {}
+
+    try {
+      await fetch("/api/checklists", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(copy),
+      });
+    } catch (_) {}
+
+    syncFormFromChecklist();
+    persistActive();
+    renderSavedDropdowns();
+    showToast(status === "ready" ? t("msgMarkedReady") : t("msgSavedDraft"));
+  }
+
+  function convertPresetToSimpleChecklist(p) {
+    const steps = [];
+    (p.rows || []).forEach((r) => {
+      if (r.type !== "item") return;
+      const ruleText = (r.tasks || []).map((tk) => `${tk.lead} ${tk.body}`.trim()).join(" · ");
+      steps.push({
+        num: r.num || String(steps.length + 1).padStart(2, "0"),
+        title: r.title || "Station",
+        rule: ruleText,
+        photoUrl: r.photoUrl || "",
+        needsTemp: r.logType === "TEMP",
+      });
+    });
+    return {
+      id: "cl_" + Date.now().toString(36),
+      status: "ready",
+      restaurant: p.restaurant,
+      station: p.department,
+      shiftType: p.shiftType,
+      outputLang: state.lang,
+      preparedBy: "",
+      steps,
+    };
+  }
+
+  // ==================== TABLET WALK MODE ====================
+  function updateWalkStats() {
+    let ok = 0;
+    let issues = 0;
+    state.checklist.steps.forEach((_, idx) => {
+      const w = state.walk.items[idx];
+      if (w?.status === "ok") ok += 1;
+      else if (w?.status === "issue") issues += 1;
+    });
+    $("#statOk").textContent = String(ok);
+    $("#statIssues").textContent = String(issues);
+    $("#statLeft").textContent = String(Math.max(0, state.checklist.steps.length - ok - issues));
+  }
+
+  function buildIssueMessage(s, w) {
+    const inspector = $("#walkInspector").value.trim() || state.checklist.preparedBy || "Manager";
+    const tempLine = s.needsTemp && w.temp ? `\nTemp: ${w.temp}°C` : "";
+    return (
+      `${t("alertHeader")}\n` +
+      `${state.checklist.restaurant} — ${state.checklist.station} (${state.checklist.shiftType})\n` +
+      `#${s.num}: ${s.title}${tempLine}\n` +
+      `Checked By: ${inspector}\n` +
+      `Note: ${w.note || "Marked Not Done"}`
+    );
+  }
+
+  function renderWalkCards() {
+    renderWalkSelectors();
+    if (!isRestaurantUnlocked(state.walkRestaurant)) return;
+
+    $("#walkTitleDisplay").textContent = `${state.checklist.restaurant} — ${state.checklist.station} (${state.checklist.shiftType})`;
+    $("#walkMetaDisplay").textContent = `${state.checklist.steps.length} stations`;
+    $("#walkInspector").value = state.walk.inspector || "";
+    $("#walkInspectorBottom").value = state.walk.inspector || "";
+    restoreSignatureCanvas();
+
+    const container = $("#walkCards");
+    if (!state.checklist.steps.length) {
+      container.innerHTML = `<div class="panel"><p style="color:var(--muted);margin:0;">${escapeHtml(t("emptyDraftHint"))}</p></div>`;
+      updateWalkStats();
+      return;
+    }
+
+    const chips = window.I18N[state.lang].quickChips || [];
+
+    container.innerHTML = state.checklist.steps
+      .map((s, idx) => {
+        const w = state.walk.items[idx] || { status: "", temp: "", note: "", issuePhoto: "" };
+        const cardCls = w.status === "ok" ? "status-ok" : w.status === "issue" ? "status-issue" : "";
+
+        const tempHtml = s.needsTemp
+          ? `<div class="field"><label>${escapeHtml(t("lblActualTemp"))}</label>
+               <input type="number" step="0.1" value="${escapeHtml(w.temp)}" placeholder="°C" data-wtemp="${idx}" />
+             </div>`
+          : "";
+
+        const chipsHtml = chips
+          .map((ch) => `<button type="button" class="chip-btn" data-chip="${idx}" data-val="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`)
+          .join("");
+
+        const drawerHtml =
+          w.status === "issue"
+            ? `<div class="issue-drawer">
+                <div class="chips-wrap">${chipsHtml}</div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label>${escapeHtml(t("lblIssueNote"))}</label>
+                  <textarea rows="2" data-wnote="${idx}" placeholder="${escapeHtml(t("phIssueNote"))}">${escapeHtml(w.note)}</textarea>
+                </div>
+                <div class="row-flex">
+                  <label class="btn btn-dark btn-sm">
+                    📷 ${escapeHtml(t("btnTakeIssuePhoto"))}
+                    <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
+                  </label>
+                  <button type="button" class="btn btn-primary btn-sm" data-share="${idx}">📤 ${escapeHtml(t("btnShareIssue"))}</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-tg="${idx}">✈️ ${escapeHtml(t("btnSendTg"))}</button>
+                  <button type="button" class="btn btn-sm" data-wa="${idx}">💬 ${escapeHtml(t("btnOpenWa"))}</button>
+                </div>
+                ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" alt="Issue Photo" />` : ""}
+              </div>`
+            : "";
+
+        return `
+          <div class="walk-card ${cardCls}">
+            <div class="walk-grid">
+              <div class="walk-photo" data-zoom="${escapeHtml(s.photoUrl)}">
+                ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : `<span style="color:#64748b;font-size:12px;">No Photo</span>`}
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                  <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:5px;font-weight:800;font-size:12px;">${escapeHtml(s.num)}</span>
+                  <strong style="font-size:16px;">${escapeHtml(s.title)}</strong>
+                </div>
+                <p style="margin:0;font-size:13.5px;color:#334155;">${escapeHtml(s.rule)}</p>
+              </div>
+              <div class="walk-actions">
+                ${tempHtml}
+                <button type="button" class="walk-btn ${w.status === "ok" ? "ok-active" : ""}" data-status="${idx}" data-val="ok">✓ ${escapeHtml(t("btnOk"))}</button>
+                <button type="button" class="walk-btn ${w.status === "issue" ? "issue-active" : ""}" data-status="${idx}" data-val="issue">✕ ${escapeHtml(t("btnNotDone"))}</button>
+              </div>
+            </div>
+            ${drawerHtml}
+          </div>`;
+      })
+      .join("");
+
+    updateWalkStats();
+
+    container.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (!el.dataset.zoom) return;
+        $("#lightboxImg").src = el.dataset.zoom;
+        $("#photoLightbox").classList.remove("hidden");
+      });
+    });
+
+    container.querySelectorAll("[data-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.status);
+        const val = btn.dataset.val;
+        const cur = state.walk.items[i] || { status: "", temp: "", note: "", issuePhoto: "" };
+        cur.status = cur.status === val ? "" : val;
+        state.walk.items[i] = cur;
+        persistActive();
+        renderWalkCards();
+      });
+    });
+
+    container.querySelectorAll("[data-wtemp]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const i = Number(inp.dataset.wtemp);
+        const cur = state.walk.items[i] || { status: "", temp: "", note: "", issuePhoto: "" };
+        cur.temp = inp.value;
+        state.walk.items[i] = cur;
+        persistActive();
+      });
+    });
+
+    container.querySelectorAll("[data-wnote]").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        const i = Number(ta.dataset.wnote);
+        const cur = state.walk.items[i] || { status: "issue", temp: "", note: "", issuePhoto: "" };
+        cur.note = ta.value;
+        state.walk.items[i] = cur;
+        persistActive();
+      });
+    });
+
+    container.querySelectorAll("[data-chip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.chip);
+        const cur = state.walk.items[i] || { status: "issue", temp: "", note: "", issuePhoto: "" };
+        cur.note = cur.note ? `${cur.note} · ${btn.dataset.val}` : btn.dataset.val;
+        state.walk.items[i] = cur;
+        persistActive();
+        renderWalkCards();
+      });
+    });
+
+    container.querySelectorAll(".walk-cam-input").forEach((inp) => {
+      inp.addEventListener("change", async () => {
+        if (!inp.files || !inp.files[0]) return;
+        try {
+          const url = await fileToCompressedDataUrl(inp.files[0]);
+          const i = Number(inp.dataset.idx);
+          const cur = state.walk.items[i] || { status: "issue", temp: "", note: "", issuePhoto: "" };
+          cur.issuePhoto = url;
+          state.walk.items[i] = cur;
+          persistActive();
+          renderWalkCards();
+        } catch (e) {
+          showToast(e.message, true);
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-share]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const i = Number(btn.dataset.share);
+        const s = state.checklist.steps[i];
+        const w = state.walk.items[i] || {};
+        const text = buildIssueMessage(s, w);
+        try {
+          if (navigator.share) {
+            const payload = { title: `${state.checklist.restaurant} Issue #${s.num}`, text };
+            if (w.issuePhoto && navigator.canShare) {
+              const blob = await (await fetch(w.issuePhoto)).blob();
+              const file = new File([blob], `issue_${s.num}.jpg`, { type: "image/jpeg" });
+              if (navigator.canShare({ files: [file] })) payload.files = [file];
+            }
+            await navigator.share(payload);
+            showToast(t("msgAlertSent"));
+            return;
+          }
+          await navigator.clipboard.writeText(text);
+          showToast("Message copied! Native photo share works directly on iPad/mobile.");
+        } catch (e) {
+          if (e.name !== "AbortError") showToast(e.message, true);
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-tg]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const i = Number(btn.dataset.tg);
+        const s = state.checklist.steps[i];
+        const w = state.walk.items[i] || {};
+        btn.disabled = true;
+        try {
+          await sendTelegramPayload({
+            botToken: state.alerts.tgToken || "",
+            chatId: state.alerts.tgChat || "",
+            caption: buildIssueMessage(s, w),
+            photoDataUrl: w.issuePhoto || "",
+          });
+          showToast(t("msgAlertSent"));
+        } catch (e) {
+          showToast(`${e.message} (Check GM Alerts settings)`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-wa]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.wa);
+        const s = state.checklist.steps[i];
+        const w = state.walk.items[i] || {};
+        const msg = encodeURIComponent(buildIssueMessage(s, w));
+        const phone = (state.alerts.gmPhone || "").replace(/[^0-9]/g, "");
+        window.open(phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
+      });
+    });
+  }
+
+  // ==================== A4 PRINT / PDF ====================
+  function renderPrintSheet() {
+    const c = state.checklist;
+    const includeWalk = $("#chkIncludeWalk").checked;
+    const isAr = c.outputLang === "ar";
+    const lbl = window.I18N[isAr ? "ar" : "en"];
+
+    const rowsHtml = c.steps
+      .map((s, idx) => {
+        const w = state.walk.items[idx] || {};
+        let boxCls = "a4-log-box";
+        let boxText = s.needsTemp ? "°C" : "";
+        if (includeWalk && w.status) {
+          if (w.status === "ok") {
+            boxCls += " ok";
+            boxText = s.needsTemp && w.temp ? `${w.temp}°C ✓` : "OK ✓";
+          } else if (w.status === "issue") {
+            boxCls += " issue";
+            boxText = s.needsTemp && w.temp ? `${w.temp}°C ✕` : "NOT DONE ✕";
+          }
+        }
+        const issueNote =
+          includeWalk && w.status === "issue"
+            ? `<div style="margin-top:4px;padding:3px 6px;background:#fef2f2;border:1px solid #fecaca;border-radius:3px;font-size:7.6px;color:#991b1b;"><strong>Issue:</strong> ${escapeHtml(w.note || "Not Done")}${w.issuePhoto ? `<br/><img src="${w.issuePhoto}" style="max-height:56px;margin-top:3px;border-radius:3px;" />` : ""}</div>`
+            : "";
+
+        return `
+          <tr class="a4-item">
+            <td style="width:22%;">
+              <div style="display:flex;align-items:flex-start;gap:5px;">
+                <span style="background:#e2e8f0;padding:1px 5px;border-radius:3px;font-weight:800;font-size:7.6px;">${escapeHtml(s.num)}</span>
+                <strong style="font-size:8.6px;line-height:1.2;">${escapeHtml(s.title)}</strong>
+              </div>
+            </td>
+            <td style="width:21%;">
+              <div class="a4-photo">
+                ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : ""}
+              </div>
+            </td>
+            <td style="width:44%;font-size:8.3px;">
+              <div>☐ ${escapeHtml(s.rule)}</div>
+              ${issueNote}
+            </td>
+            <td style="width:13%;text-align:center;vertical-align:middle;">
+              <div style="font-size:6.9px;font-weight:700;color:#64748b;">${escapeHtml(s.needsTemp ? lbl.printTemp : lbl.printOk)}</div>
+              <div class="${boxCls}">${boxText}</div>
+            </td>
+          </tr>`;
+      })
+      .join("");
+
+    const sheet = $("#printSheet");
+    sheet.setAttribute("dir", isAr ? "rtl" : "ltr");
+    sheet.innerHTML = `
+      <div class="a4-header">
+        <div class="a4-header-top">
+          <div>
+            <div class="a4-eyebrow">${escapeHtml(c.restaurant)} — ${escapeHtml(c.station)}</div>
+            <h1 class="a4-title">${escapeHtml(c.station)} ${escapeHtml(c.shiftType)} Checklist</h1>
+          </div>
+          <div class="a4-pill">${escapeHtml(c.shiftType.toUpperCase())}</div>
+        </div>
+        <div class="a4-meta-grid">
+          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printDate)}</div><div class="a4-meta-line">${includeWalk && Object.keys(state.walk.items).length ? new Date().toLocaleDateString() : ""}</div></div>
+          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printTime)}</div><div class="a4-meta-line"></div></div>
+          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printStaff)}</div><div class="a4-meta-line">${escapeHtml(c.preparedBy || "")}</div></div>
+          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printMod)}</div><div class="a4-meta-line">${includeWalk ? escapeHtml(state.walk.inspector || "") : ""}</div></div>
+        </div>
+      </div>
+
+      <table class="a4-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">${escapeHtml(lbl.printColStation)}</th>
+            <th style="width:21%;">${escapeHtml(lbl.printColPhoto)}</th>
+            <th style="width:44%;">${escapeHtml(lbl.printColRules)}</th>
+            <th style="width:13%;text-align:center;">${escapeHtml(lbl.printColCheck)}</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+
+      <div class="a4-section-heading">${escapeHtml(lbl.printSignoff)}</div>
+      <table class="a4-signoff">
+        <tr><td class="lbl">${escapeHtml(lbl.printSignNotes)}</td><td colspan="3" style="height:24px;">${
+          includeWalk
+            ? `OK: ${c.steps.filter((_, i) => state.walk.items[i]?.status === "ok").length} / ${c.steps.length} · ${lbl.statIssues}: ${c.steps.filter((_, i) => state.walk.items[i]?.status === "issue").length}`
+            : ""
+        }</td></tr>
+        <tr>
+          <td class="lbl">${escapeHtml(lbl.printSignStaff)}</td><td style="width:28%;height:34px;">${escapeHtml(c.preparedBy || "")}</td>
+          <td class="lbl">${escapeHtml(lbl.printSignMod)}</td><td style="width:28%;height:34px;">
+            ${includeWalk ? `<div>${escapeHtml(state.walk.inspector || "")}</div>` : ""}
+            ${includeWalk && state.walk.signatureDataUrl ? `<img src="${state.walk.signatureDataUrl}" alt="Signature" style="max-height:32px;max-width:160px;display:block;margin-top:2px;" />` : ""}
+          </td>
+        </tr>
+      </table>
+    `;
+  }
+
+  function buildFullReportMessage() {
+    const c = state.checklist;
+    const total = c.steps.length;
+    const okCount = c.steps.filter((_, i) => state.walk.items[i]?.status === "ok").length;
+    const issues = [];
+    c.steps.forEach((s, i) => {
+      const w = state.walk.items[i];
+      if (w?.status === "issue") {
+        issues.push(`- #${s.num} ${s.title}: ${w.note || "Not Done"}${s.needsTemp && w.temp ? ` (${w.temp}°C)` : ""}`);
+      }
+    });
+    const lines = [
+      `📋 L&C Checklist Report`,
+      `${c.restaurant} — ${c.station} (${c.shiftType})`,
+      `Manager: ${state.walk.inspector || c.preparedBy || "Manager"}`,
+      `Date: ${new Date().toLocaleString()}`,
+      `Result: OK ${okCount}/${total} · Issues: ${issues.length}`,
+    ];
+    if (issues.length) {
+      lines.push("", "Issues / Not Done:", ...issues);
+    }
+    return lines.join("\n");
+  }
+
+  // ==================== SIGNATURE PAD ====================
+  function clearSignatureCanvas() {
+    const canvas = $("#walkSignatureCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    state.walk.signatureDataUrl = "";
+  }
+
+  function restoreSignatureCanvas() {
+    const canvas = $("#walkSignatureCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!state.walk.signatureDataUrl) return;
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    };
+    img.src = state.walk.signatureDataUrl;
+  }
+
+  function bindSignaturePad() {
+    const canvas = $("#walkSignatureCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) * canvas.width) / rect.width,
+        y: ((e.clientY - rect.top) * canvas.height) / rect.height,
+      };
+    };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#0f172a";
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+
+    const endStroke = () => {
+      if (!drawing) return;
+      drawing = false;
+      state.walk.signatureDataUrl = canvas.toDataURL("image/png");
+      persistActive();
+    };
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+  }
+
+  async function sendTelegramPayload({ botToken, chatId, caption, photoDataUrl }) {
+    try {
+      const res = await fetch("/api/escalate/telegram", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ botToken, chatId, caption, photoDataUrl }),
+      });
+      if (res.ok) return await res.json();
+      if (res.status !== 404 && res.status !== 405) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Telegram failed");
+      }
+    } catch (err) {
+      if (!botToken || !chatId) throw err;
+    }
+    if (!botToken || !chatId) throw new Error("Add Telegram Bot Token and Chat ID in GM Alerts");
+    if (photoDataUrl && photoDataUrl.startsWith("data:")) {
+      const blob = await (await fetch(photoDataUrl)).blob();
+      const fd = new FormData();
+      fd.append("chat_id", chatId);
+      fd.append("caption", caption.slice(0, 1000));
+      fd.append("photo", blob, "issue.jpg");
+      const r = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, { method: "POST", body: fd });
+      const d = await r.json();
+      if (!r.ok || !d.ok) throw new Error(d.description || "Telegram failed");
+      return d;
+    }
+    const r = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text: caption.slice(0, 4000) }),
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.description || "Telegram failed");
+    return d;
+  }
+
+  async function buildStandaloneHtmlBlob() {
+    renderPrintSheet();
+    const clone = $("#printSheet").cloneNode(true);
+    for (const img of Array.from(clone.querySelectorAll("img"))) {
+      const src = img.getAttribute("src") || "";
+      if (src.startsWith("/assets/") || src.startsWith("assets/") || src.startsWith("./assets/")) {
+        try {
+          const blob = await (await fetch(src)).blob();
+          const dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.readAsDataURL(blob);
+          });
+          img.setAttribute("src", dataUri);
+        } catch (_) {}
+      }
+    }
+    const cssText = await (await fetch("./styles.css")).text();
+    const htmlDoc = `<!DOCTYPE html><html lang="${state.checklist.outputLang === "ar" ? "ar" : "en"}" dir="${state.checklist.outputLang === "ar" ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><title>${escapeHtml(state.checklist.restaurant)} — ${escapeHtml(state.checklist.station)}</title><style>${cssText}\nbody{background:#fff;}.print-sheet-wrapper{border:none;box-shadow:none;}</style></head><body><div class="print-sheet-wrapper">${clone.innerHTML}</div></body></html>`;
+    return new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+  }
+
+  async function downloadStandaloneHtml() {
+    const blob = await buildStandaloneHtmlBlob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${state.checklist.restaurant}_${state.checklist.station}_${state.checklist.shiftType}.html`.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    a.click();
+  }
+
+  // ==================== INIT ====================
+  async function init() {
+    try {
+      Object.assign(state.alerts, JSON.parse(localStorage.getItem(STORAGE_ALERTS) || "{}"));
+    } catch (_) {}
+    try {
+      state.unlockedRestaurants = JSON.parse(localStorage.getItem(STORAGE_UNLOCKED) || "{}") || {};
+    } catch (_) {
+      state.unlockedRestaurants = {};
+    }
+    $("#setGmPhone").value = state.alerts.gmPhone || "";
+    $("#setTgToken").value = state.alerts.tgToken || "";
+    $("#setTgChat").value = state.alerts.tgChat || "";
+
+    bindFormInputs();
+    bindSignaturePad();
+
+    try {
+      state.presets = await (await fetch("./presets.json")).json();
+    } catch (_) {}
+
+    let localSaved = [];
+    try {
+      localSaved = JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]");
+    } catch (_) {}
+    try {
+      const s = await (await fetch("/api/checklists")).json();
+      const map = new Map();
+      [...localSaved, ...(s.checklists || [])].forEach((c) => {
+        if (c && Array.isArray(c.steps)) map.set(c.id, c);
+      });
+      state.savedChecklists = Array.from(map.values());
+    } catch (_) {
+      state.savedChecklists = localSaved.filter((c) => c && Array.isArray(c.steps));
+    }
+
+    try {
+      const active = JSON.parse(localStorage.getItem(STORAGE_ACTIVE) || "null");
+      if (active && active.checklist && Array.isArray(active.checklist.steps)) {
+        state.checklist = active.checklist;
+        state.walk = Object.assign({ inspector: "", signatureDataUrl: "", items: {} }, active.walk || {});
+        if (state.checklist.restaurant) state.walkRestaurant = state.checklist.restaurant;
+        if (state.checklist.steps.length > 0 && isRestaurantUnlocked(state.checklist.restaurant)) {
+          state.createStage = "edit";
+        }
+      }
+    } catch (_) {}
+
+    syncFormFromChecklist();
+    syncCreateStage();
+
+    // Navigation Tabs
+    $$(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.activeTab = tab.dataset.tab;
+        $$(".nav-tab").forEach((x) => x.classList.toggle("active", x === tab));
+        $("#viewCreate").classList.toggle("hidden", state.activeTab !== "create");
+        $("#viewWalk").classList.toggle("hidden", state.activeTab !== "walk");
+        $("#viewPrint").classList.toggle("hidden", state.activeTab !== "print");
+        if (state.activeTab === "walk") renderWalkCards();
+        if (state.activeTab === "print") renderPrintSheet();
+      });
+    });
+
+    // Language toggle
+    $$(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang === "ar" ? "ar" : "en";
+        localStorage.setItem(STORAGE_LANG, state.lang);
+        applyLang();
+      });
+    });
+
+    // Saved / Preset dropdowns (with restaurant password protection)
+    $("#savedSelect").addEventListener("change", () => {
+      const id = $("#savedSelect").value;
+      const found = state.savedChecklists.find((x) => x.id === id);
+      if (!found) return;
+      requireRestaurantAccess(found.restaurant, () => {
+        state.checklist = JSON.parse(JSON.stringify(found));
+        state.walkRestaurant = found.restaurant;
+        state.walk.items = {};
+        state.walk.signatureDataUrl = "";
+        state.createStage = "edit";
+        syncFormFromChecklist();
+        syncCreateStage();
+        renderSavedDropdowns();
+        persistActive();
+        renderDraftList();
+      });
+    });
+
+    $("#presetSelect").addEventListener("change", () => {
+      const id = $("#presetSelect").value;
+      const p = state.presets.find((x) => x.id === id);
+      if (!p) return;
+      requireRestaurantAccess(p.restaurant, () => {
+        state.checklist = convertPresetToSimpleChecklist(p);
+        state.walkRestaurant = p.restaurant;
+        state.walk.items = {};
+        state.walk.signatureDataUrl = "";
+        state.createStage = "edit";
+        syncFormFromChecklist();
+        syncCreateStage();
+        renderSavedDropdowns();
+        persistActive();
+        renderDraftList();
+      });
+    });
+
+    // Tablet Walk Restaurant & Station selectors
+    $("#walkRestaurantSelect").addEventListener("change", () => {
+      state.walkRestaurant = $("#walkRestaurantSelect").value;
+      renderWalkCards();
+    });
+
+    $("#walkStationSelect").addEventListener("change", () => {
+      loadWalkStationByKey($("#walkStationSelect").value, true);
+    });
+
+    $("#btnNewChecklist").addEventListener("click", () => {
+      state.checklist.id = "draft_" + Date.now().toString(36);
+      state.checklist.status = "draft";
+      state.checklist.steps = [];
+      state.walk.items = {};
+      state.queuePhotos = [];
+      if ($("#rawInstructions")) $("#rawInstructions").value = "";
+      state.createStage = "add";
+      syncFormFromChecklist();
+      syncCreateStage();
+      renderQueue();
+      persistActive();
+      renderDraftList();
+    });
+
+    // Dropzone & Photo picker
+    const dz = $("#dropzone");
+    const fi = $("#fileInput");
+    $("#btnPickPhotos").addEventListener("click", (e) => {
+      e.stopPropagation();
+      fi.click();
+    });
+    dz.addEventListener("click", () => fi.click());
+    fi.addEventListener("change", () => {
+      handleQueuedFiles(fi.files);
+      fi.value = "";
+    });
+    dz.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dz.classList.add("dragover");
+    });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      handleQueuedFiles(e.dataTransfer.files);
+    });
+    $("#btnClearQueue").addEventListener("click", () => {
+      state.queuePhotos = [];
+      renderQueue();
+    });
+    $("#rawInstructions").addEventListener("input", renderQueue);
+
+    $("#btnCreateDraft").addEventListener("click", createDraftFromInputs);
+    $("#btnBackToAdd").addEventListener("click", () => {
+      state.createStage = "add";
+      syncCreateStage();
+      renderQueue();
+    });
+    $("#btnAddEmptyRow").addEventListener("click", () => {
+      state.checklist.steps.push({
+        num: "00",
+        title: "",
+        rule: "",
+        photoUrl: "",
+        needsTemp: false,
+      });
+      renumberSteps();
+      persistActive();
+      renderDraftList();
+    });
+
+    $("#btnSaveDraft").addEventListener("click", () => saveChecklistWithStatus("draft"));
+    $("#btnMarkReady").addEventListener("click", async () => {
+      await saveChecklistWithStatus("ready");
+      state.walkRestaurant = state.checklist.restaurant;
+      document.querySelector('[data-tab="walk"]').click();
+    });
+
+    // Walk events (synced top + bottom manager name, signature, bottom Save -> Print/PDF view)
+    const syncInspectorName = (val) => {
+      state.walk.inspector = val;
+      if ($("#walkInspector").value !== val) $("#walkInspector").value = val;
+      if ($("#walkInspectorBottom").value !== val) $("#walkInspectorBottom").value = val;
+      persistActive();
+    };
+    $("#walkInspector").addEventListener("input", () => syncInspectorName($("#walkInspector").value));
+    $("#walkInspectorBottom").addEventListener("input", () => syncInspectorName($("#walkInspectorBottom").value));
+    $("#btnClearSig").addEventListener("click", () => {
+      clearSignatureCanvas();
+      persistActive();
+    });
+    $("#btnResetWalk").addEventListener("click", () => {
+      state.walk.items = {};
+      clearSignatureCanvas();
+      persistActive();
+      renderWalkCards();
+    });
+    $("#btnSaveWalk").addEventListener("click", async () => {
+      const inspectorName = (state.walk.inspector || "").trim();
+      if (!inspectorName) {
+        showToast(t("msgNeedSignatureOrName"), true);
+        $("#walkInspectorBottom").focus();
+        return;
+      }
+      try {
+        await fetch("/api/inspections", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: "audit_" + Date.now().toString(36),
+            restaurant: state.checklist.restaurant,
+            station: state.checklist.station,
+            shiftType: state.checklist.shiftType,
+            inspector: inspectorName,
+            signatureDataUrl: state.walk.signatureDataUrl || "",
+            walk: state.walk,
+          }),
+        });
+      } catch (_) {}
+      persistActive();
+      $("#chkIncludeWalk").checked = true;
+      showToast(t("msgMarkedReady"));
+      document.querySelector('[data-tab="print"]').click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Print & Send Completed Report
+    $("#chkIncludeWalk").addEventListener("change", renderPrintSheet);
+    $("#btnPrintPdf").addEventListener("click", () => {
+      renderPrintSheet();
+      window.print();
+    });
+    $("#btnDownloadHtml").addEventListener("click", downloadStandaloneHtml);
+
+    $("#btnSendReportWa").addEventListener("click", () => {
+      const msg = encodeURIComponent(buildFullReportMessage());
+      const phone = (state.alerts.gmPhone || "").replace(/[^0-9]/g, "");
+      window.open(phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
+    });
+
+    $("#btnSendReportTg").addEventListener("click", async () => {
+      const btn = $("#btnSendReportTg");
+      btn.disabled = true;
+      try {
+        await sendTelegramPayload({
+          botToken: state.alerts.tgToken || "",
+          chatId: state.alerts.tgChat || "",
+          caption: buildFullReportMessage(),
+          photoDataUrl: "",
+        });
+        showToast(t("msgReportSent"));
+      } catch (e) {
+        showToast(`${e.message} (Check GM Alerts settings)`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("#btnShareReport").addEventListener("click", async () => {
+      const text = buildFullReportMessage();
+      try {
+        const blob = await buildStandaloneHtmlBlob();
+        const fileName = `${state.checklist.restaurant}_${state.checklist.station}_report.html`.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        const file = new File([blob], fileName, { type: "text/html" });
+        if (navigator.share) {
+          const payload = { title: `L&C Checklist — ${state.checklist.restaurant}`, text };
+          if (navigator.canShare && navigator.canShare({ files: [file] })) payload.files = [file];
+          await navigator.share(payload);
+          showToast(t("msgReportSent"));
+          return;
+        }
+        await navigator.clipboard.writeText(text);
+        showToast("Report summary copied! Use Download HTML or Print PDF to attach file.");
+      } catch (e) {
+        if (e.name !== "AbortError") showToast(e.message, true);
+      }
+    });
+
+    // Alerts modal
+    $("#btnOpenAlerts").addEventListener("click", () => $("#alertsModal").classList.remove("hidden"));
+    $("#btnCloseAlerts").addEventListener("click", () => $("#alertsModal").classList.add("hidden"));
+    $("#btnSaveAlerts").addEventListener("click", () => {
+      state.alerts.gmPhone = $("#setGmPhone").value.trim();
+      state.alerts.tgToken = $("#setTgToken").value.trim();
+      state.alerts.tgChat = $("#setTgChat").value.trim();
+      localStorage.setItem(STORAGE_ALERTS, JSON.stringify(state.alerts));
+      $("#alertsModal").classList.add("hidden");
+      showToast(t("msgSavedDraft"));
+    });
+
+    // PWA Install
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      $("#btnInstallPwa").classList.remove("hidden");
+    });
+    $("#btnInstallPwa").addEventListener("click", async () => {
+      if (!state.deferredInstallPrompt) return;
+      state.deferredInstallPrompt.prompt();
+      await state.deferredInstallPrompt.userChoice;
+      state.deferredInstallPrompt = null;
+      $("#btnInstallPwa").classList.add("hidden");
+    });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    applyLang();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
