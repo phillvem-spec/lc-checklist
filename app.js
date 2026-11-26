@@ -126,8 +126,12 @@
     $("#customRestaurantWrap").classList.toggle("hidden", isKnown);
     $("#inpCustomRestaurant").value = isKnown ? "" : (c.restaurant || "");
 
-    $("#selStation").value = c.station || "Kitchen";
-    $("#selShift").value = c.shiftType || "Opening";
+    const stationSel = $("#selStation");
+    const validStations = Array.from(stationSel.options).map((o) => o.value);
+    stationSel.value = validStations.includes(c.station) ? c.station : validStations[0];
+    const shiftSel = $("#selShift");
+    const validShifts = Array.from(shiftSel.options).map((o) => o.value);
+    shiftSel.value = validShifts.includes(c.shiftType) ? c.shiftType : validShifts[0];
     $("#selChecklistLang").value = c.outputLang || "en";
     $("#inpPreparedBy").value = c.preparedBy || "";
 
@@ -1224,9 +1228,6 @@
         state.checklist = active.checklist;
         state.walk = Object.assign({ inspector: "", signatureDataUrl: "", items: {} }, active.walk || {});
         if (state.checklist.restaurant) state.walkRestaurant = state.checklist.restaurant;
-        if (state.checklist.steps.length > 0 && isRestaurantUnlocked(state.checklist.restaurant)) {
-          state.createStage = "edit";
-        }
       }
     } catch (_) {}
 
@@ -1264,6 +1265,10 @@
         state.walk.items = {};
         state.walk.signatureDataUrl = "";
       }
+      const validStations = Array.from($("#selStation").options).map((o) => o.value);
+      if (!validStations.includes(state.checklist.station)) state.checklist.station = validStations[0];
+      const validShifts = Array.from($("#selShift").options).map((o) => o.value);
+      if (!validShifts.includes(state.checklist.shiftType)) state.checklist.shiftType = validShifts[0];
       state.createMode = "create";
       syncFormFromChecklist();
       syncCreateStage();
