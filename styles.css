@@ -686,6 +686,16 @@ input:focus, select:focus, textarea:focus {
   cursor: pointer;
 }
 
+.walk-bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
 .issue-drawer {
   margin-top: 12px;
   padding-top: 12px;

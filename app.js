@@ -698,6 +698,7 @@
 
   // ==================== TABLET WALK MODE ====================
   function updateWalkStats() {
+    if (!$("#statOk")) return;
     let ok = 0;
     let issues = 0;
     state.checklist.steps.forEach((_, idx) => {
@@ -742,12 +743,14 @@
       return;
     }
 
+    const doneCount = state.checklist.steps.filter((_, i) => state.walk.items[i]?.status).length;
+    const allChecked = total > 0 && doneCount === total;
     if (state.walkStepIdx < 0) state.walkStepIdx = 0;
+    if (!allChecked && state.walkStepIdx >= total) state.walkStepIdx = total - 1;
     if (state.walkStepIdx > total) state.walkStepIdx = total;
 
-    const doneCount = state.checklist.steps.filter((_, i) => state.walk.items[i]?.status).length;
     const pct = Math.round((doneCount / total) * 100);
-    const isSignOff = state.walkStepIdx >= total;
+    const isSignOff = allChecked && state.walkStepIdx >= total;
     footerPanel?.classList.toggle("hidden", !isSignOff);
 
     const dotsHtml =
@@ -764,23 +767,13 @@
           return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
         })
         .join("") +
-      `<button type="button" class="walk-step-dot ${isSignOff ? "active" : ""}" data-jump="${total}">✓</button>`;
+      (allChecked ? `<button type="button" class="walk-step-dot ${isSignOff ? "active" : ""}" data-jump="${total}">✓</button>` : "");
 
     const progressHtml = `
       <div class="walk-progress-wrap">
         <div class="walk-progress-top">
           <span>${isSignOff ? escapeHtml(t("signOffHeading")) : `${state.walkStepIdx + 1} / ${total}`}</span>
-          <div class="row-flex" style="gap:6px;">
-            <button type="button" class="btn btn-sm" id="btnWalkPrev" ${state.walkStepIdx === 0 ? "disabled" : ""}>${escapeHtml(t("btnPrevStep"))}</button>
-            ${
-              isSignOff
-                ? `<button type="button" class="btn btn-sm" id="btnWalkBackSteps">${escapeHtml(t("btnBackToSteps"))}</button>`
-                : state.walkStepIdx < total - 1
-                ? `<button type="button" class="btn btn-sm" id="btnWalkNext">${escapeHtml(t("btnNextStep"))}</button>
-                   <button type="button" class="btn btn-sm btn-dark" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>`
-                : `<button type="button" class="btn btn-sm btn-ok" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>`
-            }
-          </div>
+          ${isSignOff ? `<button type="button" class="btn btn-sm" id="btnWalkBackSteps">${escapeHtml(t("btnBackToSteps"))}</button>` : ""}
         </div>
         <div class="walk-progress-track"><div class="walk-progress-fill" style="width:${pct}%"></div></div>
         <div class="walk-step-dots">${dotsHtml}</div>
@@ -797,7 +790,6 @@
     const s = state.checklist.steps[idx];
     const w = state.walk.items[idx] || { status: "", temp: "", note: "", issuePhoto: "" };
     const cardCls = w.status === "ok" ? "status-ok" : w.status === "issue" ? "status-issue" : "";
-    const chips = window.I18N[state.lang].quickChips || [];
 
     const tempHtml = s.needsTemp
       ? `<div class="field" style="max-width:220px;margin:0 auto 12px;">
@@ -806,37 +798,29 @@
          </div>`
       : "";
 
-    const chipsHtml = chips
-      .map((ch) => `<button type="button" class="chip-btn" data-chip="${idx}" data-val="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`)
-      .join("");
-
     const drawerHtml =
       w.status === "issue"
-        ? `<div class="issue-drawer">
-            <div class="chips-wrap">${chipsHtml}</div>
-            <div class="field" style="margin-bottom:8px;">
-              <label>${escapeHtml(t("lblIssueNote"))}</label>
-              <textarea rows="2" data-wnote="${idx}" placeholder="${escapeHtml(t("phIssueNote"))}">${escapeHtml(w.note)}</textarea>
-            </div>
-            <div class="row-flex">
-              <label class="btn btn-dark btn-sm">
-                📷 ${escapeHtml(t("btnTakeIssuePhoto"))}
-                <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
-              </label>
-              <button type="button" class="btn btn-primary btn-sm" data-share="${idx}">📤 ${escapeHtml(t("btnShareIssue"))}</button>
-              <button type="button" class="btn btn-danger btn-sm" data-tg="${idx}">✈️ ${escapeHtml(t("btnSendTg"))}</button>
-              <button type="button" class="btn btn-sm" data-wa="${idx}">💬 ${escapeHtml(t("btnOpenWa"))}</button>
-            </div>
-            ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" alt="Issue Photo" />` : ""}
-            <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-              <button type="button" class="btn btn-dark" id="btnIssueContinue">${idx < total - 1 ? escapeHtml(t("btnNextStep")) : escapeHtml(t("btnFinishSign"))}</button>
-            </div>
+        ? `<div class="issue-drawer" style="text-align:center;">
+            <label class="btn btn-dark">
+              📷 ${escapeHtml(t("btnTakeIssuePhoto"))}
+              <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
+            </label>
+            ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" style="margin:10px auto 0;" alt="Issue Photo" />` : ""}
           </div>`
         : `<label class="walk-photo-hint" data-open-cam-hint="${idx}">
             <span>📷</span>
             <span>${escapeHtml(t("photoHint"))}</span>
             <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
           </label>`;
+
+    const bottomNavHtml = `
+      <div class="walk-bottom-nav">
+        <button type="button" class="btn" id="btnWalkPrev" ${idx === 0 ? "disabled" : ""}>${escapeHtml(t("btnPrevStep"))}</button>
+        <div class="row-flex" style="gap:8px;">
+          ${idx < total - 1 ? `<button type="button" class="btn btn-dark" id="btnWalkNext">${escapeHtml(t("btnNextStep"))}</button>` : ""}
+          ${allChecked ? `<button type="button" class="btn btn-ok" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>` : ""}
+        </div>
+      </div>`;
 
     container.innerHTML =
       progressHtml +
@@ -853,6 +837,7 @@
           <button type="button" class="walk-big-btn issue ${w.status === "issue" ? "selected" : ""}" data-status="${idx}" data-val="issue">✕ ${escapeHtml(t("btnNotDone"))}</button>
         </div>
         ${drawerHtml}
+        ${bottomNavHtml}
       </div>`;
 
     updateWalkStats();
@@ -873,22 +858,19 @@
     });
 
     $("#btnWalkNext")?.addEventListener("click", () => {
-      if (state.walkStepIdx < total) state.walkStepIdx += 1;
+      if (state.walkStepIdx < total - 1) state.walkStepIdx += 1;
       renderWalkCards();
     });
 
     $("#btnWalkFinish")?.addEventListener("click", () => {
+      const doneCount = state.checklist.steps.filter((_, i) => state.walk.items[i]?.status).length;
+      if (doneCount < total) return;
       state.walkStepIdx = total;
       renderWalkCards();
     });
 
     $("#btnWalkBackSteps")?.addEventListener("click", () => {
       state.walkStepIdx = Math.max(0, total - 1);
-      renderWalkCards();
-    });
-
-    $("#btnIssueContinue")?.addEventListener("click", () => {
-      state.walkStepIdx = Math.min(total, state.walkStepIdx + 1);
       renderWalkCards();
     });
 
@@ -908,8 +890,10 @@
         cur.status = val;
         state.walk.items[i] = cur;
         persistActive();
+        const doneCount = state.checklist.steps.filter((_, idx) => state.walk.items[idx]?.status).length;
         if (val === "ok") {
-          state.walkStepIdx = Math.min(total, i + 1);
+          if (i < total - 1) state.walkStepIdx = i + 1;
+          else if (doneCount === total) state.walkStepIdx = total;
         }
         renderWalkCards();
       });
@@ -922,27 +906,6 @@
         cur.temp = inp.value;
         state.walk.items[i] = cur;
         persistActive();
-      });
-    });
-
-    container.querySelectorAll("[data-wnote]").forEach((ta) => {
-      ta.addEventListener("input", () => {
-        const i = Number(ta.dataset.wnote);
-        const cur = state.walk.items[i] || { status: "issue", temp: "", note: "", issuePhoto: "" };
-        cur.note = ta.value;
-        state.walk.items[i] = cur;
-        persistActive();
-      });
-    });
-
-    container.querySelectorAll("[data-chip]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const i = Number(btn.dataset.chip);
-        const cur = state.walk.items[i] || { status: "issue", temp: "", note: "", issuePhoto: "" };
-        cur.note = cur.note ? `${cur.note} · ${btn.dataset.val}` : btn.dataset.val;
-        state.walk.items[i] = cur;
-        persistActive();
-        renderWalkCards();
       });
     });
 
@@ -961,65 +924,6 @@
         } catch (e) {
           showToast(e.message, true);
         }
-      });
-    });
-
-    container.querySelectorAll("[data-share]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const i = Number(btn.dataset.share);
-        const s = state.checklist.steps[i];
-        const w = state.walk.items[i] || {};
-        const text = buildIssueMessage(s, w);
-        try {
-          if (navigator.share) {
-            const payload = { title: `${state.checklist.restaurant} Issue #${s.num}`, text };
-            if (w.issuePhoto && navigator.canShare) {
-              const blob = await (await fetch(w.issuePhoto)).blob();
-              const file = new File([blob], `issue_${s.num}.jpg`, { type: "image/jpeg" });
-              if (navigator.canShare({ files: [file] })) payload.files = [file];
-            }
-            await navigator.share(payload);
-            showToast(t("msgAlertSent"));
-            return;
-          }
-          await navigator.clipboard.writeText(text);
-          showToast("Message copied! Native photo share works directly on iPad/mobile.");
-        } catch (e) {
-          if (e.name !== "AbortError") showToast(e.message, true);
-        }
-      });
-    });
-
-    container.querySelectorAll("[data-tg]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const i = Number(btn.dataset.tg);
-        const s = state.checklist.steps[i];
-        const w = state.walk.items[i] || {};
-        btn.disabled = true;
-        try {
-          await sendTelegramPayload({
-            botToken: state.alerts.tgToken || "",
-            chatId: state.alerts.tgChat || "",
-            caption: buildIssueMessage(s, w),
-            photoDataUrl: w.issuePhoto || "",
-          });
-          showToast(t("msgAlertSent"));
-        } catch (e) {
-          showToast(`${e.message} (Check GM Alerts settings)`, true);
-        } finally {
-          btn.disabled = false;
-        }
-      });
-    });
-
-    container.querySelectorAll("[data-wa]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const i = Number(btn.dataset.wa);
-        const s = state.checklist.steps[i];
-        const w = state.walk.items[i] || {};
-        const msg = encodeURIComponent(buildIssueMessage(s, w));
-        const phone = (state.alerts.gmPhone || "").replace(/[^0-9]/g, "");
-        window.open(phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
       });
     });
   }
@@ -1047,7 +951,7 @@
         }
         const issueNote =
           includeWalk && w.status === "issue"
-            ? `<div style="margin-top:4px;padding:3px 6px;background:#fef2f2;border:1px solid #fecaca;border-radius:3px;font-size:7.6px;color:#991b1b;"><strong>Issue:</strong> ${escapeHtml(w.note || "Not Done")}${w.issuePhoto ? `<br/><img src="${w.issuePhoto}" style="max-height:56px;margin-top:3px;border-radius:3px;" />` : ""}</div>`
+            ? `<div style="margin-top:4px;padding:4px 6px;background:#fef2f2;border:1px solid #fecaca;border-radius:3px;font-size:7.8px;color:#991b1b;"><strong>NOT DONE ✕</strong>${w.issuePhoto ? `<br/><img src="${w.issuePhoto}" style="max-height:64px;margin-top:3px;border-radius:3px;" />` : ""}</div>`
             : "";
 
         return `
@@ -1522,7 +1426,7 @@
       }
     });
 
-    $("#btnShareReport").addEventListener("click", async () => {
+    $("#btnShareReport")?.addEventListener("click", async () => {
       const text = buildFullReportMessage();
       try {
         const blob = await buildStandaloneHtmlBlob();

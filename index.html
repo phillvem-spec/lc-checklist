@@ -166,11 +166,6 @@
           <div style="font-size: 16px; font-weight: 800;" id="walkTitleDisplay">Checklist Walk</div>
           <div style="font-size: 12px; color: #94a3b8;" id="walkMetaDisplay"></div>
         </div>
-        <div class="stats-pills">
-          <div class="stat-pill ok"><span data-i18n="statOk">OK</span>: <span id="statOk">0</span></div>
-          <div class="stat-pill bad"><span data-i18n="statIssues">Not Done</span>: <span id="statIssues">0</span></div>
-          <div class="stat-pill"><span data-i18n="statLeft">Left</span>: <span id="statLeft">0</span></div>
-        </div>
       </div>
 
       <div class="panel">
@@ -227,9 +222,8 @@
               <input type="checkbox" id="chkIncludeWalk" checked />
               <span data-i18n="chkIncludeWalk">Show Tablet Walk Results & Issue Photos</span>
             </label>
-            <button type="button" class="btn" id="btnSendReportWa" data-i18n="btnSendReportWa">Send via WhatsApp</button>
-            <button type="button" class="btn btn-dark" id="btnSendReportTg" data-i18n="btnSendReportTg">Send to GM Telegram</button>
-            <button type="button" class="btn" id="btnShareReport" data-i18n="btnShareReport">Share Report</button>
+            <button type="button" class="btn" id="btnSendReportWa" data-i18n="btnSendReportWa">Send to Controller (WhatsApp)</button>
+            <button type="button" class="btn btn-dark" id="btnSendReportTg" data-i18n="btnSendReportTg">Send to Controller (Telegram)</button>
             <button type="button" class="btn" id="btnDownloadHtml" data-i18n="btnDownloadHtml">Download HTML</button>
             <button type="button" class="btn btn-primary" id="btnPrintPdf" data-i18n="btnPrintPdf">Print / Save PDF</button>
           </div>
@@ -240,11 +234,11 @@
     </section>
   </main>
 
-  <!-- ==================== ALERTS MODAL ==================== -->
+  <!-- ==================== CONTROLLER SETTINGS MODAL ==================== -->
   <div id="alertsModal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-height: 90vh; overflow-y: auto;">
       <div class="row-flex" style="justify-content: space-between; margin-bottom: 14px;">
-        <h3 style="margin: 0;" data-i18n="btnAlerts">GM Alerts</h3>
+        <h3 style="margin: 0;" data-i18n="alertsTitle">Controller Settings</h3>
         <button class="btn btn-sm" id="btnCloseAlerts" data-i18n="btnClose">Close</button>
       </div>
       <div class="field" style="margin-bottom: 12px;">
