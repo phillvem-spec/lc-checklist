@@ -810,11 +810,18 @@ input:focus, select:focus, textarea:focus {
   gap: 8px;
 }
 
+.existing-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
 .existing-item-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex: 1;
   width: 100%;
   text-align: start;
   padding: 12px 14px;

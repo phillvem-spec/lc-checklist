@@ -82,8 +82,9 @@
                 <select id="selStation">
                   <option value="Kitchen">Kitchen</option>
                   <option value="Bar">Bar</option>
-                  <option value="FOH / Dining Hall">FOH / Dining Hall</option>
-                  <option value="Housekeeping">Housekeeping</option>
+                  <option value="Terrace & Hall">Terrace & Hall</option>
+                  <option value="Restaurant Hall">Restaurant Hall</option>
+                  <option value="Cleaning">Cleaning</option>
                 </select>
               </div>
               <div class="field">
@@ -152,9 +153,12 @@
 
         <div id="draftList" class="builder-list"></div>
 
-        <div class="row-flex" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); justify-content: flex-end;">
-          <button type="button" class="btn btn-dark" id="btnSaveDraft" data-i18n="btnSaveDraft">Save Draft</button>
-          <button type="button" class="btn btn-ok" id="btnMarkReady" data-i18n="btnMarkReady">Save as Ready & Open Walk →</button>
+        <div class="row-flex" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); justify-content: space-between;">
+          <button type="button" class="btn btn-danger" id="btnDeleteChecklist" data-i18n="btnDeleteChecklist">🗑 Delete Checklist</button>
+          <div class="row-flex">
+            <button type="button" class="btn btn-dark" id="btnSaveDraft" data-i18n="btnSaveDraft">Save Draft</button>
+            <button type="button" class="btn btn-ok" id="btnMarkReady" data-i18n="btnMarkReady">Save as Ready & Open Walk →</button>
+          </div>
         </div>
       </div>
     </section>

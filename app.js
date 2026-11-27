@@ -6,6 +6,7 @@
   const STORAGE_ACTIVE = "opscheck_active_v2";
   const STORAGE_LANG = "opscheck_ui_lang_v2";
   const STORAGE_UNLOCKED = "lnc_unlocked_restaurants_v1";
+  const STORAGE_HIDDEN_PRESETS = "lc_hidden_presets_v1";
 
   const KNOWN_RESTAURANTS = [
     "Le Garage El Gouna",
@@ -20,6 +21,7 @@
     createStage: "add", // "add" (Steps 1-2) | "edit" (Step 3 Draft Editor)
     createMode: null, // null | "create" | "existing"
     presets: [],
+    hiddenPresets: [],
     savedChecklists: [],
     alerts: { gmPhone: "", tgToken: "", tgChat: "" },
     unlockedRestaurants: {}, // { [restaurantName]: true }
@@ -457,11 +459,49 @@
     onSuccess();
   }
 
+  function getVisiblePresets() {
+    return state.presets.filter((p) => !state.hiddenPresets.includes(p.id));
+  }
+
   function getAllRestaurants() {
     const set = new Set(KNOWN_RESTAURANTS);
-    state.presets.forEach((p) => { if (p.restaurant) set.add(p.restaurant); });
+    getVisiblePresets().forEach((p) => { if (p.restaurant) set.add(p.restaurant); });
     state.savedChecklists.forEach((c) => { if (c.restaurant) set.add(c.restaurant); });
     return Array.from(set);
+  }
+
+  async function deleteChecklistRecord({ savedId = "", presetId = "" }) {
+    if (!window.confirm(t("confirmDeleteChecklist"))) return;
+    if (savedId) {
+      state.savedChecklists = state.savedChecklists.filter((c) => c.id !== savedId);
+      try {
+        localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedChecklists));
+      } catch (_) {}
+      try {
+        await fetch(`/api/checklists/${encodeURIComponent(savedId)}`, { method: "DELETE" });
+      } catch (_) {}
+    }
+    if (presetId && !state.hiddenPresets.includes(presetId)) {
+      state.hiddenPresets.push(presetId);
+      try {
+        localStorage.setItem(STORAGE_HIDDEN_PRESETS, JSON.stringify(state.hiddenPresets));
+      } catch (_) {}
+    }
+    if ((savedId && state.checklist.id === savedId) || (presetId && state.checklist.sourcePresetId === presetId)) {
+      state.checklist.id = "draft_" + Date.now().toString(36);
+      delete state.checklist.sourcePresetId;
+      state.checklist.status = "draft";
+      state.checklist.steps = [];
+      state.walk.items = {};
+      state.walkStepIdx = 0;
+      state.createStage = "add";
+    }
+    syncFormFromChecklist();
+    syncCreateStage();
+    renderSavedDropdowns();
+    renderDraftList();
+    persistActive();
+    showToast(t("msgChecklistDeleted"));
   }
 
   // ==================== SAVE DRAFTS & LOAD EXISTING ====================
@@ -470,7 +510,8 @@
     if (!container) return;
     const restName = state.checklist.restaurant || "Le Garage El Gouna";
     const savedForRest = state.savedChecklists.filter((c) => c.restaurant === restName);
-    const presetsForRest = state.presets.filter((p) => p.restaurant === restName);
+    const savedPresetIds = new Set(savedForRest.map((c) => c.sourcePresetId).filter(Boolean));
+    const presetsForRest = getVisiblePresets().filter((p) => p.restaurant === restName && !savedPresetIds.has(p.id));
 
     if (!savedForRest.length && !presetsForRest.length) {
       container.innerHTML = `<p style="color:var(--muted);font-size:13px;margin:0;">${escapeHtml(t("noExistingHint"))}</p>`;
@@ -482,25 +523,31 @@
         const isReady = c.status === "ready";
         const badge = isReady ? t("badgeReady") : t("badgeDraft");
         return `
-          <button type="button" class="existing-item-btn" data-open-saved="${escapeHtml(c.id)}">
-            <span>
-              <span class="status-pill ${isReady ? "ready" : "draft"}" style="margin-inline-end:6px;">${escapeHtml(badge)}</span>
-              <strong>${escapeHtml(c.station)}</strong> · ${escapeHtml(c.shiftType)} (${c.steps.length})
-            </span>
-            <span style="color:var(--accent);font-weight:800;">→</span>
-          </button>`;
+          <div class="existing-row">
+            <button type="button" class="existing-item-btn" data-open-saved="${escapeHtml(c.id)}">
+              <span>
+                <span class="status-pill ${isReady ? "ready" : "draft"}" style="margin-inline-end:6px;">${escapeHtml(badge)}</span>
+                <strong>${escapeHtml(c.station)}</strong> · ${escapeHtml(c.shiftType)} (${c.steps.length})
+              </span>
+              <span style="color:var(--accent);font-weight:800;">→</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" data-del-saved="${escapeHtml(c.id)}" title="${escapeHtml(t("tipDelete"))}">🗑</button>
+          </div>`;
       })
       .join("");
 
     const presetHtml = presetsForRest
       .map(
         (p) => `
-          <button type="button" class="existing-item-btn" data-open-preset="${escapeHtml(p.id)}">
-            <span>
-              <strong>${escapeHtml(p.department)}</strong> · ${escapeHtml(p.shiftType)} (${p.itemCount})
-            </span>
-            <span style="color:var(--accent);font-weight:800;">→</span>
-          </button>`
+          <div class="existing-row">
+            <button type="button" class="existing-item-btn" data-open-preset="${escapeHtml(p.id)}">
+              <span>
+                <strong>${escapeHtml(p.department)}</strong> · ${escapeHtml(p.shiftType)} (${p.itemCount})
+              </span>
+              <span style="color:var(--accent);font-weight:800;">→</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" data-del-preset="${escapeHtml(p.id)}" title="${escapeHtml(t("tipDelete"))}">🗑</button>
+          </div>`
       )
       .join("");
 
@@ -514,6 +561,7 @@
         state.walkRestaurant = found.restaurant;
         state.walk.items = {};
         state.walk.signatureDataUrl = "";
+        state.walkStepIdx = 0;
         state.createStage = "edit";
         syncFormFromChecklist();
         syncCreateStage();
@@ -525,12 +573,13 @@
 
     container.querySelectorAll("[data-open-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const p = state.presets.find((x) => x.id === btn.dataset.openPreset);
+        const p = getVisiblePresets().find((x) => x.id === btn.dataset.openPreset);
         if (!p) return;
         state.checklist = convertPresetToSimpleChecklist(p);
         state.walkRestaurant = p.restaurant;
         state.walk.items = {};
         state.walk.signatureDataUrl = "";
+        state.walkStepIdx = 0;
         state.createStage = "edit";
         syncFormFromChecklist();
         syncCreateStage();
@@ -538,6 +587,14 @@
         persistActive();
         renderDraftList();
       });
+    });
+
+    container.querySelectorAll("[data-del-saved]").forEach((btn) => {
+      btn.addEventListener("click", () => deleteChecklistRecord({ savedId: btn.dataset.delSaved }));
+    });
+
+    container.querySelectorAll("[data-del-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => deleteChecklistRecord({ presetId: btn.dataset.delPreset }));
     });
   }
 
@@ -550,11 +607,22 @@
     const options = [];
     const seenIds = new Set();
 
+    const isBackedByPreset = Boolean(
+      state.checklist?.sourcePresetId &&
+      getVisiblePresets().some((p) => p.id === state.checklist.sourcePresetId && p.restaurant === restName)
+    );
+    const isInSaved = Boolean(
+      state.checklist?.id &&
+      state.savedChecklists.some((c) => c.id === state.checklist.id && c.restaurant === restName)
+    );
+
     if (
       state.checklist &&
       state.checklist.restaurant === restName &&
       Array.isArray(state.checklist.steps) &&
-      state.checklist.steps.length > 0
+      state.checklist.steps.length > 0 &&
+      !isBackedByPreset &&
+      !isInSaved
     ) {
       seenIds.add(state.checklist.id);
       options.push({
@@ -573,8 +641,9 @@
       });
     });
 
-    state.presets.forEach((p) => {
-      if (p.restaurant !== restName) return;
+    const savedPresetIds = new Set(state.savedChecklists.filter((c) => c.restaurant === restName).map((c) => c.sourcePresetId).filter(Boolean));
+    getVisiblePresets().forEach((p) => {
+      if (p.restaurant !== restName || savedPresetIds.has(p.id)) return;
       options.push({
         key: `preset:${p.id}`,
         label: `${p.department} (${p.shiftType}) · ${p.itemCount}`,
@@ -618,7 +687,14 @@
     stationSel.innerHTML = updatedStations
       .map((st) => `<option value="${escapeHtml(st.key)}">${escapeHtml(st.label)}</option>`)
       .join("");
-    if (updatedStations.some((st) => st.key === "active")) {
+
+    const savedKey = state.checklist?.id ? `saved:${state.checklist.id}` : "";
+    const presetKey = state.checklist?.sourcePresetId ? `preset:${state.checklist.sourcePresetId}` : "";
+    if (updatedStations.some((st) => st.key === savedKey)) {
+      stationSel.value = savedKey;
+    } else if (updatedStations.some((st) => st.key === presetKey)) {
+      stationSel.value = presetKey;
+    } else if (updatedStations.some((st) => st.key === "active")) {
       stationSel.value = "active";
     }
   }
@@ -686,6 +762,7 @@
     });
     return {
       id: "cl_" + Date.now().toString(36),
+      sourcePresetId: p.id,
       status: "ready",
       restaurant: p.restaurant,
       station: p.department,
@@ -1203,6 +1280,11 @@
     bindSignaturePad();
 
     try {
+      state.hiddenPresets = JSON.parse(localStorage.getItem(STORAGE_HIDDEN_PRESETS) || "[]") || [];
+    } catch (_) {
+      state.hiddenPresets = [];
+    }
+    try {
       state.presets = await (await fetch("./presets.json")).json();
     } catch (_) {}
 
@@ -1337,6 +1419,12 @@
       renderDraftList();
     });
 
+    $("#btnDeleteChecklist")?.addEventListener("click", () => {
+      deleteChecklistRecord({
+        savedId: state.savedChecklists.some((c) => c.id === state.checklist.id) ? state.checklist.id : "",
+        presetId: state.checklist.sourcePresetId || "",
+      });
+    });
     $("#btnSaveDraft").addEventListener("click", () => saveChecklistWithStatus("draft"));
     $("#btnMarkReady").addEventListener("click", async () => {
       await saveChecklistWithStatus("ready");

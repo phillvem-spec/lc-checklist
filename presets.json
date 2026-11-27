@@ -16,7 +16,7 @@
       {
         "type": "item",
         "num": "01",
-        "title": "Fruit Dehydrator (DSP) — Switch Off",
+        "title": "Fruit Dehydrator — Switch Off",
         "subtitle": "Dial timer/temp control, trays & dried citrus garnish.",
         "target": "Switch Off",
         "photoUrl": "assets/boho_bar_closing_assets/01_switch_off_fruit_dryer.jpg",
@@ -455,12 +455,12 @@
       },
       {
         "type": "group",
-        "title": "B. Bar Mise en Place, Fresh Garnish Prep & Display Jars"
+        "title": "B. Bar Prep, Fresh Garnish & Display Jars"
       },
       {
         "type": "item",
         "num": "03",
-        "title": "Service Well & Mise en Place",
+        "title": "Bar Prep & Service Station",
         "subtitle": "Garnish caddy, dried orange buckets, bar mats & glassware.",
         "target": "Prepped & Ready",
         "photoUrl": "assets/cairo_bar_opening_assets/03_mise_en_place_well.jpg",
@@ -692,12 +692,12 @@
       },
       {
         "type": "group",
-        "title": "B. Bar Mise en Place, Back-Bar Shelving, Sink & Espresso Machine"
+        "title": "B. Bar Prep, Back-Bar Shelves, Sink & Coffee Machine"
       },
       {
         "type": "item",
         "num": "05",
-        "title": "Bar Mise en Place & Ice Crusher",
+        "title": "Bar Prep & Ice Crusher",
         "subtitle": "Heineken bar mats, cut limes, fresh mint, sliced lemons & crusher.",
         "target": "Prepped & Ready",
         "photoUrl": "assets/bar_opening_checklist_assets/05_bar_mise_en_place.jpg",
@@ -801,9 +801,9 @@
   },
   {
     "id": "closing_checklist_legarage",
-    "name": "Le Garage El Gouna — Bar & Outside (Closing)",
+    "name": "Le Garage El Gouna — Bar & Terrace (Closing)",
     "restaurant": "Le Garage El Gouna",
-    "department": "Bar & Outside",
+    "department": "Bar & Terrace",
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "closing_checklist_assets",
@@ -1245,9 +1245,9 @@
   },
   {
     "id": "housekeeping_checklist_cairo",
-    "name": "Le Garage Cairo — Housekeeping (Opening)",
+    "name": "Le Garage Cairo — Cleaning (Opening)",
     "restaurant": "Le Garage Cairo",
-    "department": "Housekeeping",
+    "department": "Cleaning",
     "shiftType": "Opening",
     "accent": "#0f766e",
     "assetsFolder": "cairo_housekeeping_assets",
@@ -1463,9 +1463,9 @@
   },
   {
     "id": "housekeeping_checklist_legarage",
-    "name": "Le Garage El Gouna — Housekeeping (Opening)",
+    "name": "Le Garage El Gouna — Cleaning (Opening)",
     "restaurant": "Le Garage El Gouna",
-    "department": "Housekeeping",
+    "department": "Cleaning",
     "shiftType": "Opening",
     "accent": "#0f766e",
     "assetsFolder": "housekeeping_checklist_assets",
@@ -3431,9 +3431,9 @@
   },
   {
     "id": "opening_checklist_legarage",
-    "name": "Le Garage El Gouna — FOH Dining & Bar (Opening)",
+    "name": "Le Garage El Gouna — Terrace & Hall (Opening)",
     "restaurant": "Le Garage El Gouna",
-    "department": "FOH Dining & Bar",
+    "department": "Terrace & Hall",
     "shiftType": "Opening",
     "accent": "#15803d",
     "assetsFolder": "opening_checklist_assets",
@@ -3703,9 +3703,9 @@
   },
   {
     "id": "restaurant_closing_checklist_boho",
-    "name": "BOHO Cafe & Restaurant — FOH Dining (Closing)",
+    "name": "BOHO Cafe & Restaurant — Restaurant Hall (Closing)",
     "restaurant": "BOHO Cafe & Restaurant",
-    "department": "FOH Dining",
+    "department": "Restaurant Hall",
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "boho_restaurant_closing_assets",
@@ -3713,7 +3713,7 @@
     "rows": [
       {
         "type": "group",
-        "title": "A. Outdoor Pergola Terrace Clearing & FOH Tabletop Items Brought Indoors"
+        "title": "A. Outdoor Terrace Clearing & Indoor Storage"
       },
       {
         "type": "item",
@@ -3856,12 +3856,12 @@
       },
       {
         "type": "group",
-        "title": "C. Printed Daily SOP Controls (Restrooms, Entrance, POS & Chemicals)"
+        "title": "C. Restrooms, Entrance Doors, POS & Cleaning Areas"
       },
       {
         "type": "item",
         "num": "06",
-        "title": "Guest Restrooms — (Sheet 04 Controls)",
+        "title": "Guest Restrooms — Clean & Restocked",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
         "photoUrl": "",
@@ -3878,7 +3878,7 @@
       {
         "type": "item",
         "num": "07",
-        "title": "Entrance Glass, Doors & Locks — (Sheet 03 Controls)",
+        "title": "Entrance Glass, Doors & Locks",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
         "photoUrl": "",
@@ -3895,7 +3895,7 @@
       {
         "type": "item",
         "num": "08",
-        "title": "POS Shift Close & Charging — (FOH Systems)",
+        "title": "POS Shift Close & Charging",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
         "photoUrl": "",
@@ -3912,7 +3912,7 @@
       {
         "type": "item",
         "num": "09",
-        "title": "Back Areas, Chemicals & Bins — (Sheet 10 General Clean)",
+        "title": "Back Areas, Chemicals & Trash Bins",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
         "photoUrl": "",
@@ -3930,9 +3930,9 @@
   },
   {
     "id": "restaurant_closing_checklist_cairo",
-    "name": "Le Garage Cairo — FOH Dining (Closing)",
+    "name": "Le Garage Cairo — Restaurant Hall (Closing)",
     "restaurant": "Le Garage Cairo",
-    "department": "FOH Dining",
+    "department": "Restaurant Hall",
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "cairo_restaurant_closing_assets",
@@ -4240,9 +4240,9 @@
   },
   {
     "id": "restaurant_closing_checklist_saigon",
-    "name": "Saigon Restaurant & Bar — FOH & Bar (Closing)",
+    "name": "Saigon Restaurant & Bar — Restaurant & Bar (Closing)",
     "restaurant": "Saigon Restaurant & Bar",
-    "department": "FOH & Bar",
+    "department": "Restaurant & Bar",
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "saigon_closing_assets",
@@ -4653,9 +4653,9 @@
   },
   {
     "id": "restaurant_opening_checklist_boho",
-    "name": "BOHO Cafe & Restaurant — FOH Dining (Opening)",
+    "name": "BOHO Cafe & Restaurant — Restaurant Hall (Opening)",
     "restaurant": "BOHO Cafe & Restaurant",
-    "department": "FOH Dining",
+    "department": "Restaurant Hall",
     "shiftType": "Opening",
     "accent": "#0e7490",
     "assetsFolder": "boho_opening_assets",
@@ -4712,7 +4712,7 @@
       {
         "type": "item",
         "num": "03",
-        "title": "Banque Misr Terminals & FOH Handhelds",
+        "title": "Banque Misr Card Machines & Tablets",
         "subtitle": "3x Banque Misr card machines, 6x tablets & 1x phone.",
         "target": "Charged & Working",
         "photoUrl": "assets/boho_opening_assets/15_pos_terminals_tablets.jpg",
@@ -4874,7 +4874,7 @@
       {
         "type": "item",
         "num": "10",
-        "title": "FOH Waiter Station & Service Shelves",
+        "title": "Waiter Station & Service Shelves",
         "subtitle": "Polished glassware, torches, Reserved signs & sanitizer.",
         "target": "Station Ready",
         "photoUrl": "assets/boho_opening_assets/29_waiter_station_shelves.jpg",
@@ -5503,9 +5503,9 @@
   },
   {
     "id": "restaurant_opening_checklist_cairo",
-    "name": "Le Garage Cairo — FOH Dining (Opening)",
+    "name": "Le Garage Cairo — Restaurant Hall (Opening)",
     "restaurant": "Le Garage Cairo",
-    "department": "FOH Dining",
+    "department": "Restaurant Hall",
     "shiftType": "Opening",
     "accent": "#15803d",
     "assetsFolder": "cairo_restaurant_opening_assets",
