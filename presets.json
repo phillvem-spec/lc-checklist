@@ -1,17 +1,279 @@
 [
   {
-    "id": "restaurant_opening_checklist_boho",
+    "id": "terrace_opening_checklist_boho",
     "name": "BOHO Cafe & Restaurant — Terrace (Opening)",
     "restaurant": "BOHO Cafe & Restaurant",
     "department": "Terrace",
     "shiftType": "Opening",
     "accent": "#0e7490",
     "assetsFolder": "boho_opening_assets",
-    "itemCount": 37,
+    "itemCount": 8,
     "rows": [
       {
         "type": "group",
-        "title": "A. Connectivity, Poster POS Start System, Terminals, Sound & Music"
+        "title": "A. Outdoor Marina Terrace, Heaters, Fans & Umbrellas"
+      },
+      {
+        "type": "item",
+        "num": "01",
+        "title": "Doorstep Potted Plant & Timber Sill",
+        "subtitle": "Plants/decor neat, corners swept & zero visible trash.",
+        "target": "Fresh & Clean",
+        "photoUrl": "assets/boho_opening_assets/13_doorstep_plants_sill.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Plants & Decor Neat:",
+            "body": "Water terracotta fern at terrace door, remove dry leaves & verify planters look neat and healthy."
+          },
+          {
+            "alert": false,
+            "lead": "Corners Clean & No Trash:",
+            "body": "Wipe timber threshold and sweep floor corners clear of fallen leaves or visible debris."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Outdoor Patio Heaters — Check Gas Tank",
+        "subtitle": "Standing glass-tube patio heaters & propane gas cylinders.",
+        "target": "Gas & Glass OK",
+        "photoUrl": "assets/boho_opening_assets/37_check_gas_tank_heater.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Check Gas Tank Level:",
+            "body": "Open heater cabinet door, check gas cylinder fill level/hose seal & swap empty tanks before dusk."
+          },
+          {
+            "alert": false,
+            "lead": "Glass Chimney & Controls:",
+            "body": "Wipe tempered glass surround spotless, dust lava rocks & test piezo ignition knob cleanly."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Terrace PRIFIX Wall Fans",
+        "subtitle": "Black post-mounted PRIFIX fans (high-level dusting).",
+        "target": "Dust-Free & On",
+        "photoUrl": "assets/boho_opening_assets/11_prifix_terrace_fan.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "High-Level Dusting (3-Day):",
+            "body": "Wipe high-mounted black PRIFIX fan cages, blades & control box free of marina dust."
+          },
+          {
+            "alert": false,
+            "lead": "Power & Oscillation Check:",
+            "body": "Test fan speeds and oscillation sweep over pergola tables so airflow covers terrace evenly."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "04",
+        "title": "Patio Umbrellas & Cobblestone Path",
+        "subtitle": "Exterior floor clean, entry path clear & no visible trash.",
+        "target": "Locked & Swept",
+        "photoUrl": "assets/boho_opening_assets/12_patio_umbrellas_walkway.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Guest Entry Path Clear:",
+            "body": "Open cream umbrellas cleanly, lock pins, align wheeled bases & keep main guest walkway clear."
+          },
+          {
+            "alert": false,
+            "lead": "Exterior Floor & No Trash:",
+            "body": "Sweep cobblestone paving & curbs clean with zero visible litter, cigarette butts or puddles."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "05",
+        "title": "Pergola Terrace & Exterior Lighting",
+        "subtitle": "Outdoor furniture ordered, exterior lights & heaters OK.",
+        "target": "Terrace Ready",
+        "photoUrl": "assets/boho_opening_assets/06_pergola_terrace_bar_view.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Exterior Lighting & Furniture:",
+            "body": "Test pergola woven lighting & clean glass patio heaters; align wooden chairs flush under tables."
+          },
+          {
+            "alert": false,
+            "lead": "Zero Trash & Clear Pass:",
+            "body": "Verify terrace floor free of stray cups/debris and no cleaning gear left in guest sightlines."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "06",
+        "title": "Pergola Side Courtyard & Archway",
+        "subtitle": "Outdoor furniture ordered, clean stone paving & setups.",
+        "target": "Clean & Set",
+        "photoUrl": "assets/boho_opening_assets/09_pergola_walkway_seating.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Exterior Floor & Courtyard:",
+            "body": "Confirm side terrace paving & corners spotless; wipe standing white heaters & chair cushions."
+          },
+          {
+            "alert": false,
+            "lead": "Table Setup Complete:",
+            "body": "Check clean woven placemats, candle glasses & dried floral vases uniform on every table."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "07",
+        "title": "Marina Front Tables — Waterfront",
+        "subtitle": "Outdoor furniture clean, full setup & marina paving.",
+        "target": "Waterfront Set",
+        "photoUrl": "assets/boho_opening_assets/07_marina_side_tables.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Furniture & Clean Floors:",
+            "body": "Wipe marble tables, check seat cushions clean/dry & ensure marina paving completely litter-free."
+          },
+          {
+            "alert": false,
+            "lead": "Menus & Full Setup:",
+            "body": "Set clean placemats, vase, ashtray & updated menus neatly per marina waterfront table."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "08",
+        "title": "Marina Promenade Row — Brand & Final Check",
+        "subtitle": "Consistent brand look, menu display & welcome ready.",
+        "target": "Aligned & Open",
+        "photoUrl": "assets/boho_opening_assets/14_marina_row_alignment.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Consistent Brand & Alignment:",
+            "body": "Sight down marina row: tables, chairs, parasols & tabletop items aligned with unified brand polish."
+          },
+          {
+            "alert": false,
+            "lead": "Welcome Stand & Final Walk:",
+            "body": "Confirm exterior menu clean/updated, music, lights, Wi-Fi, restrooms (10:00–20:00 log) & staff ready."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "terrace_closing_checklist_boho",
+    "name": "BOHO Cafe & Restaurant — Terrace (Closing)",
+    "restaurant": "BOHO Cafe & Restaurant",
+    "department": "Terrace",
+    "shiftType": "Closing",
+    "accent": "#1d4ed8",
+    "assetsFolder": "boho_restaurant_closing_assets",
+    "itemCount": 2,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Outdoor Pergola & Marina Terrace Clearing"
+      },
+      {
+        "type": "item",
+        "num": "01",
+        "title": "Pergola & Marina Terrace — Cleared & Reset",
+        "subtitle": "Marble tables, woven chairs, patio heaters & pergola lights.",
+        "target": "Cleared & Off",
+        "photoUrl": "assets/boho_restaurant_closing_assets/01_pergola_terrace_cleared.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clear & Wipe All Tables:",
+            "body": "Remove all menus, glassware, candle holders & placemats; wipe outdoor marble tops spotless."
+          },
+          {
+            "alert": false,
+            "lead": "Furniture, Floors & Debris:",
+            "body": "Push woven armchairs cleanly under tables; sweep terrace floor & curbs clear of visible litter."
+          },
+          {
+            "alert": true,
+            "lead": "Exterior Lights, Fans & Heaters Off:",
+            "body": "Switch OFF all terrace wall fans, pergola pendant lights, white patio heaters & close parasols."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Tabletop Decor, Menus & Pillows Stored Indoors",
+        "subtitle": "QR wooden menu stands, placemats, candles, pillows & fans.",
+        "target": "Stowed Safely",
+        "photoUrl": "assets/boho_restaurant_closing_assets/02_terrace_items_stored_indoors.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Collect Menus & Placemats:",
+            "body": "Bring all Boho QR menu blocks, coasters, candles, floral vases & woven placemats indoors cleanly."
+          },
+          {
+            "alert": false,
+            "lead": "Bag Pillows & Protect Softs:",
+            "body": "Place outdoor throw pillows/cushions inside clear plastic bags away from night dampness & dust."
+          },
+          {
+            "alert": false,
+            "lead": "Bring Pedestal Fans In:",
+            "body": "Move Fresh standing terrace fans indoors by the sideboard and coil cords safely off walkways."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant_inside_opening_boho",
+    "name": "BOHO Cafe & Restaurant — Restaurant Inside (Opening)",
+    "restaurant": "BOHO Cafe & Restaurant",
+    "department": "Restaurant Inside",
+    "shiftType": "Opening",
+    "accent": "#0e7490",
+    "assetsFolder": "boho_opening_assets",
+    "itemCount": 22,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Wi-Fi, Cashier POS, Tablets & Music"
       },
       {
         "type": "item",
@@ -147,81 +409,11 @@
       },
       {
         "type": "group",
-        "title": "B. Stand Lamp Recharge, Red Bull Fridge & Beverage Cabinets"
+        "title": "B. Waiter Station, Tables, Entrance Doors, AC & Kids Play Room"
       },
       {
         "type": "item",
         "num": "07",
-        "title": "Recharge Stand Lamps & Red Bull Fridge",
-        "subtitle": "4x gold wireless table lamps & counter Red Bull chiller.",
-        "target": "100% Charged",
-        "photoUrl": "assets/boho_opening_assets/18_brass_table_lamps_redbull.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Recharge the Stand Lamps:",
-            "body": "Verify all 4 brass wireless table lamps are fully charged, test touch LEDs & hide cords neatly."
-          },
-          {
-            "alert": false,
-            "lead": "Red Bull Counter Fridge:",
-            "body": "Wipe wooden chiller glass streak-free, confirm full stock and chilled 0°C–4°C cooling."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "08",
-        "title": "Wine, Beer & Soft-Drink Display Cabinet",
-        "subtitle": "Wines, Stella/Sakara/Heineken beer, Schweppes & sodas.",
-        "target": "FIFO & Stocked",
-        "photoUrl": "assets/boho_opening_assets/22_wine_beer_softdrinks_cabinet.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Par Stock & Facing Check:",
-            "body": "Ensure red/rosé wine bottles, beer bottles & Schweppes/Cola/Sprite cases are neatly lined up."
-          },
-          {
-            "alert": false,
-            "lead": "Back Areas & Shelf Hygiene:",
-            "body": "Wipe cabinet shelves dust-free, keep labeled chemicals separate & rotate stock strictly by FIFO."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "09",
-        "title": "Alpro Barista Milks, Water & Cups",
-        "subtitle": "Alpro Oat/Almond/Coconut, Puvana water & takeaway.",
-        "target": "Par Ready",
-        "photoUrl": "assets/boho_opening_assets/23_alpro_water_takeaway_cabinet.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Milk & Expiry Verification:",
-            "body": "Check best-before dates on Alpro Barista packs, Lamar milk & bottled juices before coffee service."
-          },
-          {
-            "alert": false,
-            "lead": "Water & Takeaway Stock:",
-            "body": "Restock Puvana still/sparkling glass water, paper coffee cups, lids & cup carriers cleanly."
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "title": "C. Sideboard, Oil/Salt/Napkins/Cutlery Sets, Climate & Ceiling Fixtures"
-      },
-      {
-        "type": "item",
-        "num": "10",
         "title": "Waiter Station & Service Shelves",
         "subtitle": "Polished glassware, torches, Reserved signs & sanitizer.",
         "target": "Station Ready",
@@ -243,7 +435,7 @@
       },
       {
         "type": "item",
-        "num": "11",
+        "num": "08",
         "title": "Clean Oil & Vinegar Cruet Set",
         "subtitle": "Glass double-chamber oil/vinegar cruets & cork stoppers.",
         "target": "Clean & Refilled",
@@ -265,7 +457,7 @@
       },
       {
         "type": "item",
-        "num": "12",
+        "num": "09",
         "title": "Clean Salt & Pepper Grinder Set",
         "subtitle": "Gold/glass Himalayan salt & black pepper table mills.",
         "target": "Spotless & Full",
@@ -287,7 +479,7 @@
       },
       {
         "type": "item",
-        "num": "13",
+        "num": "10",
         "title": "Folding Cloth Napkins (Gold Rings)",
         "subtitle": "White linen napkins with gold geometric rings in basket.",
         "target": "Crisp & Rolled",
@@ -309,7 +501,7 @@
       },
       {
         "type": "item",
-        "num": "14",
+        "num": "11",
         "title": "Paper Napkin Holders Set",
         "subtitle": "Hobnail & smooth glass holders stocked with folded napkins.",
         "target": "Stocked Clean",
@@ -331,7 +523,7 @@
       },
       {
         "type": "item",
-        "num": "15",
+        "num": "12",
         "title": "Clean Cutlery Trays — Gold Flatware",
         "subtitle": "Sorted gold forks, knives, spoons, tongs & sugar packets.",
         "target": "Polished & Sorted",
@@ -353,7 +545,7 @@
       },
       {
         "type": "item",
-        "num": "16",
+        "num": "13",
         "title": "Sideboard Pass, Printer & Ceramic Plates",
         "subtitle": "Stacked side plates, wet wipes, napkin bin & Euccoi printer.",
         "target": "Pass Stocked",
@@ -375,7 +567,7 @@
       },
       {
         "type": "item",
-        "num": "17",
+        "num": "14",
         "title": "Indoor Split AC Units (20°C Standard)",
         "subtitle": "Wall-mounted indoor air conditioning unit.",
         "target": "20°C – 22°C On",
@@ -397,7 +589,7 @@
       },
       {
         "type": "item",
-        "num": "18",
+        "num": "15",
         "title": "Timber Ceiling, Rattan Lamps & Fans",
         "subtitle": "Woven pendant shades, wood ceiling fans & neon sign.",
         "target": "Lit & Dust-Free",
@@ -419,7 +611,7 @@
       },
       {
         "type": "item",
-        "num": "19",
+        "num": "16",
         "title": "Macramé Wall & Hanging Pothos Plant",
         "subtitle": "Knotted rope feature & macramé plant beside arch.",
         "target": "Tidy & Watered",
@@ -440,12 +632,8 @@
         ]
       },
       {
-        "type": "group",
-        "title": "D. Entrance Doors, Mirrors & Guest Restrooms (Cleanliness, Locks & Logs)"
-      },
-      {
         "type": "item",
-        "num": "20",
+        "num": "17",
         "title": "Blue Arched Entrance Door — Upper Glass",
         "subtitle": "Entrance glass, PUSH plate, menu display & host path.",
         "target": "Streak-Free",
@@ -467,7 +655,7 @@
       },
       {
         "type": "item",
-        "num": "21",
+        "num": "18",
         "title": "Terrace French Glass Doors — Spray Clean",
         "subtitle": "Windows & double terrace glass doors.",
         "target": "Spotless Glass",
@@ -489,7 +677,7 @@
       },
       {
         "type": "item",
-        "num": "22",
+        "num": "19",
         "title": "Door Wood Panels & Brass Handles",
         "subtitle": "Doors & handles clean (painted wood panels & trim).",
         "target": "Dust-Free",
@@ -511,99 +699,7 @@
       },
       {
         "type": "item",
-        "num": "23",
-        "title": "Restroom Vanity, Sinks & Soap Amenity",
-        "subtitle": "Sinks clean, mirrors shiny, soap & hand towels stocked.",
-        "target": "Clean & Stocked",
-        "photoUrl": "assets/boho_opening_assets/03_restroom_sinks_mirrors.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Sinks & No Water Leaks:",
-            "body": "Sanitize twin sinks, mosaic counter & check taps/pipes for zero water leaks; floor clean & dry."
-          },
-          {
-            "alert": false,
-            "lead": "Mirrors, Soap & Hand Towels:",
-            "body": "Polish illuminated mirrors shiny; stock liquid soap, paper hand towels/dryer & scented candle."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "24",
-        "title": "Restroom Entry Mirrors & Ladies' View",
-        "subtitle": "Mirror lighting, maintenance check & door signage.",
-        "target": "Fresh & Bright",
-        "photoUrl": "assets/boho_opening_assets/20_restroom_womens_mirror_view.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Lighting & General Condition:",
-            "body": "Verify all restroom lights & oval mirror LEDs work and general maintenance condition is sound."
-          },
-          {
-            "alert": true,
-            "lead": "Fresh Scent & Dry Floor:",
-            "body": "Confirm pleasant fresh fragrance, zero unwanted odors, spotless mirror glass & dry floor."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "25",
-        "title": "Guest WC Stall 1 — Sanitized & Logged",
-        "subtitle": "Sanitized toilet, locks working, bin empty & scent fresh.",
-        "target": "Sanitized & Fresh",
-        "photoUrl": "assets/boho_opening_assets/04_restroom_wc_stall.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Sanitize WC & Check Locks:",
-            "body": "Disinfect toilet bowl/seat/flush plate, confirm door lock & lighting work & check no water leaks."
-          },
-          {
-            "alert": false,
-            "lead": "Tissue, Bin & 2-Hr Log:",
-            "body": "Stock paper rolls, empty pedal bin cleanly, check diffuser scent & update 10:00–20:00 WC log."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "26",
-        "title": "Guest WC Stall 2 — Supplies & 2-Hr Log",
-        "subtitle": "Second toilet stall, spare tissue rolls & maintenance.",
-        "target": "Sanitized & Fresh",
-        "photoUrl": "assets/boho_opening_assets/21_restroom_wc_stall_rolls.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Sanitized WC & Dry Floor:",
-            "body": "Confirm porcelain spotless, tiles wiped, floor completely dry and zero damp or bad odors."
-          },
-          {
-            "alert": false,
-            "lead": "Refills, Lock & Purchasing Note:",
-            "body": "Stack 3 spare toilet rolls neatly; confirm door lock works & log any low-stock purchasing needs."
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "title": "E. Indoor Dining Room & Kids Play Room Readiness"
-      },
-      {
-        "type": "item",
-        "num": "27",
+        "num": "20",
         "title": "Indoor Dining — Banquettes & Tables",
         "subtitle": "Tables/chairs arranged, full setup & clean updated menus.",
         "target": "Dining Ready",
@@ -625,7 +721,7 @@
       },
       {
         "type": "item",
-        "num": "28",
+        "num": "21",
         "title": "Kids Play Room — Floor Mop & Rug Care",
         "subtitle": "Floors & corners clean; child-safe furniture wipe-down.",
         "target": "Mopped & Safe",
@@ -647,7 +743,7 @@
       },
       {
         "type": "item",
-        "num": "29",
+        "num": "22",
         "title": "Kids Play Room — Full Toy & Area Setup",
         "subtitle": "Play kitchen, train set, house shelf, teepee & toy car.",
         "target": "Neatly Arranged",
@@ -666,260 +762,26 @@
             "body": "Reset black teepee, park ride-on car clear of arched doorway & confirm shutters secure."
           }
         ]
-      },
-      {
-        "type": "group",
-        "title": "F. Outdoor Marina Terrace, Patio Heaters, Fans & Parasols"
-      },
-      {
-        "type": "item",
-        "num": "30",
-        "title": "Doorstep Potted Plant & Timber Sill",
-        "subtitle": "Plants/decor neat, corners swept & zero visible trash.",
-        "target": "Fresh & Clean",
-        "photoUrl": "assets/boho_opening_assets/13_doorstep_plants_sill.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Plants & Decor Neat:",
-            "body": "Water terracotta fern at terrace door, remove dry leaves & verify planters look neat and healthy."
-          },
-          {
-            "alert": false,
-            "lead": "Corners Clean & No Trash:",
-            "body": "Wipe timber threshold and sweep floor corners clear of fallen leaves or visible debris."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "31",
-        "title": "Outdoor Patio Heaters — Check Gas Tank",
-        "subtitle": "Standing glass-tube patio heaters & propane gas cylinders.",
-        "target": "Gas & Glass OK",
-        "photoUrl": "assets/boho_opening_assets/37_check_gas_tank_heater.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Check Gas Tank Level:",
-            "body": "Open heater cabinet door, check gas cylinder fill level/hose seal & swap empty tanks before dusk."
-          },
-          {
-            "alert": false,
-            "lead": "Glass Chimney & Controls:",
-            "body": "Wipe tempered glass surround spotless, dust lava rocks & test piezo ignition knob cleanly."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "32",
-        "title": "Terrace PRIFIX Wall Fans",
-        "subtitle": "Black post-mounted PRIFIX fans (high-level dusting).",
-        "target": "Dust-Free & On",
-        "photoUrl": "assets/boho_opening_assets/11_prifix_terrace_fan.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "High-Level Dusting (3-Day):",
-            "body": "Wipe high-mounted black PRIFIX fan cages, blades & control box free of marina dust."
-          },
-          {
-            "alert": false,
-            "lead": "Power & Oscillation Check:",
-            "body": "Test fan speeds and oscillation sweep over pergola tables so airflow covers terrace evenly."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "33",
-        "title": "Patio Umbrellas & Cobblestone Path",
-        "subtitle": "Exterior floor clean, entry path clear & no visible trash.",
-        "target": "Locked & Swept",
-        "photoUrl": "assets/boho_opening_assets/12_patio_umbrellas_walkway.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Guest Entry Path Clear:",
-            "body": "Open cream umbrellas cleanly, lock pins, align wheeled bases & keep main guest walkway clear."
-          },
-          {
-            "alert": false,
-            "lead": "Exterior Floor & No Trash:",
-            "body": "Sweep cobblestone paving & curbs clean with zero visible litter, cigarette butts or puddles."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "34",
-        "title": "Pergola Terrace & Exterior Lighting",
-        "subtitle": "Outdoor furniture ordered, exterior lights & heaters OK.",
-        "target": "Terrace Ready",
-        "photoUrl": "assets/boho_opening_assets/06_pergola_terrace_bar_view.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Exterior Lighting & Furniture:",
-            "body": "Test pergola woven lighting & clean glass patio heaters; align wooden chairs flush under tables."
-          },
-          {
-            "alert": false,
-            "lead": "Zero Trash & Clear Pass:",
-            "body": "Verify terrace floor free of stray cups/debris and no cleaning gear left in guest sightlines."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "35",
-        "title": "Pergola Side Courtyard & Archway",
-        "subtitle": "Outdoor furniture ordered, clean stone paving & setups.",
-        "target": "Clean & Set",
-        "photoUrl": "assets/boho_opening_assets/09_pergola_walkway_seating.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Exterior Floor & Courtyard:",
-            "body": "Confirm side terrace paving & corners spotless; wipe standing white heaters & chair cushions."
-          },
-          {
-            "alert": false,
-            "lead": "Table Setup Complete:",
-            "body": "Check clean woven placemats, candle glasses & dried floral vases uniform on every table."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "36",
-        "title": "Marina Front Tables — Waterfront",
-        "subtitle": "Outdoor furniture clean, full setup & marina paving.",
-        "target": "Waterfront Set",
-        "photoUrl": "assets/boho_opening_assets/07_marina_side_tables.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Furniture & Clean Floors:",
-            "body": "Wipe marble tables, check seat cushions clean/dry & ensure marina paving completely litter-free."
-          },
-          {
-            "alert": false,
-            "lead": "Menus & Full Setup:",
-            "body": "Set clean placemats, vase, ashtray & updated menus neatly per marina waterfront table."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "37",
-        "title": "Marina Promenade Row — Brand & Final Check",
-        "subtitle": "Consistent brand look, menu display & welcome ready.",
-        "target": "Aligned & Open",
-        "photoUrl": "assets/boho_opening_assets/14_marina_row_alignment.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Consistent Brand & Alignment:",
-            "body": "Sight down marina row: tables, chairs, parasols & tabletop items aligned with unified brand polish."
-          },
-          {
-            "alert": false,
-            "lead": "Welcome Stand & Final Walk:",
-            "body": "Confirm exterior menu clean/updated, music, lights, Wi-Fi, restrooms (10:00–20:00 log) & staff ready."
-          }
-        ]
       }
     ]
   },
   {
-    "id": "restaurant_closing_checklist_boho",
-    "name": "BOHO Cafe & Restaurant — Terrace (Closing)",
+    "id": "restaurant_inside_closing_boho",
+    "name": "BOHO Cafe & Restaurant — Restaurant Inside (Closing)",
     "restaurant": "BOHO Cafe & Restaurant",
-    "department": "Terrace",
+    "department": "Restaurant Inside",
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "boho_restaurant_closing_assets",
-    "itemCount": 9,
+    "itemCount": 7,
     "rows": [
       {
         "type": "group",
-        "title": "A. Outdoor Terrace Clearing & Indoor Storage"
+        "title": "A. Indoor Dining Hall, Kids Play Room, Restrooms, Doors & POS"
       },
       {
         "type": "item",
         "num": "01",
-        "title": "Pergola & Marina Terrace — Cleared & Reset",
-        "subtitle": "Marble tables, woven chairs, patio heaters & pergola lights.",
-        "target": "Cleared & Off",
-        "photoUrl": "assets/boho_restaurant_closing_assets/01_pergola_terrace_cleared.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clear & Wipe All Tables:",
-            "body": "Remove all menus, glassware, candle holders & placemats; wipe outdoor marble tops spotless."
-          },
-          {
-            "alert": false,
-            "lead": "Furniture, Floors & Debris:",
-            "body": "Push woven armchairs cleanly under tables; sweep terrace floor & curbs clear of visible litter."
-          },
-          {
-            "alert": true,
-            "lead": "Exterior Lights, Fans & Heaters Off:",
-            "body": "Switch OFF all terrace wall fans, pergola pendant lights, white patio heaters & close parasols."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "02",
-        "title": "Tabletop Decor, Menus & Pillows Stored Indoors",
-        "subtitle": "QR wooden menu stands, placemats, candles, pillows & fans.",
-        "target": "Stowed Safely",
-        "photoUrl": "assets/boho_restaurant_closing_assets/02_terrace_items_stored_indoors.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Collect Menus & Placemats:",
-            "body": "Bring all Boho QR menu blocks, coasters, candles, floral vases & woven placemats indoors cleanly."
-          },
-          {
-            "alert": false,
-            "lead": "Bag Pillows & Protect Softs:",
-            "body": "Place outdoor throw pillows/cushions inside clear plastic bags away from night dampness & dust."
-          },
-          {
-            "alert": false,
-            "lead": "Bring Pedestal Fans In:",
-            "body": "Move Fresh standing terrace fans indoors by the sideboard and coil cords safely off walkways."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "03",
         "title": "Cutlery Trays, Condiments & Linen Stored",
         "subtitle": "Sorted flatware trays, sugar/packets, linen basket & salt/pepper.",
         "target": "Sorted & Clean",
@@ -945,12 +807,8 @@
         ]
       },
       {
-        "type": "group",
-        "title": "B. Indoor Dining Hall, Kids Play Room & Overnight Security Lock-Up"
-      },
-      {
         "type": "item",
-        "num": "04",
+        "num": "02",
         "title": "Indoor Dining Hall — Reset, Swept & Powered Down",
         "subtitle": "Banquettes, marble tables, tile floor, AC & pendant lighting.",
         "target": "Swept & Locked",
@@ -977,7 +835,7 @@
       },
       {
         "type": "item",
-        "num": "05",
+        "num": "03",
         "title": "Kids Play Room — Toy Reset & Shutters Locked",
         "subtitle": "Train table, play kitchen, stuffed toy shelf, teepee & shutters.",
         "target": "Reset & Locked",
@@ -1003,12 +861,8 @@
         ]
       },
       {
-        "type": "group",
-        "title": "C. Restrooms, Entrance Doors, POS & Cleaning Areas"
-      },
-      {
         "type": "item",
-        "num": "06",
+        "num": "04",
         "title": "Guest Restrooms — Clean & Restocked",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
@@ -1025,7 +879,7 @@
       },
       {
         "type": "item",
-        "num": "07",
+        "num": "05",
         "title": "Entrance Glass, Doors & Locks",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
@@ -1042,7 +896,7 @@
       },
       {
         "type": "item",
-        "num": "08",
+        "num": "06",
         "title": "POS Shift Close & Charging",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
@@ -1059,7 +913,7 @@
       },
       {
         "type": "item",
-        "num": "09",
+        "num": "07",
         "title": "Back Areas, Chemicals & Trash Bins",
         "subtitle": "Printed Daily SOP Control",
         "target": "Verified OK",
@@ -1071,6 +925,88 @@
             "alert": false,
             "lead": "SOP Control:",
             "body": "Rinse & store color-coded mops/cloths in back utility area; ensure all chemical bottles remain clearly labeled; seal waste bags & clean trash storage zone."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bar_opening_checklist_boho",
+    "name": "BOHO Cafe & Restaurant — Bar (Opening)",
+    "restaurant": "BOHO Cafe & Restaurant",
+    "department": "Bar",
+    "shiftType": "Opening",
+    "accent": "#0e7490",
+    "assetsFolder": "boho_opening_assets",
+    "itemCount": 3,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Red Bull Fridge, Beverage Cabinets & Stand Lamps"
+      },
+      {
+        "type": "item",
+        "num": "01",
+        "title": "Recharge Stand Lamps & Red Bull Fridge",
+        "subtitle": "4x gold wireless table lamps & counter Red Bull chiller.",
+        "target": "100% Charged",
+        "photoUrl": "assets/boho_opening_assets/18_brass_table_lamps_redbull.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Recharge the Stand Lamps:",
+            "body": "Verify all 4 brass wireless table lamps are fully charged, test touch LEDs & hide cords neatly."
+          },
+          {
+            "alert": false,
+            "lead": "Red Bull Counter Fridge:",
+            "body": "Wipe wooden chiller glass streak-free, confirm full stock and chilled 0°C–4°C cooling."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Wine, Beer & Soft-Drink Display Cabinet",
+        "subtitle": "Wines, Stella/Sakara/Heineken beer, Schweppes & sodas.",
+        "target": "FIFO & Stocked",
+        "photoUrl": "assets/boho_opening_assets/22_wine_beer_softdrinks_cabinet.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Par Stock & Facing Check:",
+            "body": "Ensure red/rosé wine bottles, beer bottles & Schweppes/Cola/Sprite cases are neatly lined up."
+          },
+          {
+            "alert": false,
+            "lead": "Back Areas & Shelf Hygiene:",
+            "body": "Wipe cabinet shelves dust-free, keep labeled chemicals separate & rotate stock strictly by FIFO."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Alpro Barista Milks, Water & Cups",
+        "subtitle": "Alpro Oat/Almond/Coconut, Puvana water & takeaway.",
+        "target": "Par Ready",
+        "photoUrl": "assets/boho_opening_assets/23_alpro_water_takeaway_cabinet.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Milk & Expiry Verification:",
+            "body": "Check best-before dates on Alpro Barista packs, Lamar milk & bottled juices before coffee service."
+          },
+          {
+            "alert": false,
+            "lead": "Water & Takeaway Stock:",
+            "body": "Restock Puvana still/sparkling glass water, paper coffee cups, lids & cup carriers cleanly."
           }
         ]
       }
@@ -1295,18 +1231,286 @@
     ]
   },
   {
-    "id": "restaurant_opening_checklist_cairo",
+    "id": "cleaning_checklist_boho",
+    "name": "BOHO Cafe & Restaurant — Cleaning",
+    "restaurant": "BOHO Cafe & Restaurant",
+    "department": "Cleaning",
+    "shiftType": "Daily",
+    "accent": "#0e7490",
+    "assetsFolder": "boho_opening_assets",
+    "itemCount": 4,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Guest Restrooms, Vanity, Mirrors & Supplies"
+      },
+      {
+        "type": "item",
+        "num": "01",
+        "title": "Restroom Vanity, Sinks & Soap Amenity",
+        "subtitle": "Sinks clean, mirrors shiny, soap & hand towels stocked.",
+        "target": "Clean & Stocked",
+        "photoUrl": "assets/boho_opening_assets/03_restroom_sinks_mirrors.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean Sinks & No Water Leaks:",
+            "body": "Sanitize twin sinks, mosaic counter & check taps/pipes for zero water leaks; floor clean & dry."
+          },
+          {
+            "alert": false,
+            "lead": "Mirrors, Soap & Hand Towels:",
+            "body": "Polish illuminated mirrors shiny; stock liquid soap, paper hand towels/dryer & scented candle."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Restroom Entry Mirrors & Ladies' View",
+        "subtitle": "Mirror lighting, maintenance check & door signage.",
+        "target": "Fresh & Bright",
+        "photoUrl": "assets/boho_opening_assets/20_restroom_womens_mirror_view.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Lighting & General Condition:",
+            "body": "Verify all restroom lights & oval mirror LEDs work and general maintenance condition is sound."
+          },
+          {
+            "alert": true,
+            "lead": "Fresh Scent & Dry Floor:",
+            "body": "Confirm pleasant fresh fragrance, zero unwanted odors, spotless mirror glass & dry floor."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Guest WC Stall 1 — Sanitized & Logged",
+        "subtitle": "Sanitized toilet, locks working, bin empty & scent fresh.",
+        "target": "Sanitized & Fresh",
+        "photoUrl": "assets/boho_opening_assets/04_restroom_wc_stall.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Sanitize WC & Check Locks:",
+            "body": "Disinfect toilet bowl/seat/flush plate, confirm door lock & lighting work & check no water leaks."
+          },
+          {
+            "alert": false,
+            "lead": "Tissue, Bin & 2-Hr Log:",
+            "body": "Stock paper rolls, empty pedal bin cleanly, check diffuser scent & update 10:00–20:00 WC log."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "04",
+        "title": "Guest WC Stall 2 — Supplies & 2-Hr Log",
+        "subtitle": "Second toilet stall, spare tissue rolls & maintenance.",
+        "target": "Sanitized & Fresh",
+        "photoUrl": "assets/boho_opening_assets/21_restroom_wc_stall_rolls.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Sanitized WC & Dry Floor:",
+            "body": "Confirm porcelain spotless, tiles wiped, floor completely dry and zero damp or bad odors."
+          },
+          {
+            "alert": false,
+            "lead": "Refills, Lock & Purchasing Note:",
+            "body": "Stack 3 spare toilet rolls neatly; confirm door lock works & log any low-stock purchasing needs."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "terrace_opening_checklist_cairo",
     "name": "Le Garage Cairo — Terrace (Opening)",
     "restaurant": "Le Garage Cairo",
     "department": "Terrace",
     "shiftType": "Opening",
     "accent": "#15803d",
     "assetsFolder": "cairo_restaurant_opening_assets",
-    "itemCount": 13,
+    "itemCount": 3,
     "rows": [
       {
         "type": "group",
-        "title": "A. Bar Countertops, Leather & Bamboo Placemats"
+        "title": "A. Outdoor Terrace Tables, Patio Walkways & Heaters"
+      },
+      {
+        "type": "item",
+        "num": "01",
+        "title": "Outdoor Terrace Tables & Banquettes",
+        "subtitle": "Outdoor wooden tables, cushioned terrace sofas & pillows.",
+        "target": "OK",
+        "photoUrl": "assets/cairo_restaurant_opening_assets/08_outdoor_tables.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean Outdoor Tables:",
+            "body": "Wipe all outdoor wooden tabletops clean of morning dust, dew, and smudges."
+          },
+          {
+            "alert": false,
+            "lead": "Terrace Cushions:",
+            "body": "Brush off terrace bench cushions and straighten throw pillows evenly."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Outdoor Patio Chairs & Walkways",
+        "subtitle": "Outdoor armchairs, wooden armrests & seating alignment.",
+        "target": "OK",
+        "photoUrl": "assets/cairo_restaurant_opening_assets/09_outdoor_chairs.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean Outdoor Chairs:",
+            "body": "Wipe wooden armrests, grey fabric seats, and frames of all patio chairs."
+          },
+          {
+            "alert": false,
+            "lead": "Align Seating:",
+            "body": "Position outdoor chairs evenly along tables with clear guest walkways."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Outdoor Gas Heaters — Dust-Free",
+        "subtitle": "Standing black gas patio heaters, mesh guards & umbrellas.",
+        "target": "OK",
+        "photoUrl": "assets/cairo_restaurant_opening_assets/10_patio_heaters.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Heaters Free from Dust:",
+            "body": "Wipe standing heater housings, bases, and protective mesh guards completely dust-free."
+          },
+          {
+            "alert": false,
+            "lead": "Fuel & Umbrellas:",
+            "body": "Verify gas tank levels for evening readiness and open umbrellas as weather requires."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "terrace_closing_checklist_cairo",
+    "name": "Le Garage Cairo — Terrace (Closing)",
+    "restaurant": "Le Garage Cairo",
+    "department": "Terrace",
+    "shiftType": "Closing",
+    "accent": "#1d4ed8",
+    "assetsFolder": "cairo_restaurant_closing_assets",
+    "itemCount": 3,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Outdoor Terrace, Facade, Heaters & Umbrellas"
+      },
+      {
+        "type": "item",
+        "num": "01",
+        "title": "Terrace & Banquette Seating",
+        "subtitle": "Wooden tables, tan upholstered banquettes & chairs.",
+        "target": "OK",
+        "photoUrl": "assets/cairo_restaurant_closing_assets/01_terrace_banquette.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean & Arrange Tables/Chairs:",
+            "body": "Wipe all wooden tabletops, brush crumbs from upholstered banquettes, and tuck chairs evenly."
+          },
+          {
+            "alert": false,
+            "lead": "Walkways & Umbrellas:",
+            "body": "Keep terrace aisle completely clear and confirm background umbrellas are closed."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Entrance, Facade & Front Patio",
+        "subtitle": "LE GARAGE storefront, glass doors & exterior high-tops.",
+        "target": "OK",
+        "photoUrl": "assets/cairo_restaurant_closing_assets/02_entrance_facade.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean & Arrange Exterior:",
+            "body": "Wipe exterior tables and square chairs cleanly at storefront entrance."
+          },
+          {
+            "alert": false,
+            "lead": "Sweep & Mop Threshold:",
+            "body": "Sweep and damp-mop stone terrace tiles and doorway threshold free of debris."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Patio Perimeter, Heaters & Umbrellas",
+        "subtitle": "Outer patio tables, high-tops & freestanding gas heaters.",
+        "target": "OK",
+        "photoUrl": "assets/cairo_restaurant_closing_assets/03_patio_heaters_umbrellas.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean & Arrange Furniture:",
+            "body": "Clear and wipe perimeter high-tops and dining tables; align chairs neatly."
+          },
+          {
+            "alert": true,
+            "lead": "Heaters & Umbrellas Safety:",
+            "body": "Close and secure umbrellas; turn off all gas patio heaters, shut valves & verify pilot lights out."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant_inside_opening_cairo",
+    "name": "Le Garage Cairo — Restaurant Inside (Opening)",
+    "restaurant": "Le Garage Cairo",
+    "department": "Restaurant Inside",
+    "shiftType": "Opening",
+    "accent": "#15803d",
+    "assetsFolder": "cairo_restaurant_opening_assets",
+    "itemCount": 10,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Countertops, Indoor Dining Hall, Lamps & Kids Corner"
       },
       {
         "type": "item",
@@ -1373,10 +1577,6 @@
             "body": "Inspect edges for fraying or food stains; replace damaged mats immediately."
           }
         ]
-      },
-      {
-        "type": "group",
-        "title": "B. Indoor Dining Hall, Chairs, Hanging Lamps & Window Banquettes"
       },
       {
         "type": "item",
@@ -1467,82 +1667,8 @@
         ]
       },
       {
-        "type": "group",
-        "title": "C. Outdoor Terrace Tables, Seating & Dust-Free Heaters"
-      },
-      {
         "type": "item",
         "num": "08",
-        "title": "Outdoor Terrace Tables & Banquettes",
-        "subtitle": "Outdoor wooden tables, cushioned terrace sofas & pillows.",
-        "target": "OK",
-        "photoUrl": "assets/cairo_restaurant_opening_assets/08_outdoor_tables.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Outdoor Tables:",
-            "body": "Wipe all outdoor wooden tabletops clean of morning dust, dew, and smudges."
-          },
-          {
-            "alert": false,
-            "lead": "Terrace Cushions:",
-            "body": "Brush off terrace bench cushions and straighten throw pillows evenly."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "09",
-        "title": "Outdoor Patio Chairs & Walkways",
-        "subtitle": "Outdoor armchairs, wooden armrests & seating alignment.",
-        "target": "OK",
-        "photoUrl": "assets/cairo_restaurant_opening_assets/09_outdoor_chairs.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Outdoor Chairs:",
-            "body": "Wipe wooden armrests, grey fabric seats, and frames of all patio chairs."
-          },
-          {
-            "alert": false,
-            "lead": "Align Seating:",
-            "body": "Position outdoor chairs evenly along tables with clear guest walkways."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "10",
-        "title": "Outdoor Gas Heaters — Dust-Free",
-        "subtitle": "Standing black gas patio heaters, mesh guards & umbrellas.",
-        "target": "OK",
-        "photoUrl": "assets/cairo_restaurant_opening_assets/10_patio_heaters.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Heaters Free from Dust:",
-            "body": "Wipe standing heater housings, bases, and protective mesh guards completely dust-free."
-          },
-          {
-            "alert": false,
-            "lead": "Fuel & Umbrellas:",
-            "body": "Verify gas tank levels for evening readiness and open umbrellas as weather requires."
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "title": "D. Kids Corner, Wall Bike Decor & Toy Organization"
-      },
-      {
-        "type": "item",
-        "num": "11",
         "title": "Kids Area & Wooden Playhouse",
         "subtitle": "Kids corner wooden playhouse shelves, wall mesh & floor mat.",
         "target": "OK",
@@ -1564,7 +1690,7 @@
       },
       {
         "type": "item",
-        "num": "12",
+        "num": "09",
         "title": "Kids Area — Decorative Wall Bike",
         "subtitle": "Wall-mounted blue front bike wheel, handlebars & headlight.",
         "target": "OK",
@@ -1586,7 +1712,7 @@
       },
       {
         "type": "item",
-        "num": "13",
+        "num": "10",
         "title": "Kids Toys — Sanitize & Arrange Nicely",
         "subtitle": "Toy trucks, dinosaurs, play kitchen, plush toys & shelves.",
         "target": "OK",
@@ -1609,92 +1735,22 @@
     ]
   },
   {
-    "id": "restaurant_closing_checklist_cairo",
-    "name": "Le Garage Cairo — Terrace (Closing)",
+    "id": "restaurant_inside_closing_cairo",
+    "name": "Le Garage Cairo — Restaurant Inside (Closing)",
     "restaurant": "Le Garage Cairo",
-    "department": "Terrace",
+    "department": "Restaurant Inside",
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "cairo_restaurant_closing_assets",
-    "itemCount": 13,
+    "itemCount": 10,
     "rows": [
       {
         "type": "group",
-        "title": "A. Outdoor Terrace, Patio Heaters, Umbrellas & Entrance Reset"
+        "title": "A. Indoor Hall, Pick-Up Counter, Bottles, Tuk-Tuk & Lock-Up"
       },
       {
         "type": "item",
         "num": "01",
-        "title": "Terrace & Banquette Seating",
-        "subtitle": "Wooden tables, tan upholstered banquettes & chairs.",
-        "target": "OK",
-        "photoUrl": "assets/cairo_restaurant_closing_assets/01_terrace_banquette.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean & Arrange Tables/Chairs:",
-            "body": "Wipe all wooden tabletops, brush crumbs from upholstered banquettes, and tuck chairs evenly."
-          },
-          {
-            "alert": false,
-            "lead": "Walkways & Umbrellas:",
-            "body": "Keep terrace aisle completely clear and confirm background umbrellas are closed."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "02",
-        "title": "Entrance, Facade & Front Patio",
-        "subtitle": "LE GARAGE storefront, glass doors & exterior high-tops.",
-        "target": "OK",
-        "photoUrl": "assets/cairo_restaurant_closing_assets/02_entrance_facade.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean & Arrange Exterior:",
-            "body": "Wipe exterior tables and square chairs cleanly at storefront entrance."
-          },
-          {
-            "alert": false,
-            "lead": "Sweep & Mop Threshold:",
-            "body": "Sweep and damp-mop stone terrace tiles and doorway threshold free of debris."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "03",
-        "title": "Patio Perimeter, Heaters & Umbrellas",
-        "subtitle": "Outer patio tables, high-tops & freestanding gas heaters.",
-        "target": "OK",
-        "photoUrl": "assets/cairo_restaurant_closing_assets/03_patio_heaters_umbrellas.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean & Arrange Furniture:",
-            "body": "Clear and wipe perimeter high-tops and dining tables; align chairs neatly."
-          },
-          {
-            "alert": true,
-            "lead": "Heaters & Umbrellas Safety:",
-            "body": "Close and secure umbrellas; turn off all gas patio heaters, shut valves & verify pilot lights out."
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "title": "B. Indoor Dining Hall, Pick-Up Counter, Cutlery & Condiments"
-      },
-      {
-        "type": "item",
-        "num": "04",
         "title": "Indoor Tables, Chairs & Banquettes",
         "subtitle": "Large wooden tables, dining chairs & leather banquettes.",
         "target": "OK",
@@ -1716,7 +1772,7 @@
       },
       {
         "type": "item",
-        "num": "05",
+        "num": "02",
         "title": "Pick-Up Counter — Soap Wash & Shelf",
         "subtitle": "Black granite pass counter, wooden boxes & stacked plates.",
         "target": "OK",
@@ -1738,7 +1794,7 @@
       },
       {
         "type": "item",
-        "num": "06",
+        "num": "03",
         "title": "Cutlery Boxes, Napkins & Menus",
         "subtitle": "Service station sorting trays, silverware & menu caddies.",
         "target": "OK",
@@ -1760,7 +1816,7 @@
       },
       {
         "type": "item",
-        "num": "07",
+        "num": "04",
         "title": "Salt & Pepper Grinders",
         "subtitle": "Tabletop salt and pepper mills on service counter.",
         "target": "OK",
@@ -1781,12 +1837,8 @@
         ]
       },
       {
-        "type": "group",
-        "title": "C. Sauce Bottles, Tuk-Tuk Display & Final Lock-Up Check"
-      },
-      {
         "type": "item",
-        "num": "08",
+        "num": "05",
         "title": "Ketchup & BBQ — Refill Bottles",
         "subtitle": "Bulk condiment jugs, funnel & squeeze bottles.",
         "target": "OK",
@@ -1808,7 +1860,7 @@
       },
       {
         "type": "item",
-        "num": "09",
+        "num": "06",
         "title": "Ketchup & BBQ — Wash Nozzles & Stage",
         "subtitle": "Bar sink nozzle wash & drying mat setup.",
         "target": "OK",
@@ -1830,7 +1882,7 @@
       },
       {
         "type": "item",
-        "num": "10",
+        "num": "07",
         "title": "Tuk-Tuk Display — Remove Curtain",
         "subtitle": "Decorative blue tuk-tuk & detachable black rubber curtain.",
         "target": "OK",
@@ -1852,7 +1904,7 @@
       },
       {
         "type": "item",
-        "num": "11",
+        "num": "08",
         "title": "Tuk-Tuk Black Curtain — Wash & Dry",
         "subtitle": "Bar sink detergent scrub & drying of rubber strip curtain.",
         "target": "OK",
@@ -1874,7 +1926,7 @@
       },
       {
         "type": "item",
-        "num": "12",
+        "num": "09",
         "title": "Tuk-Tuk Black Curtain — Re-Install",
         "subtitle": "Clean dry curtain fixed back onto tuk-tuk frame.",
         "target": "OK",
@@ -1896,7 +1948,7 @@
       },
       {
         "type": "item",
-        "num": "13",
+        "num": "10",
         "title": "Last Check — Floor, Stools & Lock-Up",
         "subtitle": "Main dining floor, bar stools, POS terminals, lights & doors.",
         "target": "OK",
@@ -3451,18 +3503,18 @@
     ]
   },
   {
-    "id": "opening_checklist_legarage",
+    "id": "terrace_opening_checklist_legarage",
     "name": "Le Garage El Gouna — Terrace (Opening)",
     "restaurant": "Le Garage El Gouna",
     "department": "Terrace",
     "shiftType": "Opening",
     "accent": "#15803d",
     "assetsFolder": "opening_checklist_assets",
-    "itemCount": 11,
+    "itemCount": 6,
     "rows": [
       {
         "type": "group",
-        "title": "A. Outdoor Terrace, Promenade & Patio Equipment"
+        "title": "A. Outdoor Terrace, Promenade Tables & Patio Heaters"
       },
       {
         "type": "item",
@@ -3605,14 +3657,174 @@
             "body": "Clean glass entry doors, wipe entrance bar stools, and keep walkways unobstructed."
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "id": "terrace_closing_checklist_legarage",
+    "name": "Le Garage El Gouna — Terrace (Closing)",
+    "restaurant": "Le Garage El Gouna",
+    "department": "Terrace",
+    "shiftType": "Closing",
+    "accent": "#1d4ed8",
+    "assetsFolder": "closing_checklist_assets",
+    "itemCount": 6,
+    "rows": [
       {
         "type": "group",
-        "title": "B. Indoor Dining Hall, Pick-Up Bar, Cutlery Boxes & Cashier"
+        "title": "A. Outdoor Cushions, Promenade Tables, Umbrellas & Heaters"
       },
       {
         "type": "item",
-        "num": "07",
+        "num": "01",
+        "title": "Remove Outdoor Cushions Indoors",
+        "subtitle": "Front patio wooden benches & coffee tables cleared for night.",
+        "target": "OK",
+        "photoUrl": "assets/closing_checklist_assets/10_sofas_removed_outside.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Remove Sofas Indoors:",
+            "body": "Bring all outdoor grey sofa cushions and throw pillows inside for overnight storage."
+          },
+          {
+            "alert": false,
+            "lead": "Wipe Bare Benches:",
+            "body": "Clear and wipe bare wooden benches and glass coffee tables clean."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Promenade Tables & Chairs — Clean",
+        "subtitle": "Long Marina promenade glass-top dining tables & metal chairs.",
+        "target": "OK",
+        "photoUrl": "assets/closing_checklist_assets/12_promenade_tables_chairs.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean Tables & Chairs:",
+            "body": "Clear all items; wipe glass tabletops, wooden seats, and metal backrests."
+          },
+          {
+            "alert": false,
+            "lead": "Tuck Chairs Evenly:",
+            "body": "Align chairs neatly along both sides and ends of each dining table."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Patio Tables & Benches — Arrange",
+        "subtitle": "Front terrace wooden lounge benches & coffee tables.",
+        "target": "OK",
+        "photoUrl": "assets/closing_checklist_assets/14_patio_tables_benches.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Arrange Furniture:",
+            "body": "Align all wooden benches, coffee tables, and chairs in standard closing layout."
+          },
+          {
+            "alert": false,
+            "lead": "Check Pavers:",
+            "body": "Clear any visible debris or trash around terrace seating frames."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "04",
+        "title": "Patio Umbrellas — Cover Seating",
+        "subtitle": "Outdoor canvas umbrellas & weighted rolling bases.",
+        "target": "OK",
+        "photoUrl": "assets/closing_checklist_assets/13_umbrellas_cover.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Organize Umbrellas:",
+            "body": "Position and set patio umbrellas to cover outdoor tables and seating properly."
+          },
+          {
+            "alert": false,
+            "lead": "Weighted Bases:",
+            "body": "Confirm rolling bases are centered and locking pins are secured."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "05",
+        "title": "Outdoor Gas Patio Heaters",
+        "subtitle": "Freestanding black cylinder gas heaters along patio.",
+        "target": "OK",
+        "photoUrl": "assets/closing_checklist_assets/15_patio_heaters.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Switch Off & Shut Gas:",
+            "body": "Turn off all patio heaters and close gas cylinder valves completely."
+          },
+          {
+            "alert": false,
+            "lead": "Cool & Organize:",
+            "body": "Allow units to cool and position heaters neatly between wooden benches."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "06",
+        "title": "Final Exterior Check Before Leaving",
+        "subtitle": "Full terrace walkthrough, lighting & lock-up verification.",
+        "target": "OK",
+        "photoUrl": "assets/closing_checklist_assets/18_final_exterior.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Full Walkthrough:",
+            "body": "Inspect entire terrace from entrance to promenade: seating, umbrellas, and heaters."
+          },
+          {
+            "alert": true,
+            "lead": "Lock-Up & Lights:",
+            "body": "Verify cushions are stored inside, doors are locked, and non-security lights off."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant_inside_opening_legarage",
+    "name": "Le Garage El Gouna — Restaurant Inside (Opening)",
+    "restaurant": "Le Garage El Gouna",
+    "department": "Restaurant Inside",
+    "shiftType": "Opening",
+    "accent": "#15803d",
+    "assetsFolder": "opening_checklist_assets",
+    "itemCount": 5,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Indoor Dining Hall, Pick-Up Counter, Cutlery & Cashier"
+      },
+      {
+        "type": "item",
+        "num": "01",
         "title": "Indoor Dining Room — Clean & Arrange",
         "subtitle": "High barrel tables, communal dining table, banquettes & A/C.",
         "target": "OK",
@@ -3634,7 +3846,7 @@
       },
       {
         "type": "item",
-        "num": "08",
+        "num": "02",
         "title": "Pick-Up Area & Service Bar Counter",
         "subtitle": "Black stone counter, green bar mats & overhead plate racks.",
         "target": "OK",
@@ -3656,7 +3868,7 @@
       },
       {
         "type": "item",
-        "num": "09",
+        "num": "03",
         "title": "Under-Counter Bar Storage",
         "subtitle": "Wooden cabinet shelves with trays, ice bucket & sanitizer.",
         "target": "OK",
@@ -3678,7 +3890,7 @@
       },
       {
         "type": "item",
-        "num": "10",
+        "num": "04",
         "title": "Wooden Cutlery Boxes & Caddies",
         "subtitle": "Table caddies with napkins, cutlery, sauces & shakers.",
         "target": "OK",
@@ -3700,7 +3912,7 @@
       },
       {
         "type": "item",
-        "num": "11",
+        "num": "05",
         "title": "Cashier Area, POS & Safe",
         "subtitle": "Cashier stand, cash drawer, POS card terminals, safe & extinguishers.",
         "target": "OK",
@@ -3723,18 +3935,18 @@
     ]
   },
   {
-    "id": "terrace_closing_checklist_legarage",
-    "name": "Le Garage El Gouna — Terrace (Closing)",
+    "id": "restaurant_inside_closing_legarage",
+    "name": "Le Garage El Gouna — Restaurant Inside (Closing)",
     "restaurant": "Le Garage El Gouna",
-    "department": "Terrace",
+    "department": "Restaurant Inside",
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "closing_checklist_assets",
-    "itemCount": 9,
+    "itemCount": 3,
     "rows": [
       {
         "type": "group",
-        "title": "A. Outdoor Terrace, Cutlery Boxes & Pick Area"
+        "title": "A. Indoor Hall, Cutlery Boxes & Pick-Up Pass"
       },
       {
         "type": "item",
@@ -3783,28 +3995,6 @@
       {
         "type": "item",
         "num": "03",
-        "title": "Remove Outdoor Cushions Indoors",
-        "subtitle": "Front patio wooden benches & coffee tables cleared for night.",
-        "target": "OK",
-        "photoUrl": "assets/closing_checklist_assets/10_sofas_removed_outside.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Remove Sofas Indoors:",
-            "body": "Bring all outdoor grey sofa cushions and throw pillows inside for overnight storage."
-          },
-          {
-            "alert": false,
-            "lead": "Wipe Bare Benches:",
-            "body": "Clear and wipe bare wooden benches and glass coffee tables clean."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "04",
         "title": "Indoor Hall & Cushions (Tables 2–3)",
         "subtitle": "Indoor dining area, high stools, floor & cushion storage.",
         "target": "OK",
@@ -3821,116 +4011,6 @@
             "alert": false,
             "lead": "Hall & Floor:",
             "body": "Wipe indoor tables, align bar stools neatly, and sweep/mop wood-plank floor."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "05",
-        "title": "Promenade Tables & Chairs — Clean",
-        "subtitle": "Long Marina promenade glass-top dining tables & metal chairs.",
-        "target": "OK",
-        "photoUrl": "assets/closing_checklist_assets/12_promenade_tables_chairs.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Tables & Chairs:",
-            "body": "Clear all items; wipe glass tabletops, wooden seats, and metal backrests."
-          },
-          {
-            "alert": false,
-            "lead": "Tuck Chairs Evenly:",
-            "body": "Align chairs neatly along both sides and ends of each dining table."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "06",
-        "title": "Patio Tables & Benches — Arrange",
-        "subtitle": "Front terrace wooden lounge benches & coffee tables.",
-        "target": "OK",
-        "photoUrl": "assets/closing_checklist_assets/14_patio_tables_benches.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Arrange Furniture:",
-            "body": "Align all wooden benches, coffee tables, and chairs in standard closing layout."
-          },
-          {
-            "alert": false,
-            "lead": "Check Pavers:",
-            "body": "Clear any visible debris or trash around terrace seating frames."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "07",
-        "title": "Patio Umbrellas — Cover Seating",
-        "subtitle": "Outdoor canvas umbrellas & weighted rolling bases.",
-        "target": "OK",
-        "photoUrl": "assets/closing_checklist_assets/13_umbrellas_cover.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Organize Umbrellas:",
-            "body": "Position and set patio umbrellas to cover outdoor tables and seating properly."
-          },
-          {
-            "alert": false,
-            "lead": "Weighted Bases:",
-            "body": "Confirm rolling bases are centered and locking pins are secured."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "08",
-        "title": "Outdoor Gas Patio Heaters",
-        "subtitle": "Freestanding black cylinder gas heaters along patio.",
-        "target": "OK",
-        "photoUrl": "assets/closing_checklist_assets/15_patio_heaters.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Switch Off & Shut Gas:",
-            "body": "Turn off all patio heaters and close gas cylinder valves completely."
-          },
-          {
-            "alert": false,
-            "lead": "Cool & Organize:",
-            "body": "Allow units to cool and position heaters neatly between wooden benches."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "09",
-        "title": "Final Exterior Check Before Leaving",
-        "subtitle": "Full terrace walkthrough, lighting & lock-up verification.",
-        "target": "OK",
-        "photoUrl": "assets/closing_checklist_assets/18_final_exterior.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Full Walkthrough:",
-            "body": "Inspect entire terrace from entrance to promenade: seating, umbrellas, and heaters."
-          },
-          {
-            "alert": true,
-            "lead": "Lock-Up & Lights:",
-            "body": "Verify cushions are stored inside, doors are locked, and non-security lights off."
           }
         ]
       }
@@ -5422,11 +5502,115 @@
     "shiftType": "Closing",
     "accent": "#1d4ed8",
     "assetsFolder": "saigon_closing_assets",
-    "itemCount": 8,
+    "itemCount": 4,
     "rows": [
       {
         "type": "group",
-        "title": "A. Main Station Closing, Cushions/Pillows & Soft Goods Storage"
+        "title": "A. Cushions, Pillows, Terrace Pergola & Lower Deck"
+      },
+      {
+        "type": "item",
+        "num": "01",
+        "title": "Collecting Cushions & Pillows (1/2 — Bench Cushions)",
+        "subtitle": "Rust-terracotta bench & sofa seat cushions stacked indoors.",
+        "target": "Stacked Indoors",
+        "photoUrl": "assets/saigon_closing_assets/02_cushions_stacked_1.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Collect All Seat Cushions:",
+            "body": "Remove all outdoor bench/chair cushions cleanly off terrace seating at close."
+          },
+          {
+            "alert": false,
+            "lead": "Brush & Stack Indoors:",
+            "body": "Shake off crumbs/dust and stack bench cushions neatly on indoor booth tables away from moisture."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Collecting Cushions & Pillows (2/2 — Throw Pillows)",
+        "subtitle": "Patterned & neutral throw pillows sealed inside blue bags.",
+        "target": "Bagged Cleanly",
+        "photoUrl": "assets/saigon_closing_assets/03_pillows_bagged_2.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Bag Throw Pillows:",
+            "body": "Gather all patterned & white accent pillows from terrace/lounge booths into clean blue bags."
+          },
+          {
+            "alert": false,
+            "lead": "Tie & Store Safely:",
+            "body": "Close bag tops cleanly and store indoors off floor aisles so fabric stays dry and spotless."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Terrace Pergola & Glass Balustrade Dining",
+        "subtitle": "Wiped black granite tables, rattan chairs & patio heaters.",
+        "target": "Cleared & Aligned",
+        "photoUrl": "assets/saigon_closing_assets/07_terrace_tables_pergola_1.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clear & Wipe All Tables:",
+            "body": "Remove every glass, menu & ashtray; wipe black terrace table tops clean and streak-free."
+          },
+          {
+            "alert": false,
+            "lead": "Align Chairs & Check Floor:",
+            "body": "Push woven rattan chairs flush under tables, sweep wooden deck clear & shut off patio heaters."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "04",
+        "title": "Lower Deck Terrace & Exterior Floor",
+        "subtitle": "Clean black tables, neatly placed chairs & timber floor.",
+        "target": "Swept & Locked",
+        "photoUrl": "assets/saigon_closing_assets/08_terrace_tables_deck_2.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Wipe Lower Deck Tables:",
+            "body": "Clean every lower patio table & base; ensure floor underneath furniture is swept completely clean."
+          },
+          {
+            "alert": false,
+            "lead": "Verify Zero Leftovers:",
+            "body": "Double-check no glassware, cushions, candles or garbage bags remain outdoors overnight."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant_inside_closing_saigon",
+    "name": "Saigon Restaurant & Bar — Restaurant Inside (Closing)",
+    "restaurant": "Saigon Restaurant & Bar",
+    "department": "Restaurant Inside",
+    "shiftType": "Closing",
+    "accent": "#1d4ed8",
+    "assetsFolder": "saigon_closing_assets",
+    "itemCount": 4,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Main Station, Side Station, Lamps & Candles"
       },
       {
         "type": "item",
@@ -5468,50 +5652,6 @@
       {
         "type": "item",
         "num": "02",
-        "title": "Collecting Cushions & Pillows (1/2 — Bench Cushions)",
-        "subtitle": "Rust-terracotta bench & sofa seat cushions stacked indoors.",
-        "target": "Stacked Indoors",
-        "photoUrl": "assets/saigon_closing_assets/02_cushions_stacked_1.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Collect All Seat Cushions:",
-            "body": "Remove all outdoor bench/chair cushions cleanly off terrace seating at close."
-          },
-          {
-            "alert": false,
-            "lead": "Brush & Stack Indoors:",
-            "body": "Shake off crumbs/dust and stack bench cushions neatly on indoor booth tables away from moisture."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "03",
-        "title": "Collecting Cushions & Pillows (2/2 — Throw Pillows)",
-        "subtitle": "Patterned & neutral throw pillows sealed inside blue bags.",
-        "target": "Bagged Cleanly",
-        "photoUrl": "assets/saigon_closing_assets/03_pillows_bagged_2.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Bag Throw Pillows:",
-            "body": "Gather all patterned & white accent pillows from terrace/lounge booths into clean blue bags."
-          },
-          {
-            "alert": false,
-            "lead": "Tie & Store Safely:",
-            "body": "Close bag tops cleanly and store indoors off floor aisles so fabric stays dry and spotless."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "04",
         "title": "Charge Lights & Collect Candles (1/2 — Bar Lamps)",
         "subtitle": "Wireless brass table lamps on charge & glass candle tray.",
         "target": "On Charge & Dry",
@@ -5533,7 +5673,7 @@
       },
       {
         "type": "item",
-        "num": "05",
+        "num": "03",
         "title": "Charge Lights & Collect Candles (2/2 — Brass Ashtrays)",
         "subtitle": "Stacked gold brass ashtrays/bowls at bar counter.",
         "target": "Polished Pyramid",
@@ -5555,7 +5695,7 @@
       },
       {
         "type": "item",
-        "num": "06",
+        "num": "04",
         "title": "Side Station Closing 2 — Silvers & Napkins",
         "subtitle": "Wooden bowls, plates, rolled guest napkins & cutlery trays.",
         "target": "Next-Day Ready",
@@ -5572,54 +5712,6 @@
             "alert": false,
             "lead": "Fold & Roll Guest Napkins:",
             "body": "Prepare folded & ring-rolled white guest napkins neatly beside ceramic plates & wooden bowls."
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "title": "B. Dining Terrace & Patio Deck Closing Reset"
-      },
-      {
-        "type": "item",
-        "num": "07",
-        "title": "Terrace Pergola & Glass Balustrade Dining",
-        "subtitle": "Wiped black granite tables, rattan chairs & patio heaters.",
-        "target": "Cleared & Aligned",
-        "photoUrl": "assets/saigon_closing_assets/07_terrace_tables_pergola_1.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clear & Wipe All Tables:",
-            "body": "Remove every glass, menu & ashtray; wipe black terrace table tops clean and streak-free."
-          },
-          {
-            "alert": false,
-            "lead": "Align Chairs & Check Floor:",
-            "body": "Push woven rattan chairs flush under tables, sweep wooden deck clear & shut off patio heaters."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "08",
-        "title": "Lower Deck Terrace & Exterior Floor",
-        "subtitle": "Clean black tables, neatly placed chairs & timber floor.",
-        "target": "Swept & Locked",
-        "photoUrl": "assets/saigon_closing_assets/08_terrace_tables_deck_2.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Wipe Lower Deck Tables:",
-            "body": "Clean every lower patio table & base; ensure floor underneath furniture is swept completely clean."
-          },
-          {
-            "alert": false,
-            "lead": "Verify Zero Leftovers:",
-            "body": "Double-check no glassware, cushions, candles or garbage bags remain outdoors overnight."
           }
         ]
       }

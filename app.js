@@ -18,6 +18,8 @@
   const STANDARD_SLOTS = [
     { station: "Terrace", shift: "Opening", label: "Terrace · Opening" },
     { station: "Terrace", shift: "Closing", label: "Terrace · Closing" },
+    { station: "Restaurant Inside", shift: "Opening", label: "Restaurant Inside · Opening" },
+    { station: "Restaurant Inside", shift: "Closing", label: "Restaurant Inside · Closing" },
     { station: "Bar", shift: "Opening", label: "Bar · Opening" },
     { station: "Bar", shift: "Closing", label: "Bar · Closing" },
     { station: "Kitchen", shift: "Opening", label: "Kitchen · Opening" },
