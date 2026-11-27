@@ -269,305 +269,15 @@
     "shiftType": "Opening",
     "accent": "#0e7490",
     "assetsFolder": "boho_opening_assets",
-    "itemCount": 22,
+    "itemCount": 9,
     "rows": [
       {
         "type": "group",
-        "title": "A. Wi-Fi, Cashier POS, Tablets & Music"
+        "title": "A. Indoor Dining Hall, Doors, Climate & Lighting"
       },
       {
         "type": "item",
         "num": "01",
-        "title": "Wi-Fi Quota & Orange Balance Check",
-        "subtitle": "Orange Home Wireless Prepaid (01278396472).",
-        "target": "Active & Paid",
-        "photoUrl": "assets/boho_opening_assets/01_internet_quota_balance.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Verify Data Quota & Balance:",
-            "body": "Check remaining MBs & EGP balance on Orange app before service; recharge immediately if low."
-          },
-          {
-            "alert": false,
-            "lead": "Guest & POS Wi-Fi Test:",
-            "body": "Confirm stable internet signal across indoor dining room, bar counter & marina terrace."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "02",
-        "title": "Start System — Cashier POS & Cash Shift",
-        "subtitle": "Poster POS master terminal (Boho Cafe account).",
-        "target": "System & Cash OK",
-        "photoUrl": "assets/boho_opening_assets/17_cashier_pos_open_shift.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": true,
-            "lead": "Start System & Open Cash Shift:",
-            "body": "Count physical opening float in cashbox, enter exact amount & tap Open in Poster POS."
-          },
-          {
-            "alert": false,
-            "lead": "Drawer & Main Sync Check:",
-            "body": "Verify cash drawer key/trigger operates and billing tablet remains plugged in & online."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "03",
-        "title": "Banque Misr Card Machines & Tablets",
-        "subtitle": "3x Banque Misr card machines, 6x tablets & 1x phone.",
-        "target": "Charged & Working",
-        "photoUrl": "assets/boho_opening_assets/15_pos_terminals_tablets.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Charge & Paper Roll Check:",
-            "body": "Verify all 3 Banque Misr card terminals are ≥80% charged, powered on & loaded with paper."
-          },
-          {
-            "alert": false,
-            "lead": "Connectivity & Settlement:",
-            "body": "Confirm terminals connect smoothly to Wi-Fi so card payments work at opening."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "04",
-        "title": "Waiter Ordering Tablets & Order Phone",
-        "subtitle": "Stacked FOH waiter tablets & bar mobile handset.",
-        "target": "Charged & Tested",
-        "photoUrl": "assets/boho_opening_assets/16_waiter_tablets_stack.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Inspect Every Waiter Device:",
-            "body": "Check battery level, intact screens & clean cases across all 6 tablets and waiter smartphone."
-          },
-          {
-            "alert": false,
-            "lead": "Order Accuracy & Staff Prep:",
-            "body": "Verify Poster app syncs cleanly and confirm staff uniform, menu knowledge & upselling readiness."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "05",
-        "title": "Switch On Amplifier & Router Cabinet",
-        "subtitle": "Sound system amp (SP1–SP5) & router rack under pass.",
-        "target": "Amp & Net On",
-        "photoUrl": "assets/boho_opening_assets/28_audio_router_cabinet.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Switch On Amplifier (SP1–SP5):",
-            "body": "Turn ON main audio amplifier inside slatted cabinet and set zone levels for hall & terrace."
-          },
-          {
-            "alert": false,
-            "lead": "Router Rack Inspection:",
-            "body": "Confirm Wi-Fi router & switch LEDs active/green, wiring neat and cabinet vents unobstructed."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "06",
-        "title": "Play Music — Beach Chill Playlist",
-        "subtitle": "Spotify tablet connected to background audio system.",
-        "target": "Music Playing",
-        "photoUrl": "assets/boho_opening_assets/36_play_music_spotify.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Play Music (Approved Playlist):",
-            "body": "Open Spotify tablet, queue 'Beach Chill' lounge playlist & confirm ≥80% charge or plugged in."
-          },
-          {
-            "alert": false,
-            "lead": "Volume Balance Check:",
-            "body": "Walk indoor dining room and terrace to verify pleasant background volume without harsh spots."
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "title": "B. Waiter Station, Tables, Entrance Doors, AC & Kids Play Room"
-      },
-      {
-        "type": "item",
-        "num": "07",
-        "title": "Waiter Station & Service Shelves",
-        "subtitle": "Polished glassware, torches, Reserved signs & sanitizer.",
-        "target": "Station Ready",
-        "photoUrl": "assets/boho_opening_assets/29_waiter_station_shelves.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Service Station & Glassware:",
-            "body": "Polish glassware spotless; verify Reserved stands, candle holders & linen stacked cleanly."
-          },
-          {
-            "alert": false,
-            "lead": "Labeled Chemicals & Safety:",
-            "body": "Confirm spray sanitizer clearly labeled, properly diluted & stored apart from guest tableware."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "08",
-        "title": "Clean Oil & Vinegar Cruet Set",
-        "subtitle": "Glass double-chamber oil/vinegar cruets & cork stoppers.",
-        "target": "Clean & Refilled",
-        "photoUrl": "assets/boho_opening_assets/31_clean_oil_set.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Oil Set Exterior:",
-            "body": "Wipe glass olive-oil/balsamic cruets spotless of oily drips or fingerprints before service."
-          },
-          {
-            "alert": false,
-            "lead": "Refill & Check Corks:",
-            "body": "Top up oil & vinegar to par levels and ensure natural cork stoppers seal cleanly without crumbs."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "09",
-        "title": "Clean Salt & Pepper Grinder Set",
-        "subtitle": "Gold/glass Himalayan salt & black pepper table mills.",
-        "target": "Spotless & Full",
-        "photoUrl": "assets/boho_opening_assets/35_clean_salt_pepper_set.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Salt & Pepper Set:",
-            "body": "Polish gold grinder caps and clear glass bodies free of smudges, dust or moisture clumping."
-          },
-          {
-            "alert": false,
-            "lead": "Refill & Grinder Test:",
-            "body": "Verify every mill is at least 3/4 filled with pink salt/peppercorns and aligned neatly in wooden tray."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "10",
-        "title": "Folding Cloth Napkins (Gold Rings)",
-        "subtitle": "White linen napkins with gold geometric rings in basket.",
-        "target": "Crisp & Rolled",
-        "photoUrl": "assets/boho_opening_assets/32_folding_napkins_rings.jpg",
-        "contain": true,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Folding Napkins Standard:",
-            "body": "Fold clean, stain-free white cloth napkins evenly and slide gold geometric napkin rings neatly."
-          },
-          {
-            "alert": false,
-            "lead": "Basket Par Level Check:",
-            "body": "Stack uniform folded napkins inside woven basket ready for full indoor & marina covers."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "11",
-        "title": "Paper Napkin Holders Set",
-        "subtitle": "Hobnail & smooth glass holders stocked with folded napkins.",
-        "target": "Stocked Clean",
-        "photoUrl": "assets/boho_opening_assets/33_paper_napkin_set.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Paper Napkin Set Prep:",
-            "body": "Wipe beaded glass napkin holders spotless inside/out before refilling with crisp white napkins."
-          },
-          {
-            "alert": false,
-            "lead": "Uniform Fold & Tray Count:",
-            "body": "Arrange upright folded paper napkins uniformly in all glass cups on service tray for fast turnarounds."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "12",
-        "title": "Clean Cutlery Trays — Gold Flatware",
-        "subtitle": "Sorted gold forks, knives, spoons, tongs & sugar packets.",
-        "target": "Polished & Sorted",
-        "photoUrl": "assets/boho_opening_assets/34_clean_cutlery_trays.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Cutlery Polish:",
-            "body": "Polish gold forks, knives, spoons & serving tongs completely free of water spots using dry cloth."
-          },
-          {
-            "alert": false,
-            "lead": "Sort Compartments & Sugar:",
-            "body": "Separate flatware neatly by type in gray cutlery trays alongside white, brown & pink sugar sticks."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "13",
-        "title": "Sideboard Pass, Printer & Ceramic Plates",
-        "subtitle": "Stacked side plates, wet wipes, napkin bin & Euccoi printer.",
-        "target": "Pass Stocked",
-        "photoUrl": "assets/boho_opening_assets/30_cutlery_trays_printer_plates.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Plates, Wipes & Pass Counter:",
-            "body": "Check stacked ceramic side plates chip-free and spotless; refill wet-wipe/condiment bin & tablet."
-          },
-          {
-            "alert": false,
-            "lead": "Euccoi Receipt Printer Check:",
-            "body": "Ensure thermal service printer is powered ON, online with POS and loaded with fresh paper roll."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "14",
         "title": "Indoor Split AC Units (20°C Standard)",
         "subtitle": "Wall-mounted indoor air conditioning unit.",
         "target": "20°C – 22°C On",
@@ -589,7 +299,7 @@
       },
       {
         "type": "item",
-        "num": "15",
+        "num": "02",
         "title": "Timber Ceiling, Rattan Lamps & Fans",
         "subtitle": "Woven pendant shades, wood ceiling fans & neon sign.",
         "target": "Lit & Dust-Free",
@@ -611,7 +321,7 @@
       },
       {
         "type": "item",
-        "num": "16",
+        "num": "03",
         "title": "Macramé Wall & Hanging Pothos Plant",
         "subtitle": "Knotted rope feature & macramé plant beside arch.",
         "target": "Tidy & Watered",
@@ -633,7 +343,7 @@
       },
       {
         "type": "item",
-        "num": "17",
+        "num": "04",
         "title": "Blue Arched Entrance Door — Upper Glass",
         "subtitle": "Entrance glass, PUSH plate, menu display & host path.",
         "target": "Streak-Free",
@@ -655,7 +365,7 @@
       },
       {
         "type": "item",
-        "num": "18",
+        "num": "05",
         "title": "Terrace French Glass Doors — Spray Clean",
         "subtitle": "Windows & double terrace glass doors.",
         "target": "Spotless Glass",
@@ -677,7 +387,7 @@
       },
       {
         "type": "item",
-        "num": "19",
+        "num": "06",
         "title": "Door Wood Panels & Brass Handles",
         "subtitle": "Doors & handles clean (painted wood panels & trim).",
         "target": "Dust-Free",
@@ -699,7 +409,7 @@
       },
       {
         "type": "item",
-        "num": "20",
+        "num": "07",
         "title": "Indoor Dining — Banquettes & Tables",
         "subtitle": "Tables/chairs arranged, full setup & clean updated menus.",
         "target": "Dining Ready",
@@ -720,8 +430,12 @@
         ]
       },
       {
+        "type": "group",
+        "title": "B. Kids Play Room"
+      },
+      {
         "type": "item",
-        "num": "21",
+        "num": "08",
         "title": "Kids Play Room — Floor Mop & Rug Care",
         "subtitle": "Floors & corners clean; child-safe furniture wipe-down.",
         "target": "Mopped & Safe",
@@ -743,7 +457,7 @@
       },
       {
         "type": "item",
-        "num": "22",
+        "num": "09",
         "title": "Kids Play Room — Full Toy & Area Setup",
         "subtitle": "Play kitchen, train set, house shelf, teepee & toy car.",
         "target": "Neatly Arranged",
@@ -938,15 +652,151 @@
     "shiftType": "Opening",
     "accent": "#0e7490",
     "assetsFolder": "boho_opening_assets",
-    "itemCount": 3,
+    "itemCount": 16,
     "rows": [
       {
         "type": "group",
-        "title": "A. Red Bull Fridge, Beverage Cabinets & Stand Lamps"
+        "title": "A. Wi-Fi, Cashier POS, Tablets & Music"
       },
       {
         "type": "item",
         "num": "01",
+        "title": "Wi-Fi Quota & Orange Balance Check",
+        "subtitle": "Orange Home Wireless Prepaid (01278396472).",
+        "target": "Active & Paid",
+        "photoUrl": "assets/boho_opening_assets/01_internet_quota_balance.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Verify Data Quota & Balance:",
+            "body": "Check remaining MBs & EGP balance on Orange app before service; recharge immediately if low."
+          },
+          {
+            "alert": false,
+            "lead": "Guest & POS Wi-Fi Test:",
+            "body": "Confirm stable internet signal across indoor dining room, bar counter & marina terrace."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "02",
+        "title": "Start System — Cashier POS & Cash Shift",
+        "subtitle": "Poster POS master terminal (Boho Cafe account).",
+        "target": "System & Cash OK",
+        "photoUrl": "assets/boho_opening_assets/17_cashier_pos_open_shift.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": true,
+            "lead": "Start System & Open Cash Shift:",
+            "body": "Count physical opening float in cashbox, enter exact amount & tap Open in Poster POS."
+          },
+          {
+            "alert": false,
+            "lead": "Drawer & Main Sync Check:",
+            "body": "Verify cash drawer key/trigger operates and billing tablet remains plugged in & online."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "03",
+        "title": "Banque Misr Card Machines & Tablets",
+        "subtitle": "3x Banque Misr card machines, 6x tablets & 1x phone.",
+        "target": "Charged & Working",
+        "photoUrl": "assets/boho_opening_assets/15_pos_terminals_tablets.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Charge & Paper Roll Check:",
+            "body": "Verify all 3 Banque Misr card terminals are ≥80% charged, powered on & loaded with paper."
+          },
+          {
+            "alert": false,
+            "lead": "Connectivity & Settlement:",
+            "body": "Confirm terminals connect smoothly to Wi-Fi so card payments work at opening."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "04",
+        "title": "Waiter Ordering Tablets & Order Phone",
+        "subtitle": "Stacked FOH waiter tablets & bar mobile handset.",
+        "target": "Charged & Tested",
+        "photoUrl": "assets/boho_opening_assets/16_waiter_tablets_stack.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Inspect Every Waiter Device:",
+            "body": "Check battery level, intact screens & clean cases across all 6 tablets and waiter smartphone."
+          },
+          {
+            "alert": false,
+            "lead": "Order Accuracy & Staff Prep:",
+            "body": "Verify Poster app syncs cleanly and confirm staff uniform, menu knowledge & upselling readiness."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "05",
+        "title": "Switch On Amplifier & Router Cabinet",
+        "subtitle": "Sound system amp (SP1–SP5) & router rack under pass.",
+        "target": "Amp & Net On",
+        "photoUrl": "assets/boho_opening_assets/28_audio_router_cabinet.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Switch On Amplifier (SP1–SP5):",
+            "body": "Turn ON main audio amplifier inside slatted cabinet and set zone levels for hall & terrace."
+          },
+          {
+            "alert": false,
+            "lead": "Router Rack Inspection:",
+            "body": "Confirm Wi-Fi router & switch LEDs active/green, wiring neat and cabinet vents unobstructed."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "06",
+        "title": "Play Music — Beach Chill Playlist",
+        "subtitle": "Spotify tablet connected to background audio system.",
+        "target": "Music Playing",
+        "photoUrl": "assets/boho_opening_assets/36_play_music_spotify.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Play Music (Approved Playlist):",
+            "body": "Open Spotify tablet, queue 'Beach Chill' lounge playlist & confirm ≥80% charge or plugged in."
+          },
+          {
+            "alert": false,
+            "lead": "Volume Balance Check:",
+            "body": "Walk indoor dining room and terrace to verify pleasant background volume without harsh spots."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "title": "B. Red Bull Fridge, Beverage Cabinets & Stand Lamps"
+      },
+      {
+        "type": "item",
+        "num": "07",
         "title": "Recharge Stand Lamps & Red Bull Fridge",
         "subtitle": "4x gold wireless table lamps & counter Red Bull chiller.",
         "target": "100% Charged",
@@ -968,7 +818,7 @@
       },
       {
         "type": "item",
-        "num": "02",
+        "num": "08",
         "title": "Wine, Beer & Soft-Drink Display Cabinet",
         "subtitle": "Wines, Stella/Sakara/Heineken beer, Schweppes & sodas.",
         "target": "FIFO & Stocked",
@@ -990,7 +840,7 @@
       },
       {
         "type": "item",
-        "num": "03",
+        "num": "09",
         "title": "Alpro Barista Milks, Water & Cups",
         "subtitle": "Alpro Oat/Almond/Coconut, Puvana water & takeaway.",
         "target": "Par Ready",
@@ -1007,6 +857,164 @@
             "alert": false,
             "lead": "Water & Takeaway Stock:",
             "body": "Restock Puvana still/sparkling glass water, paper coffee cups, lids & cup carriers cleanly."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "title": "C. Bar Shelves, Napkins, Cutlery & Condiments"
+      },
+      {
+        "type": "item",
+        "num": "10",
+        "title": "Bar Service Shelves & Glassware",
+        "subtitle": "Polished glassware, torches, Reserved signs & sanitizer.",
+        "target": "Station Ready",
+        "photoUrl": "assets/boho_opening_assets/29_waiter_station_shelves.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Service Station & Glassware:",
+            "body": "Polish glassware spotless; verify Reserved stands, candle holders & linen stacked cleanly."
+          },
+          {
+            "alert": false,
+            "lead": "Labeled Chemicals & Safety:",
+            "body": "Confirm spray sanitizer clearly labeled, properly diluted & stored apart from guest tableware."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "11",
+        "title": "Clean Oil & Vinegar Cruet Set",
+        "subtitle": "Glass double-chamber oil/vinegar cruets & cork stoppers.",
+        "target": "Clean & Refilled",
+        "photoUrl": "assets/boho_opening_assets/31_clean_oil_set.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean Oil Set Exterior:",
+            "body": "Wipe glass olive-oil/balsamic cruets spotless of oily drips or fingerprints before service."
+          },
+          {
+            "alert": false,
+            "lead": "Refill & Check Corks:",
+            "body": "Top up oil & vinegar to par levels and ensure natural cork stoppers seal cleanly without crumbs."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "12",
+        "title": "Clean Salt & Pepper Grinder Set",
+        "subtitle": "Gold/glass Himalayan salt & black pepper table mills.",
+        "target": "Spotless & Full",
+        "photoUrl": "assets/boho_opening_assets/35_clean_salt_pepper_set.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean Salt & Pepper Set:",
+            "body": "Polish gold grinder caps and clear glass bodies free of smudges, dust or moisture clumping."
+          },
+          {
+            "alert": false,
+            "lead": "Refill & Grinder Test:",
+            "body": "Verify every mill is at least 3/4 filled with pink salt/peppercorns and aligned neatly in wooden tray."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "13",
+        "title": "Folding Cloth Napkins (Gold Rings)",
+        "subtitle": "White linen napkins with gold geometric rings in basket.",
+        "target": "Crisp & Rolled",
+        "photoUrl": "assets/boho_opening_assets/32_folding_napkins_rings.jpg",
+        "contain": true,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Folding Napkins Standard:",
+            "body": "Fold clean, stain-free white cloth napkins evenly and slide gold geometric napkin rings neatly."
+          },
+          {
+            "alert": false,
+            "lead": "Basket Par Level Check:",
+            "body": "Stack uniform folded napkins inside woven basket ready for full indoor & marina covers."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "14",
+        "title": "Paper Napkin Holders Set",
+        "subtitle": "Hobnail & smooth glass holders stocked with folded napkins.",
+        "target": "Stocked Clean",
+        "photoUrl": "assets/boho_opening_assets/33_paper_napkin_set.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Paper Napkin Set Prep:",
+            "body": "Wipe beaded glass napkin holders spotless inside/out before refilling with crisp white napkins."
+          },
+          {
+            "alert": false,
+            "lead": "Uniform Fold & Tray Count:",
+            "body": "Arrange upright folded paper napkins uniformly in all glass cups on service tray for fast turnarounds."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "15",
+        "title": "Clean Cutlery Trays — Gold Flatware",
+        "subtitle": "Sorted gold forks, knives, spoons, tongs & sugar packets.",
+        "target": "Polished & Sorted",
+        "photoUrl": "assets/boho_opening_assets/34_clean_cutlery_trays.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Clean Cutlery Polish:",
+            "body": "Polish gold forks, knives, spoons & serving tongs completely free of water spots using dry cloth."
+          },
+          {
+            "alert": false,
+            "lead": "Sort Compartments & Sugar:",
+            "body": "Separate flatware neatly by type in gray cutlery trays alongside white, brown & pink sugar sticks."
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "num": "16",
+        "title": "Sideboard Pass, Printer & Ceramic Plates",
+        "subtitle": "Stacked side plates, wet wipes, napkin bin & Euccoi printer.",
+        "target": "Pass Stocked",
+        "photoUrl": "assets/boho_opening_assets/30_cutlery_trays_printer_plates.jpg",
+        "contain": false,
+        "logType": "OK",
+        "tasks": [
+          {
+            "alert": false,
+            "lead": "Plates, Wipes & Pass Counter:",
+            "body": "Check stacked ceramic side plates chip-free and spotless; refill wet-wipe/condiment bin & tablet."
+          },
+          {
+            "alert": false,
+            "lead": "Euccoi Receipt Printer Check:",
+            "body": "Ensure thermal service printer is powered ON, online with POS and loaded with fresh paper roll."
           }
         ]
       }
