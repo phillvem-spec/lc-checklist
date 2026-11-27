@@ -11,7 +11,7 @@
 </head>
 <body>
   <header class="topbar no-print">
-    <div class="brand">
+    <div class="brand" id="brandHomeLink" style="cursor:pointer;">
       <img src="./icon.svg" alt="L&C Checklist" />
       <div>
         <div class="brand-title" data-i18n="appName">L&C Checklist</div>
@@ -20,8 +20,9 @@
     </div>
 
     <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="create" data-i18n="tabCreate">Create & Drafts</button>
-      <button class="nav-tab" data-tab="walk" data-i18n="tabWalk">Tablet Walk</button>
+      <button class="nav-tab active" data-tab="home" data-i18n="tabHome">Home</button>
+      <button class="nav-tab" data-tab="create" data-i18n="tabCreate">Create</button>
+      <button class="nav-tab" data-tab="walk" data-i18n="tabWalk">Start Check</button>
       <button class="nav-tab" data-tab="print" data-i18n="tabPrint">Print / PDF</button>
     </nav>
 
@@ -36,27 +37,62 @@
   </header>
 
   <main class="container">
+    <!-- ==================== TAB 0: HOME HUB (2 HERO CARDS) ==================== -->
+    <section id="viewHome">
+      <div class="home-hero-head">
+        <h1 class="home-hero-title" data-i18n="homeTitle">What would you like to do?</h1>
+        <p class="home-hero-sub" data-i18n="homeSub">Choose whether to build a checklist or run a daily restaurant check.</p>
+      </div>
+
+      <div class="home-cards-grid">
+        <button type="button" class="hub-card hub-create" id="homeCardCreate">
+          <div class="hub-icon-badge">📝</div>
+          <div class="hub-card-title" data-i18n="homeCreateTitle">Create Checklist</div>
+          <div class="hub-card-desc" data-i18n="homeCreateDesc">Build a new checklist with photos or open and edit existing drafts.</div>
+          <div class="hub-card-cta" data-i18n="homeCreateCta">Open Builder →</div>
+        </button>
+
+        <button type="button" class="hub-card hub-walk" id="homeCardWalk">
+          <div class="hub-icon-badge">✅</div>
+          <div class="hub-card-title" data-i18n="homeWalkTitle">Start Check</div>
+          <div class="hub-card-desc" data-i18n="homeWalkDesc">Pick a restaurant, open a station checklist, and check step by step.</div>
+          <div class="hub-card-cta" data-i18n="homeWalkCta">Start Now →</div>
+        </button>
+      </div>
+    </section>
+
     <!-- ==================== TAB 1: CREATE & DRAFTS ==================== -->
-    <section id="viewCreate">
+    <section id="viewCreate" class="hidden">
       <div id="addStagePanel">
-        <!-- Step 1: Choose Restaurant + Create vs Open Existing -->
-        <div class="panel">
-          <h2 class="panel-title" data-i18n="step1Title">1. Choose Restaurant</h2>
-          <div class="form-grid" style="margin-bottom: 14px;">
-            <div class="field">
-              <label data-i18n="lblRestaurant">Restaurant</label>
-              <select id="selRestaurant">
-                <option value="Le Garage El Gouna">Le Garage El Gouna</option>
-                <option value="Le Garage Cairo">Le Garage Cairo</option>
-                <option value="BOHO Cafe & Restaurant">BOHO Cafe & Restaurant</option>
-                <option value="Saigon Restaurant & Bar">Saigon Restaurant & Bar</option>
-                <option value="__other__" data-i18n="optOtherRestaurant">Other (type name)...</option>
-              </select>
+        <!-- 4 Restaurant Picker Cards (Create Flow) -->
+        <div id="createRestPickerPanel" class="panel">
+          <h2 class="panel-title" data-i18n="pickRestTitle">Choose Your Restaurant</h2>
+          <p style="margin:-4px 0 12px;font-size:13px;color:var(--muted);" data-i18n="pickRestSub">Tap a restaurant card to continue.</p>
+          <div id="createRestaurantCards" class="rest-cards-grid"></div>
+          <div class="row-flex" style="margin-top: 12px;">
+            <button type="button" class="btn btn-sm" id="btnCreateOtherRest" data-i18n="optOtherRestaurant">Other (type name)...</button>
+            <div class="row-flex hidden" id="customRestaurantWrap" style="flex:1; min-width: 220px;">
+              <input type="text" id="inpCustomRestaurant" placeholder="Restaurant Name" style="flex:1;" />
+              <button type="button" class="btn btn-primary btn-sm" id="btnConfirmCustomRest">OK</button>
             </div>
-            <div class="field hidden" id="customRestaurantWrap">
-              <label data-i18n="lblCustomRestaurant">Restaurant Name</label>
-              <input type="text" id="inpCustomRestaurant" placeholder="Restaurant Name" />
+          </div>
+          <select id="selRestaurant" class="hidden">
+            <option value="Le Garage El Gouna">Le Garage El Gouna</option>
+            <option value="Le Garage Cairo">Le Garage Cairo</option>
+            <option value="BOHO Cafe & Restaurant">BOHO Cafe & Restaurant</option>
+            <option value="Saigon Restaurant & Bar">Saigon Restaurant & Bar</option>
+            <option value="__other__">Other</option>
+          </select>
+        </div>
+
+        <!-- Step 1: Selected Restaurant Context + Create vs Open Existing -->
+        <div id="createWorkspacePanel" class="panel hidden">
+          <div class="selected-rest-bar">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;" data-i18n="lblSelectedRest">Selected Restaurant</div>
+              <div id="createSelectedRestName" style="font-size:17px;font-weight:800;color:#0f172a;">Le Garage El Gouna</div>
             </div>
+            <button type="button" class="btn btn-sm" id="btnCreateChangeRest" data-i18n="btnChangeRest">← All Restaurants</button>
           </div>
 
           <div style="font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 8px;" data-i18n="lblActionChoice">What would you like to do for this restaurant?</div>
@@ -163,55 +199,65 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: TABLET WALK ==================== -->
+    <!-- ==================== TAB 2: START CHECK ==================== -->
     <section id="viewWalk" class="hidden">
-      <div class="walk-sticky">
-        <div>
-          <div style="font-size: 16px; font-weight: 800;" id="walkTitleDisplay">Checklist Walk</div>
-          <div style="font-size: 12px; color: #94a3b8;" id="walkMetaDisplay"></div>
-        </div>
+      <!-- 4 Restaurant Picker Cards (Walk Flow) -->
+      <div id="walkRestPickerPanel" class="panel">
+        <h2 class="panel-title" data-i18n="pickRestTitle">Choose Your Restaurant</h2>
+        <p style="margin:-4px 0 12px;font-size:13px;color:var(--muted);" data-i18n="pickRestSub">Tap a restaurant card to continue.</p>
+        <div id="walkRestaurantCards" class="rest-cards-grid"></div>
       </div>
 
-      <div class="panel">
-        <div class="form-grid" style="align-items: end;">
-          <div class="field">
-            <label data-i18n="walkSelectRestaurant">Restaurant</label>
-            <select id="walkRestaurantSelect"></select>
+      <div id="walkActiveWrap" class="hidden">
+        <div class="walk-sticky">
+          <div>
+            <div style="font-size: 16px; font-weight: 800;" id="walkTitleDisplay">Checklist Walk</div>
+            <div style="font-size: 12px; color: #94a3b8;" id="walkMetaDisplay"></div>
           </div>
-          <div class="field" id="walkStationField">
-            <label data-i18n="walkSelectStation">Station / Checklist</label>
-            <select id="walkStationSelect"></select>
-          </div>
-          <div class="field" id="walkTopInspectorField">
-            <label data-i18n="lblInspector">Checked By (Manager)</label>
-            <input type="text" id="walkInspector" data-i18n-ph="phInspector" placeholder="Manager name" />
-          </div>
+          <button type="button" class="btn btn-sm" id="btnWalkChangeRest" data-i18n="btnChangeRest">← All Restaurants</button>
         </div>
-      </div>
 
-      <div id="walkCards"></div>
+        <div class="panel">
+          <div class="form-grid" style="align-items: end;">
+            <div class="field hidden">
+              <label data-i18n="walkSelectRestaurant">Restaurant</label>
+              <select id="walkRestaurantSelect"></select>
+            </div>
+            <div class="field" id="walkStationField">
+              <label data-i18n="walkSelectStation">Station / Checklist</label>
+              <select id="walkStationSelect"></select>
+            </div>
+            <div class="field" id="walkTopInspectorField">
+              <label data-i18n="lblInspector">Checked By (Manager)</label>
+              <input type="text" id="walkInspector" data-i18n-ph="phInspector" placeholder="Manager name" />
+            </div>
+          </div>
+        </div>
 
-      <!-- Bottom Sign-Off & Save at the end of the checklist -->
-      <div id="walkFooterPanel" class="panel hidden" style="margin-top: 14px; border: 2px solid #cbd5e1;">
-        <h2 class="panel-title" data-i18n="signOffHeading">Final Sign-Off & Save</h2>
-        <div class="form-grid" style="margin-bottom: 12px;">
-          <div class="field">
-            <label data-i18n="lblInspector">Checked By (Manager)</label>
-            <input type="text" id="walkInspectorBottom" data-i18n-ph="phInspector" placeholder="Manager name" />
+        <div id="walkCards"></div>
+
+        <!-- Bottom Sign-Off & Save at the end of the checklist -->
+        <div id="walkFooterPanel" class="panel hidden" style="margin-top: 14px; border: 2px solid #cbd5e1;">
+          <h2 class="panel-title" data-i18n="signOffHeading">Final Sign-Off & Save</h2>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="field">
+              <label data-i18n="lblInspector">Checked By (Manager)</label>
+              <input type="text" id="walkInspectorBottom" data-i18n-ph="phInspector" placeholder="Manager name" />
+            </div>
           </div>
-        </div>
-        <div class="field" style="margin-bottom: 12px;">
-          <div class="row-flex" style="justify-content: space-between; margin-bottom: 4px;">
-            <label style="margin: 0;" data-i18n="lblSignature">Manager Signature (sign inside the box)</label>
-            <button type="button" class="btn btn-sm" id="btnClearSig" data-i18n="btnClearSig">Clear Signature</button>
+          <div class="field" style="margin-bottom: 12px;">
+            <div class="row-flex" style="justify-content: space-between; margin-bottom: 4px;">
+              <label style="margin: 0;" data-i18n="lblSignature">Manager Signature (sign inside the box)</label>
+              <button type="button" class="btn btn-sm" id="btnClearSig" data-i18n="btnClearSig">Clear Signature</button>
+            </div>
+            <div class="sig-pad-wrap">
+              <canvas id="walkSignatureCanvas" width="560" height="140"></canvas>
+            </div>
           </div>
-          <div class="sig-pad-wrap">
-            <canvas id="walkSignatureCanvas" width="560" height="140"></canvas>
+          <div class="row-flex" style="justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border);">
+            <button type="button" class="btn" id="btnResetWalk" data-i18n="btnResetWalk">Reset</button>
+            <button type="button" class="btn btn-ok btn-lg" id="btnSaveWalk" data-i18n="btnSaveWalk">Save & View Report →</button>
           </div>
-        </div>
-        <div class="row-flex" style="justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border);">
-          <button type="button" class="btn" id="btnResetWalk" data-i18n="btnResetWalk">Reset</button>
-          <button type="button" class="btn btn-ok btn-lg" id="btnSaveWalk" data-i18n="btnSaveWalk">Save & View Report →</button>
         </div>
       </div>
     </section>

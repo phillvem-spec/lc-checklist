@@ -27,11 +27,20 @@
     { station: "Cleaning", shift: "Daily", label: "Cleaning (Housekeeping)" },
   ];
 
+  const RESTAURANT_META = {
+    "Le Garage El Gouna": "Abu Tig Marina · El Gouna",
+    "Le Garage Cairo": "New Cairo",
+    "BOHO Cafe & Restaurant": "Abu Tig Marina · El Gouna",
+    "Saigon Restaurant & Bar": "Abu Tig Marina · El Gouna",
+  };
+
   const state = {
     lang: localStorage.getItem(STORAGE_LANG) || "en",
-    activeTab: "create",
+    activeTab: "home",
     createStage: "add", // "add" (Steps 1-2) | "edit" (Step 3 Draft Editor)
     createMode: null, // null | "create" | "existing"
+    createPickedRestaurant: false,
+    walkPickedRestaurant: false,
     presets: [],
     hiddenPresets: [],
     savedChecklists: [],
@@ -95,6 +104,62 @@
     });
   }
 
+  function countChecklistsForRestaurant(restName) {
+    const saved = state.savedChecklists.filter((c) => c.restaurant === restName);
+    const savedPresetIds = new Set(saved.map((c) => c.sourcePresetId).filter(Boolean));
+    const presets = getVisiblePresets().filter((p) => p.restaurant === restName && !savedPresetIds.has(p.id));
+    return saved.length + presets.length;
+  }
+
+  function renderRestaurantCardsGrid(containerId, activeName, onPick) {
+    const container = $(containerId);
+    if (!container) return;
+    const list = getAllRestaurants();
+    container.innerHTML = list
+      .map((name) => {
+        const cnt = countChecklistsForRestaurant(name);
+        const meta = RESTAURANT_META[name] || (state.lang === "ar" ? "مطعم" : "Restaurant");
+        const countLbl = state.lang === "ar" ? `${cnt} قوائم` : `${cnt} checklists`;
+        return `
+          <button type="button" class="rest-card ${name === activeName ? "selected" : ""}" data-pick-rest="${escapeHtml(name)}">
+            <div>
+              <div class="rest-card-name">${escapeHtml(name)}</div>
+              <div class="rest-card-meta">${escapeHtml(meta)}</div>
+            </div>
+            <span class="rest-card-count">${escapeHtml(countLbl)}</span>
+          </button>`;
+      })
+      .join("");
+    container.querySelectorAll("[data-pick-rest]").forEach((btn) => {
+      btn.addEventListener("click", () => onPick(btn.dataset.pickRest));
+    });
+  }
+
+  function renderCreateRestaurantCards() {
+    renderRestaurantCardsGrid("#createRestaurantCards", state.createPickedRestaurant ? state.checklist.restaurant : "", (name) => {
+      state.checklist.restaurant = name;
+      state.createPickedRestaurant = true;
+      syncFormFromChecklist();
+      syncCreateStage();
+      persistActive();
+    });
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    $$(".nav-tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === tabName));
+    $("#viewHome")?.classList.toggle("hidden", tabName !== "home");
+    $("#viewCreate")?.classList.toggle("hidden", tabName !== "create");
+    $("#viewWalk")?.classList.toggle("hidden", tabName !== "walk");
+    $("#viewPrint")?.classList.toggle("hidden", tabName !== "print");
+    if (tabName === "create") {
+      renderCreateRestaurantCards();
+      syncCreateStage();
+    }
+    if (tabName === "walk") renderWalkCards();
+    if (tabName === "print") renderPrintSheet();
+  }
+
   function syncCreateStage() {
     const isEdit = state.createStage === "edit";
     const addPanel = $("#addStagePanel");
@@ -102,15 +167,26 @@
     if (addPanel) addPanel.classList.toggle("hidden", isEdit);
     if (step3Panel) step3Panel.classList.toggle("hidden", !isEdit);
 
+    if (!isEdit) {
+      $("#createRestPickerPanel")?.classList.toggle("hidden", state.createPickedRestaurant);
+      $("#createWorkspacePanel")?.classList.toggle("hidden", !state.createPickedRestaurant);
+      if ($("#createSelectedRestName")) {
+        $("#createSelectedRestName").textContent = state.checklist.restaurant || "Le Garage El Gouna";
+      }
+      renderCreateRestaurantCards();
+    }
+
     const btnCreate = $("#btnModeCreate");
     const btnExisting = $("#btnModeExisting");
     if (btnCreate) btnCreate.classList.toggle("active", state.createMode === "create");
     if (btnExisting) btnExisting.classList.toggle("active", state.createMode === "existing");
 
-    $("#createDetailsWrap")?.classList.toggle("hidden", state.createMode !== "create");
-    $("#existingPanel")?.classList.toggle("hidden", state.createMode !== "existing");
+    const showDetails = state.createPickedRestaurant && state.createMode === "create";
+    const showExisting = state.createPickedRestaurant && state.createMode === "existing";
+    $("#createDetailsWrap")?.classList.toggle("hidden", !showDetails);
+    $("#existingPanel")?.classList.toggle("hidden", !showExisting);
 
-    if (state.createMode === "existing") {
+    if (showExisting) {
       renderExistingList();
     }
   }
@@ -130,8 +206,7 @@
     renderQueue();
     renderSavedDropdowns();
     renderDraftList();
-    if (state.activeTab === "walk") renderWalkCards();
-    if (state.activeTab === "print") renderPrintSheet();
+    switchTab(state.activeTab);
   }
 
   function syncFormFromChecklist() {
@@ -880,6 +955,22 @@
   }
 
   function renderWalkCards() {
+    const pickerPanel = $("#walkRestPickerPanel");
+    const activeWrap = $("#walkActiveWrap");
+    if (!state.walkPickedRestaurant) {
+      pickerPanel?.classList.remove("hidden");
+      activeWrap?.classList.add("hidden");
+      renderRestaurantCardsGrid("#walkRestaurantCards", "", (name) => {
+        state.walkRestaurant = name;
+        state.walkPickedRestaurant = true;
+        state.walkStepIdx = 0;
+        renderWalkCards();
+      });
+      return;
+    }
+    pickerPanel?.classList.add("hidden");
+    activeWrap?.classList.remove("hidden");
+
     renderWalkSelectors();
     if (!isRestaurantUnlocked(state.walkRestaurant)) return;
 
@@ -1412,17 +1503,53 @@
     syncFormFromChecklist();
     syncCreateStage();
 
-    // Navigation Tabs
+    // Navigation Tabs & Home Hub Cards
     $$(".nav-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        state.activeTab = tab.dataset.tab;
-        $$(".nav-tab").forEach((x) => x.classList.toggle("active", x === tab));
-        $("#viewCreate").classList.toggle("hidden", state.activeTab !== "create");
-        $("#viewWalk").classList.toggle("hidden", state.activeTab !== "walk");
-        $("#viewPrint").classList.toggle("hidden", state.activeTab !== "print");
-        if (state.activeTab === "walk") renderWalkCards();
-        if (state.activeTab === "print") renderPrintSheet();
+        if (tab.dataset.tab === "create" && state.activeTab !== "create" && state.createStage !== "edit") {
+          state.createPickedRestaurant = false;
+          state.createMode = null;
+        }
+        if (tab.dataset.tab === "walk" && state.activeTab !== "walk") {
+          state.walkPickedRestaurant = false;
+        }
+        switchTab(tab.dataset.tab);
       });
+    });
+
+    $("#brandHomeLink")?.addEventListener("click", () => switchTab("home"));
+    $("#homeCardCreate")?.addEventListener("click", () => {
+      state.createStage = "add";
+      state.createMode = null;
+      state.createPickedRestaurant = false;
+      switchTab("create");
+    });
+    $("#homeCardWalk")?.addEventListener("click", () => {
+      state.walkPickedRestaurant = false;
+      switchTab("walk");
+    });
+
+    $("#btnCreateChangeRest")?.addEventListener("click", () => {
+      state.createPickedRestaurant = false;
+      state.createMode = null;
+      syncCreateStage();
+    });
+    $("#btnCreateOtherRest")?.addEventListener("click", () => {
+      $("#customRestaurantWrap")?.classList.toggle("hidden");
+      $("#inpCustomRestaurant")?.focus();
+    });
+    $("#btnConfirmCustomRest")?.addEventListener("click", () => {
+      const name = $("#inpCustomRestaurant").value.trim();
+      if (!name) return;
+      state.checklist.restaurant = name;
+      state.createPickedRestaurant = true;
+      syncFormFromChecklist();
+      syncCreateStage();
+      persistActive();
+    });
+    $("#btnWalkChangeRest")?.addEventListener("click", () => {
+      state.walkPickedRestaurant = false;
+      renderWalkCards();
     });
 
     // Language toggle
@@ -1526,8 +1653,9 @@
     $("#btnMarkReady").addEventListener("click", async () => {
       await saveChecklistWithStatus("ready");
       state.walkRestaurant = state.checklist.restaurant;
+      state.walkPickedRestaurant = true;
       state.walkStepIdx = 0;
-      document.querySelector('[data-tab="walk"]').click();
+      switchTab("walk");
     });
 
     // Walk events (synced top + bottom manager name, signature, bottom Save -> Print/PDF view)
@@ -1575,7 +1703,7 @@
       persistActive();
       $("#chkIncludeWalk").checked = true;
       showToast(t("msgMarkedReady"));
-      document.querySelector('[data-tab="print"]').click();
+      switchTab("print");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
