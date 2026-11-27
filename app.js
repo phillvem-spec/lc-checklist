@@ -15,6 +15,16 @@
     "Saigon Restaurant & Bar",
   ];
 
+  const STANDARD_SLOTS = [
+    { station: "Terrace", shift: "Opening", label: "Terrace · Opening" },
+    { station: "Terrace", shift: "Closing", label: "Terrace · Closing" },
+    { station: "Bar", shift: "Opening", label: "Bar · Opening" },
+    { station: "Bar", shift: "Closing", label: "Bar · Closing" },
+    { station: "Kitchen", shift: "Opening", label: "Kitchen · Opening" },
+    { station: "Kitchen", shift: "Closing", label: "Kitchen · Closing" },
+    { station: "Cleaning", shift: "Daily", label: "Cleaning (Housekeeping)" },
+  ];
+
   const state = {
     lang: localStorage.getItem(STORAGE_LANG) || "en",
     activeTab: "create",
@@ -513,12 +523,67 @@
     const savedPresetIds = new Set(savedForRest.map((c) => c.sourcePresetId).filter(Boolean));
     const presetsForRest = getVisiblePresets().filter((p) => p.restaurant === restName && !savedPresetIds.has(p.id));
 
-    if (!savedForRest.length && !presetsForRest.length) {
-      container.innerHTML = `<p style="color:var(--muted);font-size:13px;margin:0;">${escapeHtml(t("noExistingHint"))}</p>`;
-      return;
-    }
+    const matchSlot = (itemStation, itemShift, slot) => {
+      if (slot.station === "Cleaning") return itemStation === "Cleaning" || itemStation === "Housekeeping";
+      return itemStation === slot.station && itemShift === slot.shift;
+    };
 
-    const savedHtml = savedForRest
+    const usedSaved = new Set();
+    const usedPresets = new Set();
+
+    const slotRowsHtml = STANDARD_SLOTS.map((slot) => {
+      const savedMatches = savedForRest.filter((c) => !usedSaved.has(c.id) && matchSlot(c.station, c.shiftType, slot));
+      const presetMatches = presetsForRest.filter((p) => !usedPresets.has(p.id) && matchSlot(p.department, p.shiftType, slot));
+
+      if (!savedMatches.length && !presetMatches.length) {
+        return `
+          <div class="existing-row">
+            <div class="existing-item-btn" style="cursor:default;background:#fff5f5;border-color:#fecaca;">
+              <span>
+                <span class="status-pill missing" style="margin-inline-end:6px;">${escapeHtml(t("badgeMissing"))}</span>
+                <strong>${escapeHtml(slot.label)}</strong>
+              </span>
+              <button type="button" class="btn btn-sm btn-dark" data-create-slot-st="${escapeHtml(slot.station)}" data-create-slot-sh="${escapeHtml(slot.shift)}">${escapeHtml(t("btnCreateSlot"))}</button>
+            </div>
+          </div>`;
+      }
+
+      const chunks = [];
+      savedMatches.forEach((c) => {
+        usedSaved.add(c.id);
+        const isReady = c.status === "ready";
+        const badge = isReady ? t("badgeReady") : t("badgeDraft");
+        chunks.push(`
+          <div class="existing-row">
+            <button type="button" class="existing-item-btn" data-open-saved="${escapeHtml(c.id)}">
+              <span>
+                <span class="status-pill ${isReady ? "ready" : "draft"}" style="margin-inline-end:6px;">${escapeHtml(badge)}</span>
+                <strong>${escapeHtml(slot.label)}</strong> (${c.steps.length})
+              </span>
+              <span style="color:var(--accent);font-weight:800;">→</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" data-del-saved="${escapeHtml(c.id)}" title="${escapeHtml(t("tipDelete"))}">🗑</button>
+          </div>`);
+      });
+      presetMatches.forEach((p) => {
+        usedPresets.add(p.id);
+        chunks.push(`
+          <div class="existing-row">
+            <button type="button" class="existing-item-btn" data-open-preset="${escapeHtml(p.id)}">
+              <span>
+                <strong>${escapeHtml(slot.label)}</strong> (${p.itemCount})
+              </span>
+              <span style="color:var(--accent);font-weight:800;">→</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" data-del-preset="${escapeHtml(p.id)}" title="${escapeHtml(t("tipDelete"))}">🗑</button>
+          </div>`);
+      });
+      return chunks.join("");
+    }).join("");
+
+    // Any extra custom checklists not matching the 7 standard slots
+    const extraSavedHtml = savedForRest
+      .filter((c) => !usedSaved.has(c.id))
       .map((c) => {
         const isReady = c.status === "ready";
         const badge = isReady ? t("badgeReady") : t("badgeDraft");
@@ -536,22 +601,24 @@
       })
       .join("");
 
-    const presetHtml = presetsForRest
-      .map(
-        (p) => `
-          <div class="existing-row">
-            <button type="button" class="existing-item-btn" data-open-preset="${escapeHtml(p.id)}">
-              <span>
-                <strong>${escapeHtml(p.department)}</strong> · ${escapeHtml(p.shiftType)} (${p.itemCount})
-              </span>
-              <span style="color:var(--accent);font-weight:800;">→</span>
-            </button>
-            <button type="button" class="btn btn-sm btn-danger" data-del-preset="${escapeHtml(p.id)}" title="${escapeHtml(t("tipDelete"))}">🗑</button>
-          </div>`
-      )
-      .join("");
+    container.innerHTML = slotRowsHtml + extraSavedHtml;
 
-    container.innerHTML = savedHtml + presetHtml;
+    container.querySelectorAll("[data-create-slot-st]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.checklist.id = "draft_" + Date.now().toString(36);
+        delete state.checklist.sourcePresetId;
+        state.checklist.status = "draft";
+        state.checklist.station = btn.dataset.createSlotSt;
+        state.checklist.shiftType = btn.dataset.createSlotSh;
+        state.checklist.steps = [];
+        state.walk.items = {};
+        state.walk.signatureDataUrl = "";
+        state.createMode = "create";
+        syncFormFromChecklist();
+        syncCreateStage();
+        persistActive();
+      });
+    });
 
     container.querySelectorAll("[data-open-saved]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -650,6 +717,15 @@
       });
     });
 
+    const matchSlot = (st, sh, slot) => (slot.station === "Cleaning" ? st === "Cleaning" || st === "Housekeeping" : st === slot.station && sh === slot.shift);
+    STANDARD_SLOTS.forEach((slot) => {
+      const hasSaved = state.savedChecklists.some((c) => c.restaurant === restName && matchSlot(c.station, c.shiftType, slot));
+      const hasPreset = getVisiblePresets().some((p) => p.restaurant === restName && matchSlot(p.department, p.shiftType, slot));
+      if (!hasSaved && !hasPreset) {
+        options.push({ key: `missing:${slot.station}:${slot.shift}`, label: `[${t("badgeMissing")}] ${slot.label}`, disabled: true });
+      }
+    });
+
     return options;
   }
 
@@ -671,7 +747,8 @@
 
     const stations = getStationsForRestaurant(state.walkRestaurant);
     const stationSel = $("#walkStationSelect");
-    if (!stations.length) {
+    const firstValid = stations.find((st) => !st.disabled);
+    if (!firstValid) {
       stationSel.innerHTML = `<option value="">—</option>`;
       return;
     }
@@ -680,12 +757,12 @@
     const activeMatch =
       state.checklist.restaurant === state.walkRestaurant && state.checklist.steps.length > 0;
     if (!activeMatch) {
-      loadWalkStationByKey(stations[0].key, false);
+      loadWalkStationByKey(firstValid.key, false);
     }
 
     const updatedStations = getStationsForRestaurant(state.walkRestaurant);
     stationSel.innerHTML = updatedStations
-      .map((st) => `<option value="${escapeHtml(st.key)}">${escapeHtml(st.label)}</option>`)
+      .map((st) => `<option value="${escapeHtml(st.key)}" ${st.disabled ? "disabled" : ""}>${escapeHtml(st.label)}</option>`)
       .join("");
 
     const savedKey = state.checklist?.id ? `saved:${state.checklist.id}` : "";
