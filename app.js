@@ -24,6 +24,7 @@
     alerts: { gmPhone: "", tgToken: "", tgChat: "" },
     unlockedRestaurants: {}, // { [restaurantName]: true }
     walkRestaurant: "Le Garage El Gouna",
+    walkStepIdx: 0,
     pendingUnlock: null, // { restaurant, onSuccess }
     queuePhotos: [], // [{ id, name, dataUrl }]
     checklist: {
@@ -633,6 +634,7 @@
     }
     state.walk.items = {};
     state.walk.signatureDataUrl = "";
+    state.walkStepIdx = 0;
     clearSignatureCanvas();
     syncFormFromChecklist();
     persistActive();
@@ -724,82 +726,171 @@
     renderWalkSelectors();
     if (!isRestaurantUnlocked(state.walkRestaurant)) return;
 
+    const total = state.checklist.steps.length;
     $("#walkTitleDisplay").textContent = `${state.checklist.restaurant} — ${state.checklist.station} (${state.checklist.shiftType})`;
-    $("#walkMetaDisplay").textContent = `${state.checklist.steps.length} stations`;
+    $("#walkMetaDisplay").textContent = `${total} stations`;
     $("#walkInspector").value = state.walk.inspector || "";
     $("#walkInspectorBottom").value = state.walk.inspector || "";
     restoreSignatureCanvas();
 
     const container = $("#walkCards");
-    if (!state.checklist.steps.length) {
+    const footerPanel = $("#walkFooterPanel");
+    if (!total) {
       container.innerHTML = `<div class="panel"><p style="color:var(--muted);margin:0;">${escapeHtml(t("emptyDraftHint"))}</p></div>`;
+      footerPanel?.classList.add("hidden");
       updateWalkStats();
       return;
     }
 
+    if (state.walkStepIdx < 0) state.walkStepIdx = 0;
+    if (state.walkStepIdx > total) state.walkStepIdx = total;
+
+    const doneCount = state.checklist.steps.filter((_, i) => state.walk.items[i]?.status).length;
+    const pct = Math.round((doneCount / total) * 100);
+    const isSignOff = state.walkStepIdx >= total;
+    footerPanel?.classList.toggle("hidden", !isSignOff);
+
+    const dotsHtml =
+      state.checklist.steps
+        .map((st, i) => {
+          const stStatus = state.walk.items[i]?.status || "";
+          const cls = [
+            "walk-step-dot",
+            i === state.walkStepIdx ? "active" : "",
+            stStatus === "ok" ? "ok" : stStatus === "issue" ? "issue" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+          return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+        })
+        .join("") +
+      `<button type="button" class="walk-step-dot ${isSignOff ? "active" : ""}" data-jump="${total}">✓</button>`;
+
+    const progressHtml = `
+      <div class="walk-progress-wrap">
+        <div class="walk-progress-top">
+          <span>${isSignOff ? escapeHtml(t("signOffHeading")) : `${state.walkStepIdx + 1} / ${total}`}</span>
+          <div class="row-flex" style="gap:6px;">
+            <button type="button" class="btn btn-sm" id="btnWalkPrev" ${state.walkStepIdx === 0 ? "disabled" : ""}>${escapeHtml(t("btnPrevStep"))}</button>
+            ${
+              isSignOff
+                ? `<button type="button" class="btn btn-sm" id="btnWalkBackSteps">${escapeHtml(t("btnBackToSteps"))}</button>`
+                : state.walkStepIdx < total - 1
+                ? `<button type="button" class="btn btn-sm" id="btnWalkNext">${escapeHtml(t("btnNextStep"))}</button>
+                   <button type="button" class="btn btn-sm btn-dark" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>`
+                : `<button type="button" class="btn btn-sm btn-ok" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>`
+            }
+          </div>
+        </div>
+        <div class="walk-progress-track"><div class="walk-progress-fill" style="width:${pct}%"></div></div>
+        <div class="walk-step-dots">${dotsHtml}</div>
+      </div>`;
+
+    if (isSignOff) {
+      container.innerHTML = progressHtml;
+      updateWalkStats();
+      bindWalkEvents(container, total);
+      return;
+    }
+
+    const idx = state.walkStepIdx;
+    const s = state.checklist.steps[idx];
+    const w = state.walk.items[idx] || { status: "", temp: "", note: "", issuePhoto: "" };
+    const cardCls = w.status === "ok" ? "status-ok" : w.status === "issue" ? "status-issue" : "";
     const chips = window.I18N[state.lang].quickChips || [];
 
-    container.innerHTML = state.checklist.steps
-      .map((s, idx) => {
-        const w = state.walk.items[idx] || { status: "", temp: "", note: "", issuePhoto: "" };
-        const cardCls = w.status === "ok" ? "status-ok" : w.status === "issue" ? "status-issue" : "";
+    const tempHtml = s.needsTemp
+      ? `<div class="field" style="max-width:220px;margin:0 auto 12px;">
+           <label>${escapeHtml(t("lblActualTemp"))}</label>
+           <input type="number" step="0.1" value="${escapeHtml(w.temp)}" placeholder="°C" data-wtemp="${idx}" />
+         </div>`
+      : "";
 
-        const tempHtml = s.needsTemp
-          ? `<div class="field"><label>${escapeHtml(t("lblActualTemp"))}</label>
-               <input type="number" step="0.1" value="${escapeHtml(w.temp)}" placeholder="°C" data-wtemp="${idx}" />
-             </div>`
-          : "";
-
-        const chipsHtml = chips
-          .map((ch) => `<button type="button" class="chip-btn" data-chip="${idx}" data-val="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`)
-          .join("");
-
-        const drawerHtml =
-          w.status === "issue"
-            ? `<div class="issue-drawer">
-                <div class="chips-wrap">${chipsHtml}</div>
-                <div class="field" style="margin-bottom:8px;">
-                  <label>${escapeHtml(t("lblIssueNote"))}</label>
-                  <textarea rows="2" data-wnote="${idx}" placeholder="${escapeHtml(t("phIssueNote"))}">${escapeHtml(w.note)}</textarea>
-                </div>
-                <div class="row-flex">
-                  <label class="btn btn-dark btn-sm">
-                    📷 ${escapeHtml(t("btnTakeIssuePhoto"))}
-                    <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
-                  </label>
-                  <button type="button" class="btn btn-primary btn-sm" data-share="${idx}">📤 ${escapeHtml(t("btnShareIssue"))}</button>
-                  <button type="button" class="btn btn-danger btn-sm" data-tg="${idx}">✈️ ${escapeHtml(t("btnSendTg"))}</button>
-                  <button type="button" class="btn btn-sm" data-wa="${idx}">💬 ${escapeHtml(t("btnOpenWa"))}</button>
-                </div>
-                ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" alt="Issue Photo" />` : ""}
-              </div>`
-            : "";
-
-        return `
-          <div class="walk-card ${cardCls}">
-            <div class="walk-grid">
-              <div class="walk-photo" data-zoom="${escapeHtml(s.photoUrl)}">
-                ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : `<span style="color:#64748b;font-size:12px;">No Photo</span>`}
-              </div>
-              <div>
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-                  <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:5px;font-weight:800;font-size:12px;">${escapeHtml(s.num)}</span>
-                  <strong style="font-size:16px;">${escapeHtml(s.title)}</strong>
-                </div>
-                <p style="margin:0;font-size:13.5px;color:#334155;">${escapeHtml(s.rule)}</p>
-              </div>
-              <div class="walk-actions">
-                ${tempHtml}
-                <button type="button" class="walk-btn ${w.status === "ok" ? "ok-active" : ""}" data-status="${idx}" data-val="ok">✓ ${escapeHtml(t("btnOk"))}</button>
-                <button type="button" class="walk-btn ${w.status === "issue" ? "issue-active" : ""}" data-status="${idx}" data-val="issue">✕ ${escapeHtml(t("btnNotDone"))}</button>
-              </div>
-            </div>
-            ${drawerHtml}
-          </div>`;
-      })
+    const chipsHtml = chips
+      .map((ch) => `<button type="button" class="chip-btn" data-chip="${idx}" data-val="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`)
       .join("");
 
+    const drawerHtml =
+      w.status === "issue"
+        ? `<div class="issue-drawer">
+            <div class="chips-wrap">${chipsHtml}</div>
+            <div class="field" style="margin-bottom:8px;">
+              <label>${escapeHtml(t("lblIssueNote"))}</label>
+              <textarea rows="2" data-wnote="${idx}" placeholder="${escapeHtml(t("phIssueNote"))}">${escapeHtml(w.note)}</textarea>
+            </div>
+            <div class="row-flex">
+              <label class="btn btn-dark btn-sm">
+                📷 ${escapeHtml(t("btnTakeIssuePhoto"))}
+                <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
+              </label>
+              <button type="button" class="btn btn-primary btn-sm" data-share="${idx}">📤 ${escapeHtml(t("btnShareIssue"))}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-tg="${idx}">✈️ ${escapeHtml(t("btnSendTg"))}</button>
+              <button type="button" class="btn btn-sm" data-wa="${idx}">💬 ${escapeHtml(t("btnOpenWa"))}</button>
+            </div>
+            ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" alt="Issue Photo" />` : ""}
+            <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn btn-dark" id="btnIssueContinue">${idx < total - 1 ? escapeHtml(t("btnNextStep")) : escapeHtml(t("btnFinishSign"))}</button>
+            </div>
+          </div>`
+        : `<label class="walk-photo-hint" data-open-cam-hint="${idx}">
+            <span>📷</span>
+            <span>${escapeHtml(t("photoHint"))}</span>
+            <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
+          </label>`;
+
+    container.innerHTML =
+      progressHtml +
+      `<div class="walk-focus-card ${cardCls}">
+        <div class="walk-focus-eyebrow">${escapeHtml(t("correctStandard"))}</div>
+        <div class="walk-focus-title">${escapeHtml(s.num)} · ${escapeHtml(s.title)}</div>
+        <div class="walk-focus-photo" data-zoom="${escapeHtml(s.photoUrl)}">
+          ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : `<span style="color:#64748b;font-size:13px;">No Photo</span>`}
+        </div>
+        <p class="walk-focus-rule">${escapeHtml(s.rule)}</p>
+        ${tempHtml}
+        <div class="walk-focus-buttons">
+          <button type="button" class="walk-big-btn ok ${w.status === "ok" ? "selected" : ""}" data-status="${idx}" data-val="ok">✓ ${escapeHtml(t("btnOk"))}</button>
+          <button type="button" class="walk-big-btn issue ${w.status === "issue" ? "selected" : ""}" data-status="${idx}" data-val="issue">✕ ${escapeHtml(t("btnNotDone"))}</button>
+        </div>
+        ${drawerHtml}
+      </div>`;
+
     updateWalkStats();
+    bindWalkEvents(container, total);
+  }
+
+  function bindWalkEvents(container, total) {
+    container.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.walkStepIdx = Number(btn.dataset.jump);
+        renderWalkCards();
+      });
+    });
+
+    $("#btnWalkPrev")?.addEventListener("click", () => {
+      if (state.walkStepIdx > 0) state.walkStepIdx -= 1;
+      renderWalkCards();
+    });
+
+    $("#btnWalkNext")?.addEventListener("click", () => {
+      if (state.walkStepIdx < total) state.walkStepIdx += 1;
+      renderWalkCards();
+    });
+
+    $("#btnWalkFinish")?.addEventListener("click", () => {
+      state.walkStepIdx = total;
+      renderWalkCards();
+    });
+
+    $("#btnWalkBackSteps")?.addEventListener("click", () => {
+      state.walkStepIdx = Math.max(0, total - 1);
+      renderWalkCards();
+    });
+
+    $("#btnIssueContinue")?.addEventListener("click", () => {
+      state.walkStepIdx = Math.min(total, state.walkStepIdx + 1);
+      renderWalkCards();
+    });
 
     container.querySelectorAll("[data-zoom]").forEach((el) => {
       el.addEventListener("click", () => {
@@ -814,9 +905,12 @@
         const i = Number(btn.dataset.status);
         const val = btn.dataset.val;
         const cur = state.walk.items[i] || { status: "", temp: "", note: "", issuePhoto: "" };
-        cur.status = cur.status === val ? "" : val;
+        cur.status = val;
         state.walk.items[i] = cur;
         persistActive();
+        if (val === "ok") {
+          state.walkStepIdx = Math.min(total, i + 1);
+        }
         renderWalkCards();
       });
     });
@@ -859,6 +953,7 @@
           const url = await fileToCompressedDataUrl(inp.files[0]);
           const i = Number(inp.dataset.idx);
           const cur = state.walk.items[i] || { status: "issue", temp: "", note: "", issuePhoto: "" };
+          cur.status = "issue";
           cur.issuePhoto = url;
           state.walk.items[i] = cur;
           persistActive();
@@ -1342,6 +1437,7 @@
     $("#btnMarkReady").addEventListener("click", async () => {
       await saveChecklistWithStatus("ready");
       state.walkRestaurant = state.checklist.restaurant;
+      state.walkStepIdx = 0;
       document.querySelector('[data-tab="walk"]').click();
     });
 
@@ -1360,6 +1456,7 @@
     });
     $("#btnResetWalk").addEventListener("click", () => {
       state.walk.items = {};
+      state.walkStepIdx = 0;
       clearSignatureCanvas();
       persistActive();
       renderWalkCards();

@@ -500,6 +500,183 @@ input:focus, select:focus, textarea:focus {
 .walk-btn.ok-active { background: #15803d; color: #ffffff; border-color: #15803d; }
 .walk-btn.issue-active { background: #b91c1c; color: #ffffff; border-color: #b91c1c; }
 
+/* Single-Step Walk Card (Reference Screen 1) */
+.walk-progress-wrap {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.walk-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.walk-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.walk-progress-fill {
+  height: 100%;
+  background: #15803d;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.walk-step-dots {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+
+.walk-step-dot {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.walk-step-dot.active {
+  border-color: #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.walk-step-dot.ok {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.walk-step-dot.issue {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.walk-focus-card {
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 18px 16px;
+  max-width: 580px;
+  margin: 0 auto 12px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.walk-focus-card.status-ok { border-color: #16a34a; }
+.walk-focus-card.status-issue { border-color: #dc2626; }
+
+.walk-focus-eyebrow {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #15803d;
+  margin-bottom: 6px;
+}
+
+.walk-focus-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.walk-focus-photo {
+  width: 100%;
+  height: 280px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .walk-focus-photo {
+    height: 230px;
+  }
+}
+
+.walk-focus-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.walk-focus-rule {
+  text-align: center;
+  font-size: 14.5px;
+  color: #1e293b;
+  margin: 0 auto 16px;
+  max-width: 480px;
+  line-height: 1.45;
+}
+
+.walk-focus-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.walk-big-btn {
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  color: #ffffff;
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+.walk-big-btn:active { transform: scale(0.99); }
+.walk-big-btn.ok { background: #15803d; }
+.walk-big-btn.ok.selected { box-shadow: 0 0 0 3px #86efac; }
+.walk-big-btn.issue { background: #b91c1c; }
+.walk-big-btn.issue.selected { box-shadow: 0 0 0 3px #fca5a5; }
+
+.walk-photo-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #475569;
+  cursor: pointer;
+}
+
 .issue-drawer {
   margin-top: 12px;
   padding-top: 12px;
