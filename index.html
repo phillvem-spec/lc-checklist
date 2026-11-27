@@ -200,13 +200,27 @@
         <div id="walkRestaurantCards" class="rest-cards-grid"></div>
       </div>
 
+      <!-- Station / Checklist Picker Cards (Walk Flow) -->
+      <div id="walkStationPickerPanel" class="panel hidden">
+        <div class="selected-rest-bar">
+          <div>
+            <div style="font-size:16px;font-weight:800;color:#0f172a;" id="walkPickerRestName">Le Garage El Gouna</div>
+            <div style="font-size:12.5px;color:var(--muted);font-weight:600;" id="walkPickerTodayMeta"></div>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnWalkChangeRest" data-i18n="btnChangeRest">← All Restaurants</button>
+        </div>
+        <h2 class="panel-title" data-i18n="pickStationTitle">Choose Checklist to Check</h2>
+        <p style="margin:-4px 0 12px;font-size:13px;color:var(--muted);" data-i18n="pickStationSub">Tap the station you want to inspect right now.</p>
+        <div id="walkStationCards" class="station-cards-grid"></div>
+      </div>
+
       <div id="walkActiveWrap" class="hidden">
         <div class="walk-sticky">
           <div>
             <div style="font-size: 16px; font-weight: 800;" id="walkTitleDisplay">Checklist Walk</div>
             <div style="font-size: 12px; color: #94a3b8;" id="walkMetaDisplay"></div>
           </div>
-          <button type="button" class="btn btn-sm" id="btnWalkChangeRest" data-i18n="btnChangeRest">← All Restaurants</button>
+          <button type="button" class="btn btn-sm" id="btnWalkBackToStations" data-i18n="btnBackToStations">← All Stations</button>
         </div>
 
         <div class="panel">
@@ -215,7 +229,7 @@
               <label data-i18n="walkSelectRestaurant">Restaurant</label>
               <select id="walkRestaurantSelect"></select>
             </div>
-            <div class="field" id="walkStationField">
+            <div class="field hidden" id="walkStationField">
               <label data-i18n="walkSelectStation">Station / Checklist</label>
               <select id="walkStationSelect"></select>
             </div>

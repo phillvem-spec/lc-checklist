@@ -7,6 +7,20 @@
   const STORAGE_LANG = "opscheck_ui_lang_v2";
   const STORAGE_UNLOCKED = "lnc_unlocked_restaurants_v1";
   const STORAGE_HIDDEN_PRESETS = "lc_hidden_presets_v1";
+  const STORAGE_DONE_TODAY = "lc_done_today_v1";
+
+  function getTodayDateStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function normalizeStationName(st) {
+    return st === "Housekeeping" ? "Cleaning" : (st || "");
+  }
+
+  function makeDoneSlotKey(rest, station, shift) {
+    return `${getTodayDateStr()}|${rest || ""}|${normalizeStationName(station)}|${shift || ""}`;
+  }
 
   const KNOWN_RESTAURANTS = [
     "Le Garage El Gouna",
@@ -41,6 +55,8 @@
     createMode: null, // null | "create" | "existing"
     createPickedRestaurant: false,
     walkPickedRestaurant: false,
+    walkPickedStation: false,
+    doneToday: {},
     presets: [],
     hiddenPresets: [],
     savedChecklists: [],
@@ -757,6 +773,9 @@
       seenIds.add(state.checklist.id);
       options.push({
         key: "active",
+        station: state.checklist.station,
+        shift: state.checklist.shiftType,
+        count: state.checklist.steps.length,
         label: `${state.checklist.station} (${state.checklist.shiftType}) · ${state.checklist.steps.length}`,
       });
     }
@@ -767,6 +786,10 @@
       const badge = c.status === "ready" ? t("badgeReady") : t("badgeDraft");
       options.push({
         key: `saved:${c.id}`,
+        station: c.station,
+        shift: c.shiftType,
+        count: c.steps.length,
+        statusBadge: badge,
         label: `[${badge}] ${c.station} (${c.shiftType}) · ${c.steps.length}`,
       });
     });
@@ -776,6 +799,9 @@
       if (p.restaurant !== restName || savedPresetIds.has(p.id)) return;
       options.push({
         key: `preset:${p.id}`,
+        station: p.department,
+        shift: p.shiftType,
+        count: p.itemCount,
         label: `${p.department} (${p.shiftType}) · ${p.itemCount}`,
       });
     });
@@ -785,11 +811,110 @@
       const hasSaved = state.savedChecklists.some((c) => c.restaurant === restName && matchSlot(c.station, c.shiftType, slot));
       const hasPreset = getVisiblePresets().some((p) => p.restaurant === restName && matchSlot(p.department, p.shiftType, slot));
       if (!hasSaved && !hasPreset) {
-        options.push({ key: `missing:${slot.station}:${slot.shift}`, label: `[${t("badgeMissing")}] ${slot.label}`, disabled: true });
+        options.push({
+          key: `missing:${slot.station}:${slot.shift}`,
+          station: slot.station,
+          shift: slot.shift,
+          count: 0,
+          label: `[${t("badgeMissing")}] ${slot.label}`,
+          disabled: true,
+        });
       }
     });
 
     return options;
+  }
+
+  function getStationIcon(station) {
+    const s = normalizeStationName(station);
+    if (s === "Terrace") return "🌴";
+    if (s === "Restaurant Inside") return "🍽️";
+    if (s === "Bar") return "🍹";
+    if (s === "Kitchen") return "🔥";
+    if (s === "Cleaning") return "🧼";
+    return "📋";
+  }
+
+  function getDoneTodayInfo(rest, st) {
+    const today = getTodayDateStr();
+    if (st.key && !st.disabled) {
+      const byKey = state.doneToday[`${today}|${rest}|${st.key}`];
+      if (byKey) return byKey;
+    }
+    return state.doneToday[makeDoneSlotKey(rest, st.station, st.shift)] || null;
+  }
+
+  function markChecklistDoneToday(c, inspectorName) {
+    const today = getTodayDateStr();
+    const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const steps = Array.isArray(c.steps) ? c.steps : [];
+    const okCount = steps.filter((_, idx) => state.walk.items[idx]?.status === "ok").length;
+    const record = {
+      inspector: inspectorName,
+      time: nowTime,
+      okCount,
+      totalCount: steps.length,
+    };
+    state.doneToday[makeDoneSlotKey(c.restaurant, c.station, c.shiftType)] = record;
+    if (c.sourcePresetId) state.doneToday[`${today}|${c.restaurant}|preset:${c.sourcePresetId}`] = record;
+    if (c.id) state.doneToday[`${today}|${c.restaurant}|saved:${c.id}`] = record;
+    try {
+      localStorage.setItem(STORAGE_DONE_TODAY, JSON.stringify(state.doneToday));
+    } catch (_) {}
+  }
+
+  function renderWalkStationCards() {
+    const rest = state.walkRestaurant;
+    $("#walkPickerRestName").textContent = rest;
+    const stations = getStationsForRestaurant(rest);
+    const available = stations.filter((st) => !st.disabled);
+    const doneCount = available.filter((st) => Boolean(getDoneTodayInfo(rest, st))).length;
+    $("#walkPickerTodayMeta").textContent = `${t("lblDoneSummary")} ${doneCount} / ${available.length}`;
+
+    const container = $("#walkStationCards");
+    if (!container) return;
+    container.innerHTML = stations
+      .map((st) => {
+        const done = !st.disabled ? getDoneTodayInfo(rest, st) : null;
+        const shiftLower = (st.shift || "").toLowerCase();
+        const shiftCls = shiftLower.includes("open") ? "opening" : shiftLower.includes("clos") ? "closing" : "daily";
+        const displayStation = normalizeStationName(st.station);
+        const cls = ["station-pick-card", done ? "done-today" : "", st.disabled ? "is-missing" : ""].filter(Boolean).join(" ");
+        const statusPill = st.disabled
+          ? `<span class="badge-missing">${escapeHtml(t("badgeMissing"))}</span>`
+          : done
+            ? `<span class="done-today-pill">${escapeHtml(t("badgeDoneToday"))}</span>`
+            : `<span class="station-start-pill">${escapeHtml(t("lblStartCard"))}</span>`;
+        const doneMetaHtml = done
+          ? `<div class="station-done-meta">${escapeHtml(done.inspector)} · ${escapeHtml(done.time)}</div>`
+          : "";
+        return `
+          <button type="button" class="${cls}" data-pick-station="${escapeHtml(st.key)}" ${st.disabled ? "disabled" : ""}>
+            <div class="station-card-top">
+              <span class="station-card-icon">${getStationIcon(displayStation)}</span>
+              <span class="station-shift-pill ${shiftCls}">${escapeHtml(st.shift || "Daily")}</span>
+            </div>
+            <div class="station-card-title">${escapeHtml(displayStation)}</div>
+            ${doneMetaHtml}
+            <div class="station-card-bottom">
+              <span class="station-card-count">${st.disabled ? "—" : `${st.count} ${escapeHtml(t("lblItemsShort"))}`}</span>
+              ${statusPill}
+            </div>
+          </button>`;
+      })
+      .join("");
+
+    container.querySelectorAll("[data-pick-station]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.pickStation;
+        if (!key || key.startsWith("missing:")) return;
+        loadWalkStationByKey(key, false);
+        state.walkPickedStation = true;
+        state.walkStepIdx = 0;
+        renderWalkCards();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
   }
 
   function renderWalkSelectors() {
@@ -803,7 +928,6 @@
       .map((r) => `<option value="${escapeHtml(r)}" ${r === state.walkRestaurant ? "selected" : ""}>${escapeHtml(r)}</option>`)
       .join("");
 
-    $("#walkStationField")?.classList.remove("hidden");
     $("#walkTopInspectorField")?.classList.remove("hidden");
     $("#walkCards")?.classList.remove("hidden");
     $("#walkFooterPanel")?.classList.remove("hidden");
@@ -942,19 +1066,30 @@
 
   function renderWalkCards() {
     const pickerPanel = $("#walkRestPickerPanel");
+    const stationPickerPanel = $("#walkStationPickerPanel");
     const activeWrap = $("#walkActiveWrap");
     if (!state.walkPickedRestaurant) {
       pickerPanel?.classList.remove("hidden");
+      stationPickerPanel?.classList.add("hidden");
       activeWrap?.classList.add("hidden");
       renderRestaurantCardsGrid("#walkRestaurantCards", "", (name) => {
         state.walkRestaurant = name;
         state.walkPickedRestaurant = true;
+        state.walkPickedStation = false;
         state.walkStepIdx = 0;
         renderWalkCards();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
       return;
     }
     pickerPanel?.classList.add("hidden");
+    if (!state.walkPickedStation) {
+      stationPickerPanel?.classList.remove("hidden");
+      activeWrap?.classList.add("hidden");
+      renderWalkStationCards();
+      return;
+    }
+    stationPickerPanel?.classList.add("hidden");
     activeWrap?.classList.remove("hidden");
 
     renderWalkSelectors();
@@ -1446,6 +1581,17 @@
     } catch (_) {
       state.unlockedRestaurants = {};
     }
+    try {
+      const todayPrefix = `${getTodayDateStr()}|`;
+      const rawDone = JSON.parse(localStorage.getItem(STORAGE_DONE_TODAY) || "{}") || {};
+      const prunedDone = {};
+      Object.entries(rawDone).forEach(([k, v]) => {
+        if (k.startsWith(todayPrefix) && v) prunedDone[k] = v;
+      });
+      state.doneToday = prunedDone;
+    } catch (_) {
+      state.doneToday = {};
+    }
     $("#setGmPhone").value = state.alerts.gmPhone || "";
     $("#setTgToken").value = state.alerts.tgToken || "";
     $("#setTgChat").value = state.alerts.tgChat || "";
@@ -1498,6 +1644,7 @@
         }
         if (tab.dataset.tab === "walk" && state.activeTab !== "walk") {
           state.walkPickedRestaurant = false;
+          state.walkPickedStation = false;
         }
         switchTab(tab.dataset.tab);
       });
@@ -1512,6 +1659,7 @@
     });
     $("#homeCardWalk")?.addEventListener("click", () => {
       state.walkPickedRestaurant = false;
+      state.walkPickedStation = false;
       switchTab("walk");
     });
 
@@ -1522,6 +1670,11 @@
     });
     $("#btnWalkChangeRest")?.addEventListener("click", () => {
       state.walkPickedRestaurant = false;
+      state.walkPickedStation = false;
+      renderWalkCards();
+    });
+    $("#btnWalkBackToStations")?.addEventListener("click", () => {
+      state.walkPickedStation = false;
       renderWalkCards();
     });
 
@@ -1627,6 +1780,7 @@
       await saveChecklistWithStatus("ready");
       state.walkRestaurant = state.checklist.restaurant;
       state.walkPickedRestaurant = true;
+      state.walkPickedStation = true;
       state.walkStepIdx = 0;
       switchTab("walk");
     });
@@ -1674,6 +1828,7 @@
         });
       } catch (_) {}
       persistActive();
+      markChecklistDoneToday(state.checklist, inspectorName);
       $("#chkIncludeWalk").checked = true;
       showToast(t("msgMarkedReady"));
       switchTab("print");
