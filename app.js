@@ -212,9 +212,8 @@
   function syncFormFromChecklist() {
     const c = state.checklist;
     const isKnown = KNOWN_RESTAURANTS.includes(c.restaurant);
-    $("#selRestaurant").value = isKnown ? c.restaurant : "__other__";
-    $("#customRestaurantWrap").classList.toggle("hidden", isKnown);
-    $("#inpCustomRestaurant").value = isKnown ? "" : (c.restaurant || "");
+    if (!isKnown) c.restaurant = KNOWN_RESTAURANTS[0];
+    $("#selRestaurant").value = c.restaurant;
 
     const stationSel = $("#selStation");
     const validStations = Array.from(stationSel.options).map((o) => o.value);
@@ -236,20 +235,7 @@
 
   function bindFormInputs() {
     $("#selRestaurant").addEventListener("change", () => {
-      const val = $("#selRestaurant").value;
-      if (val === "__other__") {
-        $("#customRestaurantWrap").classList.remove("hidden");
-        state.checklist.restaurant = $("#inpCustomRestaurant").value.trim() || "Restaurant";
-      } else {
-        $("#customRestaurantWrap").classList.add("hidden");
-        state.checklist.restaurant = val;
-      }
-      persistActive();
-      if (state.createMode === "existing") renderExistingList();
-    });
-
-    $("#inpCustomRestaurant").addEventListener("input", () => {
-      state.checklist.restaurant = $("#inpCustomRestaurant").value.trim() || "Restaurant";
+      state.checklist.restaurant = $("#selRestaurant").value;
       persistActive();
       if (state.createMode === "existing") renderExistingList();
     });
@@ -1533,19 +1519,6 @@
       state.createPickedRestaurant = false;
       state.createMode = null;
       syncCreateStage();
-    });
-    $("#btnCreateOtherRest")?.addEventListener("click", () => {
-      $("#customRestaurantWrap")?.classList.toggle("hidden");
-      $("#inpCustomRestaurant")?.focus();
-    });
-    $("#btnConfirmCustomRest")?.addEventListener("click", () => {
-      const name = $("#inpCustomRestaurant").value.trim();
-      if (!name) return;
-      state.checklist.restaurant = name;
-      state.createPickedRestaurant = true;
-      syncFormFromChecklist();
-      syncCreateStage();
-      persistActive();
     });
     $("#btnWalkChangeRest")?.addEventListener("click", () => {
       state.walkPickedRestaurant = false;
