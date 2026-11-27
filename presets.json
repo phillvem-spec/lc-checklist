@@ -4492,7 +4492,7 @@
     "shiftType": "Opening",
     "accent": "#15803d",
     "assetsFolder": "kitchen_checklist_assets",
-    "itemCount": 34,
+    "itemCount": 16,
     "rows": [
       {
         "type": "group",
@@ -4820,7 +4820,7 @@
       },
       {
         "type": "group",
-        "title": "C. Hot Line Refrigerators, Cookers, Grills, Fryers, Oven & Hoods"
+        "title": "C. Hot Line Refrigerators & Under-Counter Chillers"
       },
       {
         "type": "item",
@@ -4887,10 +4887,26 @@
             "body": "Verify cling wrap and valid date labels on stainless bowls and brown squeeze bottle."
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "kitchen_closing_checklist_legarage",
+    "name": "Le Garage El Gouna — Kitchen (Closing)",
+    "restaurant": "Le Garage El Gouna",
+    "department": "Kitchen",
+    "shiftType": "Closing",
+    "accent": "#15803d",
+    "assetsFolder": "kitchen_checklist_assets",
+    "itemCount": 15,
+    "rows": [
+      {
+        "type": "group",
+        "title": "A. Cookers, Grills, Fryers, Oven & Hood Filters — Deep Clean & Switch Off"
       },
       {
         "type": "item",
-        "num": "17",
+        "num": "01",
         "title": "Gas Cooker & Adjacent Fryer",
         "subtitle": "4-burner commercial gas range, foil drip trays & utensil holder.",
         "target": "Clean & Ready",
@@ -4899,20 +4915,18 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": true,
-            "lead": "Check Gas Cooker Cleaning:",
-            "body": "Verify cast-iron grates, burners, knobs, and stainless body are degreased and clean."
+            "lead": "Degrease & Clean:",
+            "body": "Verify cast-iron grates, burners, knobs, and stainless body are completely degreased."
           },
           {
-            "alert": false,
-            "lead": "Foil & Area Ready:",
-            "body": "Confirm fresh clean foil lines burner trays and gas line/igniters are ready for service."
+            "lead": "Foil & Gas Off:",
+            "body": "Replace soiled burner foil cleanly and confirm all gas valves are shut off."
           }
         ]
       },
       {
         "type": "item",
-        "num": "18",
+        "num": "02",
         "title": "Small Flat-Top Grill & Twin Fryer",
         "subtitle": "Compact griddle plate, rear vent & adjacent 2-basket fryer.",
         "target": "Clean & Ready",
@@ -4934,7 +4948,7 @@
       },
       {
         "type": "item",
-        "num": "19",
+        "num": "03",
         "title": "4-Basket Deep Fryer Bank",
         "subtitle": "Commercial multi-basket fryers, stainless lids & side counter.",
         "target": "Clean & Ready",
@@ -4943,20 +4957,18 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Fryers Clean & Ready:",
-            "body": "Verify fryer exteriors, stainless lids, baskets, and knobs are degreased and wiped."
+            "lead": "Fryers Clean & Covered:",
+            "body": "Verify fryer exteriors, stainless lids, baskets, and knobs are degreased and wiped dry."
           },
           {
-            "alert": true,
-            "lead": "Oil Level & Clarity:",
-            "body": "Check oil level and clarity before pre-heating; confirm paper roll and side ledge clean."
+            "lead": "Power Off & Filter:",
+            "body": "Switch fryers off, check oil state/filter, and wipe side ledge clean."
           }
         ]
       },
       {
         "type": "item",
-        "num": "20",
+        "num": "04",
         "title": "Main Flat-Top Grill / Plancha",
         "subtitle": "Wide stainless flat-top grill plate, rear vent, shelf & front controls.",
         "target": "Clean & Ready",
@@ -4965,12 +4977,10 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": true,
-            "lead": "Check Grill Cleanliness:",
-            "body": "Remove any protective overnight cover; confirm plate is spotless & grease trap empty."
+            "lead": "Switch Off & Scrape Clean:",
+            "body": "Switch off grill, scrape plate spotless, empty grease trap, and place overnight cover."
           },
           {
-            "alert": false,
             "lead": "Backsplash & Controls:",
             "body": "Verify rear vent slots, wall tiles, overhead shelf, and front knobs are grease-free."
           }
@@ -4978,7 +4988,7 @@
       },
       {
         "type": "item",
-        "num": "21",
+        "num": "05",
         "title": "Commercial Oven — Interior & Racks",
         "subtitle": "Stainless oven chamber, rack runners, glass door & seals.",
         "target": "Clean & Ready",
@@ -4987,20 +4997,18 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": true,
             "lead": "Clean Oven Very Well:",
-            "body": "Verify oven interior walls, floor, rack rails, and door glass are degreased and spotless."
+            "body": "Degrease oven interior walls, floor, rack rails, and door glass completely."
           },
           {
-            "alert": false,
-            "lead": "Ready for Pre-Heat:",
-            "body": "Confirm zero chemical/soap residue remains inside chamber before powering on."
+            "lead": "Switch Off & Dry:",
+            "body": "Confirm power is off and zero chemical/soap residue remains inside chamber."
           }
         ]
       },
       {
         "type": "item",
-        "num": "22",
+        "num": "06",
         "title": "Exhaust Hood Filters — Cooking Line",
         "subtitle": "Stainless baffle hood filters above range & utensil rail.",
         "target": "Clean & Ready",
@@ -5022,7 +5030,7 @@
       },
       {
         "type": "item",
-        "num": "23",
+        "num": "07",
         "title": "Exhaust Hood Filters — Grill Line",
         "subtitle": "Hood baffle filters, grease channel & overhead skillet rack.",
         "target": "Clean & Ready",
@@ -5044,11 +5052,11 @@
       },
       {
         "type": "group",
-        "title": "D. Prep Counters, Pass Shelves, Knives & Stewarding Area"
+        "title": "B. Prep Counters, Pass Shelves, Knives & Stewarding Area"
       },
       {
         "type": "item",
-        "num": "24",
+        "num": "08",
         "title": "Stainless Steel Prep Tables & Shelves",
         "subtitle": "Multi-tier stainless prep tables, dry stock, gloves & bowls.",
         "target": "Clean & Ready",
@@ -5070,7 +5078,7 @@
       },
       {
         "type": "item",
-        "num": "25",
+        "num": "09",
         "title": "Center Island Counter & Spice Rack",
         "subtitle": "Middle stainless prep counter, spice jars, microwave & aisle floor.",
         "target": "Clean & Ready",
@@ -5092,7 +5100,7 @@
       },
       {
         "type": "item",
-        "num": "26",
+        "num": "10",
         "title": "Main Wall Stainless Counters",
         "subtitle": "Long stainless prep counter along wall & under-counter doors.",
         "target": "Clean & Ready",
@@ -5114,7 +5122,7 @@
       },
       {
         "type": "item",
-        "num": "27",
+        "num": "11",
         "title": "Pass & Granite Counter Surfaces",
         "subtitle": "Stainless pickup ledge & black granite service pass counter.",
         "target": "Clean & Ready",
@@ -5136,7 +5144,7 @@
       },
       {
         "type": "item",
-        "num": "28",
+        "num": "12",
         "title": "Overhead Pass Shelves & Serviceware",
         "subtitle": "Copper baskets, wooden boards, skillets, plates & KDS screen.",
         "target": "Clean & Ready",
@@ -5158,7 +5166,7 @@
       },
       {
         "type": "item",
-        "num": "29",
+        "num": "13",
         "title": "Magnetic Knife Rack & Chef Knives",
         "subtitle": "Wall-mounted magnetic strip with color-coded kitchen knives.",
         "target": "Clean & Ready",
@@ -5180,7 +5188,7 @@
       },
       {
         "type": "item",
-        "num": "30",
+        "num": "14",
         "title": "Stewarding Area & Dishwasher",
         "subtitle": "Ozti commercial dishwasher, cutting board rack, GN pans & ramekins.",
         "target": "Clean & Ready",
@@ -5202,7 +5210,7 @@
       },
       {
         "type": "item",
-        "num": "31",
+        "num": "15",
         "title": "Stewarding Double Sink & Storage",
         "subtitle": "Two-basin steward sink, spray/faucet, buckets & lower shelf.",
         "target": "Clean & Ready",
@@ -5219,76 +5227,6 @@
             "alert": false,
             "lead": "Lower Shelf & Buckets:",
             "body": "Keep buckets, sanitizer containers, and aprons neatly organized below the sink."
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "title": "E. Guest Restrooms, Corridor & Hygiene / Scent Standards"
-      },
-      {
-        "type": "item",
-        "num": "32",
-        "title": "Restroom Corridor & Entrance Hall",
-        "subtitle": "Hallway in front of toilets, license-plate wall & wood floor.",
-        "target": "Clean & Clear",
-        "photoUrl": "assets/kitchen_checklist_assets/32_restroom_corridor.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Clean Area Before Toilets:",
-            "body": "Sweep and mop corridor floor spotless; wipe stainless wall panels and doors."
-          },
-          {
-            "alert": false,
-            "lead": "Decor & Access Clear:",
-            "body": "Ensure hallway is unobstructed and wall decor/bicycle fixture are dust-free."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "33",
-        "title": "Men's Restroom — Clean & Refill",
-        "subtitle": "Toilet, urinal, sink, soap dispenser, mirror & paper dispensers.",
-        "target": "Clean & Fresh",
-        "photoUrl": "assets/kitchen_checklist_assets/33_mens_restroom.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Sanitize Fixtures & Floor:",
-            "body": "Scrub toilet, urinal, sink, chrome faucet, and tiled floor/walls spotless."
-          },
-          {
-            "alert": true,
-            "lead": "Refill Napkins & Rolls:",
-            "body": "Restock paper hand towels, toilet paper rolls, and hand soap; confirm fresh smell."
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "num": "34",
-        "title": "Women's Restroom — Clean, Refill & Scent",
-        "subtitle": "Toilet, sink, bin, 65-TBK roll shelf & air freshener/spray.",
-        "target": "Clean & Fresh",
-        "photoUrl": "assets/kitchen_checklist_assets/34_womens_restroom.jpg",
-        "contain": false,
-        "logType": "OK",
-        "tasks": [
-          {
-            "alert": false,
-            "lead": "Sanitize & Empty Bin:",
-            "body": "Clean toilet, sink, tire-frame mirror, tiles, and floor; empty & reline trash bin."
-          },
-          {
-            "alert": true,
-            "lead": "Refill Napkins & Good Smell:",
-            "body": "Restock hand napkins & spare rolls on 65-TBK rack; check air freshener & spray."
           }
         ]
       }

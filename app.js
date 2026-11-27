@@ -892,6 +892,7 @@
 
     const container = $("#walkCards");
     const footerPanel = $("#walkFooterPanel");
+    const prevDotsScroll = container.querySelector(".walk-step-dots")?.scrollLeft ?? null;
     if (!total) {
       container.innerHTML = `<div class="panel"><p style="color:var(--muted);margin:0;">${escapeHtml(t("emptyDraftHint"))}</p></div>`;
       footerPanel?.classList.add("hidden");
@@ -998,6 +999,23 @@
 
     updateWalkStats();
     bindWalkEvents(container, total);
+    syncWalkDotsScroll(container, prevDotsScroll);
+  }
+
+  function syncWalkDotsScroll(container, prevScrollLeft) {
+    const dotsWrap = container.querySelector(".walk-step-dots");
+    const activeDot = container.querySelector(".walk-step-dot.active");
+    if (!dotsWrap || !activeDot) return;
+    if (prevScrollLeft !== null) {
+      dotsWrap.scrollLeft = prevScrollLeft;
+    }
+    const left = activeDot.offsetLeft;
+    const right = left + activeDot.offsetWidth;
+    const viewLeft = dotsWrap.scrollLeft;
+    const viewRight = viewLeft + dotsWrap.clientWidth;
+    if (left < viewLeft || right > viewRight) {
+      dotsWrap.scrollLeft = Math.max(0, left - dotsWrap.clientWidth / 2 + activeDot.offsetWidth / 2);
+    }
   }
 
   function bindWalkEvents(container, total) {
