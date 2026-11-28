@@ -1283,6 +1283,58 @@ input:focus, select:focus, textarea:focus {
   white-space: nowrap;
 }
 
+.missing-banner {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+}
+
+.missing-banner.all-ok {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.missing-banner-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #991b1b;
+  margin-bottom: 7px;
+}
+
+.missing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.missing-chip-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #f87171;
+  background: #ffffff;
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.missing-chip-btn:hover {
+  background: #fee2e2;
+}
+
+.missing-chip-btn.active {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
 .existing-list {
   display: flex;
   flex-direction: column;

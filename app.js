@@ -226,11 +226,99 @@
     switchTab(state.activeTab);
   }
 
+  function matchStandardSlot(itemStation, itemShift, slot) {
+    if (slot.station === "Cleaning") return itemStation === "Cleaning" || itemStation === "Housekeeping";
+    return itemStation === slot.station && itemShift === slot.shift;
+  }
+
+  function getSlotCoverageForRestaurant(restName) {
+    const savedForRest = state.savedChecklists.filter((c) => c.restaurant === restName);
+    const savedPresetIds = new Set(savedForRest.map((c) => c.sourcePresetId).filter(Boolean));
+    const presetsForRest = getVisiblePresets().filter((p) => p.restaurant === restName && !savedPresetIds.has(p.id));
+    return STANDARD_SLOTS.map((slot) => {
+      const hasSaved = savedForRest.some((c) => matchStandardSlot(c.station, c.shiftType, slot));
+      const hasPreset = presetsForRest.some((p) => matchStandardSlot(p.department, p.shiftType, slot));
+      return { ...slot, exists: hasSaved || hasPreset };
+    });
+  }
+
+  function renderCreateSlotDropdown() {
+    const sel = $("#selCreateSlot");
+    const banner = $("#createMissingBanner");
+    if (!sel) return;
+
+    const coverage = getSlotCoverageForRestaurant(state.checklist.restaurant || KNOWN_RESTAURANTS[0]);
+    const missing = coverage.filter((s) => !s.exists);
+    const existing = coverage.filter((s) => s.exists);
+
+    let html = "";
+    if (missing.length) {
+      html += `<optgroup label="${escapeHtml(t("grpMissingFirst"))}">`;
+      missing.forEach((s) => {
+        html += `<option value="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">+ ${escapeHtml(s.label)} ${escapeHtml(t("optMissingSuffix"))}</option>`;
+      });
+      html += `</optgroup>`;
+    }
+    if (existing.length) {
+      html += `<optgroup label="${escapeHtml(t("grpAlreadyAdded"))}">`;
+      existing.forEach((s) => {
+        html += `<option value="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">${escapeHtml(s.label)} ${escapeHtml(t("optExistingSuffix"))}</option>`;
+      });
+      html += `</optgroup>`;
+    }
+    sel.innerHTML = html;
+
+    const curNormStation = state.checklist.station === "Housekeeping" ? "Cleaning" : state.checklist.station;
+    const curVal = `${curNormStation}|${state.checklist.shiftType}`;
+    const hasMatch = coverage.some((s) => `${s.station}|${s.shift}` === curVal);
+    if (hasMatch) {
+      sel.value = curVal;
+    } else {
+      const fallback = missing[0] || coverage[0];
+      if (fallback) {
+        state.checklist.station = fallback.station;
+        state.checklist.shiftType = fallback.shift;
+        sel.value = `${fallback.station}|${fallback.shift}`;
+      }
+    }
+
+    if (banner) {
+      banner.classList.remove("hidden");
+      if (missing.length) {
+        banner.classList.remove("all-ok");
+        banner.innerHTML = `
+          <div class="missing-banner-title">${escapeHtml(t("lblMissingHere"))}</div>
+          <div class="missing-chips">
+            ${missing
+              .map((s) => {
+                const isAct = `${s.station}|${s.shift}` === sel.value;
+                return `<button type="button" class="missing-chip-btn ${isAct ? "active" : ""}" data-pick-missing-slot="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">+ ${escapeHtml(s.label)}</button>`;
+              })
+              .join("")}
+          </div>`;
+        banner.querySelectorAll("[data-pick-missing-slot]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [st, sh] = btn.dataset.pickMissingSlot.split("|");
+            state.checklist.station = st;
+            state.checklist.shiftType = sh;
+            syncFormFromChecklist();
+            persistActive();
+          });
+        });
+      } else {
+        banner.classList.add("all-ok");
+        banner.textContent = t("lblAllSlotsReady");
+      }
+    }
+  }
+
   function syncFormFromChecklist() {
     const c = state.checklist;
     const isKnown = KNOWN_RESTAURANTS.includes(c.restaurant);
     if (!isKnown) c.restaurant = KNOWN_RESTAURANTS[0];
     $("#selRestaurant").value = c.restaurant;
+
+    renderCreateSlotDropdown();
 
     const stationSel = $("#selStation");
     const validStations = Array.from(stationSel.options).map((o) => o.value);
@@ -255,6 +343,16 @@
       state.checklist.restaurant = $("#selRestaurant").value;
       persistActive();
       if (state.createMode === "existing") renderExistingList();
+    });
+
+    $("#selCreateSlot")?.addEventListener("change", () => {
+      const [st, sh] = ($("#selCreateSlot").value || "").split("|");
+      if (st && sh) {
+        state.checklist.station = st;
+        state.checklist.shiftType = sh;
+        syncFormFromChecklist();
+        persistActive();
+      }
     });
 
     $("#selStation").addEventListener("change", () => {
@@ -1929,10 +2027,17 @@
         state.walk.items = {};
         state.walk.signatureDataUrl = "";
       }
-      const validStations = Array.from($("#selStation").options).map((o) => o.value);
-      if (!validStations.includes(state.checklist.station)) state.checklist.station = validStations[0];
-      const validShifts = Array.from($("#selShift").options).map((o) => o.value);
-      if (!validShifts.includes(state.checklist.shiftType)) state.checklist.shiftType = validShifts[0];
+      const coverage = getSlotCoverageForRestaurant(state.checklist.restaurant);
+      const firstMissing = coverage.find((s) => !s.exists);
+      if (firstMissing) {
+        state.checklist.station = firstMissing.station;
+        state.checklist.shiftType = firstMissing.shift;
+      } else {
+        const validStations = Array.from($("#selStation").options).map((o) => o.value);
+        if (!validStations.includes(state.checklist.station)) state.checklist.station = validStations[0];
+        const validShifts = Array.from($("#selShift").options).map((o) => o.value);
+        if (!validShifts.includes(state.checklist.shiftType)) state.checklist.shiftType = validShifts[0];
+      }
       state.createMode = "create";
       syncFormFromChecklist();
       syncCreateStage();
