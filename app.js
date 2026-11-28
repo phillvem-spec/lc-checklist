@@ -244,71 +244,35 @@
 
   function renderCreateSlotDropdown() {
     const sel = $("#selCreateSlot");
-    const banner = $("#createMissingBanner");
     if (!sel) return;
 
     const coverage = getSlotCoverageForRestaurant(state.checklist.restaurant || KNOWN_RESTAURANTS[0]);
     const missing = coverage.filter((s) => !s.exists);
-    const existing = coverage.filter((s) => s.exists);
 
-    let html = "";
-    if (missing.length) {
-      html += `<optgroup label="${escapeHtml(t("grpMissingFirst"))}">`;
-      missing.forEach((s) => {
-        html += `<option value="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">+ ${escapeHtml(s.label)} ${escapeHtml(t("optMissingSuffix"))}</option>`;
-      });
-      html += `</optgroup>`;
+    if (!missing.length) {
+      sel.innerHTML = `<option value="">${escapeHtml(t("lblAllSlotsReady"))}</option>`;
+      sel.value = "";
+      sel.disabled = true;
+      return;
     }
-    if (existing.length) {
-      html += `<optgroup label="${escapeHtml(t("grpAlreadyAdded"))}">`;
-      existing.forEach((s) => {
-        html += `<option value="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">${escapeHtml(s.label)} ${escapeHtml(t("optExistingSuffix"))}</option>`;
-      });
-      html += `</optgroup>`;
-    }
-    sel.innerHTML = html;
+
+    sel.disabled = false;
+    sel.innerHTML = missing
+      .map(
+        (s) =>
+          `<option value="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">+ ${escapeHtml(s.label)} ${escapeHtml(t("optMissingSuffix"))}</option>`
+      )
+      .join("");
 
     const curNormStation = state.checklist.station === "Housekeeping" ? "Cleaning" : state.checklist.station;
     const curVal = `${curNormStation}|${state.checklist.shiftType}`;
-    const hasMatch = coverage.some((s) => `${s.station}|${s.shift}` === curVal);
+    const hasMatch = missing.some((s) => `${s.station}|${s.shift}` === curVal);
     if (hasMatch) {
       sel.value = curVal;
     } else {
-      const fallback = missing[0] || coverage[0];
-      if (fallback) {
-        state.checklist.station = fallback.station;
-        state.checklist.shiftType = fallback.shift;
-        sel.value = `${fallback.station}|${fallback.shift}`;
-      }
-    }
-
-    if (banner) {
-      banner.classList.remove("hidden");
-      if (missing.length) {
-        banner.classList.remove("all-ok");
-        banner.innerHTML = `
-          <div class="missing-banner-title">${escapeHtml(t("lblMissingHere"))}</div>
-          <div class="missing-chips">
-            ${missing
-              .map((s) => {
-                const isAct = `${s.station}|${s.shift}` === sel.value;
-                return `<button type="button" class="missing-chip-btn ${isAct ? "active" : ""}" data-pick-missing-slot="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">+ ${escapeHtml(s.label)}</button>`;
-              })
-              .join("")}
-          </div>`;
-        banner.querySelectorAll("[data-pick-missing-slot]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const [st, sh] = btn.dataset.pickMissingSlot.split("|");
-            state.checklist.station = st;
-            state.checklist.shiftType = sh;
-            syncFormFromChecklist();
-            persistActive();
-          });
-        });
-      } else {
-        banner.classList.add("all-ok");
-        banner.textContent = t("lblAllSlotsReady");
-      }
+      state.checklist.station = missing[0].station;
+      state.checklist.shiftType = missing[0].shift;
+      sel.value = `${missing[0].station}|${missing[0].shift}`;
     }
   }
 
