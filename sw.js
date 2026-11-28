@@ -1,12 +1,17 @@
-const CACHE_NAME = "lc-checklist-pwa-v31";
+const CACHE_NAME = "lc-checklist-pwa-v32";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./i18n.js",
   "./app.js",
+  "./presets.json",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-512-maskable.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
