@@ -278,8 +278,7 @@
               <input type="checkbox" id="chkIncludeWalk" checked />
               <span data-i18n="chkIncludeWalk">Show Tablet Walk Results & Issue Photos</span>
             </label>
-            <button type="button" class="btn" id="btnSendReportWa" data-i18n="btnSendReportWa">Send to Controller (WhatsApp)</button>
-            <button type="button" class="btn btn-dark" id="btnSendReportTg" data-i18n="btnSendReportTg">Send to Controller (Telegram)</button>
+            <button type="button" class="btn btn-ok" id="btnSendReportWa" data-i18n="btnSendReportWa">Send to Controller (WhatsApp)</button>
             <button type="button" class="btn" id="btnDownloadHtml" data-i18n="btnDownloadHtml">Download HTML</button>
             <button type="button" class="btn btn-primary" id="btnPrintPdf" data-i18n="btnPrintPdf">Print / Save PDF</button>
           </div>
@@ -297,17 +296,9 @@
         <h3 style="margin: 0;" data-i18n="alertsTitle">Controller Settings</h3>
         <button class="btn btn-sm" id="btnCloseAlerts" data-i18n="btnClose">Close</button>
       </div>
-      <div class="field" style="margin-bottom: 12px;">
-        <label data-i18n="lblGmPhone">GM / Owner WhatsApp Number (with country code)</label>
-        <input type="text" id="setGmPhone" placeholder="2010XXXXXXXX" />
-      </div>
-      <div class="field" style="margin-bottom: 12px;">
-        <label data-i18n="lblTgToken">Telegram Bot Token (optional auto-send with photo)</label>
-        <input type="password" id="setTgToken" placeholder="123456:ABC..." />
-      </div>
       <div class="field" style="margin-bottom: 14px;">
-        <label data-i18n="lblTgChat">GM / Owner Telegram Chat ID</label>
-        <input type="text" id="setTgChat" placeholder="123456789 or -100..." />
+        <label data-i18n="lblGmPhone">Controller WhatsApp Number (with country code)</label>
+        <input type="text" id="setGmPhone" placeholder="2010XXXXXXXX" />
       </div>
       <div class="row-flex" style="justify-content: flex-end;">
         <button class="btn btn-primary" id="btnSaveAlerts" data-i18n="btnSaveAlerts">Save</button>

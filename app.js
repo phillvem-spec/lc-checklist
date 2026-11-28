@@ -1525,43 +1525,6 @@
     canvas.addEventListener("pointercancel", endStroke);
   }
 
-  async function sendTelegramPayload({ botToken, chatId, caption, photoDataUrl }) {
-    try {
-      const res = await fetch("/api/escalate/telegram", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ botToken, chatId, caption, photoDataUrl }),
-      });
-      if (res.ok) return await res.json();
-      if (res.status !== 404 && res.status !== 405) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Telegram failed");
-      }
-    } catch (err) {
-      if (!botToken || !chatId) throw err;
-    }
-    if (!botToken || !chatId) throw new Error("Add Telegram Bot Token and Chat ID in GM Alerts");
-    if (photoDataUrl && photoDataUrl.startsWith("data:")) {
-      const blob = await (await fetch(photoDataUrl)).blob();
-      const fd = new FormData();
-      fd.append("chat_id", chatId);
-      fd.append("caption", caption.slice(0, 1000));
-      fd.append("photo", blob, "issue.jpg");
-      const r = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, { method: "POST", body: fd });
-      const d = await r.json();
-      if (!r.ok || !d.ok) throw new Error(d.description || "Telegram failed");
-      return d;
-    }
-    const r = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text: caption.slice(0, 4000) }),
-    });
-    const d = await r.json();
-    if (!r.ok || !d.ok) throw new Error(d.description || "Telegram failed");
-    return d;
-  }
-
   async function buildStandaloneHtmlBlob() {
     renderPrintSheet();
     const clone = $("#printSheet").cloneNode(true);
@@ -1614,8 +1577,6 @@
       state.doneToday = {};
     }
     $("#setGmPhone").value = state.alerts.gmPhone || "";
-    $("#setTgToken").value = state.alerts.tgToken || "";
-    $("#setTgChat").value = state.alerts.tgChat || "";
 
     bindFormInputs();
     bindSignaturePad();
@@ -1870,24 +1831,6 @@
       window.open(phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
     });
 
-    $("#btnSendReportTg").addEventListener("click", async () => {
-      const btn = $("#btnSendReportTg");
-      btn.disabled = true;
-      try {
-        await sendTelegramPayload({
-          botToken: state.alerts.tgToken || "",
-          chatId: state.alerts.tgChat || "",
-          caption: buildFullReportMessage(),
-          photoDataUrl: "",
-        });
-        showToast(t("msgReportSent"));
-      } catch (e) {
-        showToast(`${e.message} (Check GM Alerts settings)`, true);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
     $("#btnShareReport")?.addEventListener("click", async () => {
       const text = buildFullReportMessage();
       try {
@@ -1913,11 +1856,9 @@
     $("#btnCloseAlerts").addEventListener("click", () => $("#alertsModal").classList.add("hidden"));
     $("#btnSaveAlerts").addEventListener("click", () => {
       state.alerts.gmPhone = $("#setGmPhone").value.trim();
-      state.alerts.tgToken = $("#setTgToken").value.trim();
-      state.alerts.tgChat = $("#setTgChat").value.trim();
       localStorage.setItem(STORAGE_ALERTS, JSON.stringify(state.alerts));
       $("#alertsModal").classList.add("hidden");
-      showToast(t("msgSavedDraft"));
+      showToast(t("msgAlertsSaved"));
     });
 
     // PWA Install
