@@ -1576,7 +1576,7 @@
     } catch (_) {
       state.doneToday = {};
     }
-    $("#setGmPhone").value = state.alerts.gmPhone || "";
+    if ($("#setGmPhone")) $("#setGmPhone").value = state.alerts.gmPhone || "";
 
     bindFormInputs();
     bindSignaturePad();
