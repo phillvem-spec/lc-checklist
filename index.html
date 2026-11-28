@@ -7,24 +7,17 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="stylesheet" href="./styles.css?v=29" />
+  <link rel="stylesheet" href="./styles.css?v=30" />
 </head>
 <body>
   <header class="topbar no-print">
-    <div class="brand" id="brandHomeLink" style="cursor:pointer;">
+    <button type="button" class="brand" id="brandHomeLink" title="Home">
       <img src="./icon.svg" alt="L&C Checklist" />
       <div>
         <div class="brand-title" data-i18n="appName">L&C Checklist</div>
         <div class="brand-sub" data-i18n="appSub">Simple Restaurant Checklists</div>
       </div>
-    </div>
-
-    <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="home" data-i18n="tabHome">Home</button>
-      <button class="nav-tab" data-tab="create" data-i18n="tabCreate">Create</button>
-      <button class="nav-tab" data-tab="walk" data-i18n="tabWalk">Start Check</button>
-      <button class="nav-tab" data-tab="print" data-i18n="tabPrint">Print / PDF</button>
-    </nav>
+    </button>
 
     <div class="topbar-actions">
       <div class="lang-toggle">
@@ -306,7 +299,10 @@
     <section id="viewPrint" class="hidden">
       <div class="panel no-print">
         <div class="row-flex" style="justify-content: space-between;">
-          <h2 class="panel-title" style="margin: 0;" data-i18n="printTitle">Print / Save as PDF</h2>
+          <div class="row-flex">
+            <button type="button" class="btn btn-sm" id="btnPrintBackToStations" data-i18n="btnBackToStations">← All Stations</button>
+            <h2 class="panel-title" style="margin: 0;" data-i18n="printTitle">Print / Save as PDF</h2>
+          </div>
           <div class="row-flex">
             <label class="checkbox-lbl">
               <input type="checkbox" id="chkIncludeWalk" checked />
@@ -346,7 +342,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./i18n.js?v=29"></script>
-  <script src="./app.js?v=29"></script>
+  <script src="./i18n.js?v=30"></script>
+  <script src="./app.js?v=30"></script>
 </body>
 </html>

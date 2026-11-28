@@ -163,7 +163,6 @@
 
   function switchTab(tabName) {
     state.activeTab = tabName;
-    $$(".nav-tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === tabName));
     $("#viewHome")?.classList.toggle("hidden", tabName !== "home");
     $("#viewCreate")?.classList.toggle("hidden", tabName !== "create");
     $("#viewWalk")?.classList.toggle("hidden", tabName !== "walk");
@@ -1930,22 +1929,13 @@
     syncFormFromChecklist();
     syncCreateStage();
 
-    // Navigation Tabs & Home Hub Cards
-    $$(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        if (tab.dataset.tab === "create" && state.activeTab !== "create" && state.createStage !== "edit") {
-          state.createPickedRestaurant = false;
-          state.createMode = null;
-        }
-        if (tab.dataset.tab === "walk" && state.activeTab !== "walk") {
-          state.walkPickedRestaurant = false;
-          state.walkPickedStation = false;
-        }
-        switchTab(tab.dataset.tab);
-      });
-    });
-
+    // Home Hub Cards & Brand Home Link
     $("#brandHomeLink")?.addEventListener("click", () => switchTab("home"));
+    $("#btnPrintBackToStations")?.addEventListener("click", () => {
+      state.walkPickedRestaurant = true;
+      state.walkPickedStation = false;
+      switchTab("walk");
+    });
     $("#homeCardCreate")?.addEventListener("click", () => {
       state.createStage = "add";
       state.createMode = null;
