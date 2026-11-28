@@ -109,6 +109,8 @@ window.I18N = {
     lblIssueNote: "What is wrong / not done?",
     phIssueNote: "e.g. Mess in kitchen, fridge warm, broken lock...",
     btnTakeIssuePhoto: "Add Your Photo",
+    btnRetakeIssuePhoto: "Retake Photo",
+    btnCancelIssue: "Cancel",
     btnShareIssue: "Send Photo + Note (WhatsApp / Share)",
     btnOpenWa: "Open WhatsApp Message",
     quickChips: [
@@ -120,7 +122,6 @@ window.I18N = {
     ],
     printTitle: "Print / Save as PDF",
     btnPrintPdf: "Print / Save PDF",
-    btnDownloadHtml: "Download HTML",
     btnShareReport: "Share Report",
     btnSendReportWa: "Send to Controller (WhatsApp)",
     chkIncludeWalk: "Show Tablet Walk Results & Issue Photos",
@@ -265,6 +266,8 @@ window.I18N = {
     lblIssueNote: "ما هي المشكلة / غير المنفذ؟",
     phIssueNote: "مثال: المكان غير نظيف، الثلاجة ساخنة، قفل مكسور...",
     btnTakeIssuePhoto: "أضف صورتك",
+    btnRetakeIssuePhoto: "إعادة التقاط الصورة",
+    btnCancelIssue: "إلغاء",
     btnShareIssue: "إرسال الصورة + الملاحظة (WhatsApp)",
     btnOpenWa: "فتح رسالة WhatsApp",
     quickChips: [
@@ -276,7 +279,6 @@ window.I18N = {
     ],
     printTitle: "الطباعة وتصدير PDF",
     btnPrintPdf: "طباعة / حفظ كـ PDF",
-    btnDownloadHtml: "تحميل HTML",
     btnShareReport: "مشاركة التقرير",
     btnSendReportWa: "إرسال للمراقب (WhatsApp)",
     chkIncludeWalk: "تضمين نتائج جولة التابلت وصور المشاكل",

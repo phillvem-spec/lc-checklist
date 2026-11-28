@@ -1185,29 +1185,43 @@
          </div>`
       : "";
 
-    const drawerHtml =
-      w.status === "issue"
-        ? `<div class="issue-drawer" style="text-align:center;">
-            <label class="btn btn-dark">
-              📷 ${escapeHtml(t("btnTakeIssuePhoto"))}
-              <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
-            </label>
-            ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" style="margin:10px auto 0;" alt="Issue Photo" />` : ""}
-          </div>`
-        : `<label class="walk-photo-hint" data-open-cam-hint="${idx}">
-            <span>📷</span>
-            <span>${escapeHtml(t("photoHint"))}</span>
-            <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
-          </label>`;
+    const isIssueScreen = w.status === "issue";
 
-    const bottomNavHtml = `
-      <div class="walk-bottom-nav">
-        <button type="button" class="btn" id="btnWalkPrev" ${idx === 0 ? "disabled" : ""}>${escapeHtml(t("btnPrevStep"))}</button>
-        <div class="row-flex" style="gap:8px;">
-          ${idx < total - 1 ? `<button type="button" class="btn btn-dark" id="btnWalkNext">${escapeHtml(t("btnNextStep"))}</button>` : ""}
-          ${allChecked ? `<button type="button" class="btn btn-ok" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>` : ""}
-        </div>
-      </div>`;
+    const actionButtonsHtml = isIssueScreen
+      ? ""
+      : `<div class="walk-focus-buttons">
+          <button type="button" class="walk-big-btn ok ${w.status === "ok" ? "selected" : ""}" data-status="${idx}" data-val="ok">✓ ${escapeHtml(t("btnOk"))}</button>
+          <button type="button" class="walk-big-btn issue" data-status="${idx}" data-val="issue">✕ ${escapeHtml(t("btnNotDone"))}</button>
+        </div>`;
+
+    const drawerHtml = isIssueScreen
+      ? `<div class="issue-drawer" style="text-align:center;">
+          ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" style="margin:0 auto 10px;" alt="Issue Photo" />` : ""}
+          <label class="btn btn-dark">
+            📷 ${escapeHtml(w.issuePhoto ? t("btnRetakeIssuePhoto") : t("btnTakeIssuePhoto"))}
+            <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
+          </label>
+        </div>`
+      : `<div class="walk-photo-hint" style="cursor:default;">
+          <span>📷</span>
+          <span>${escapeHtml(t("photoHint"))}</span>
+        </div>`;
+
+    const bottomNavHtml = isIssueScreen
+      ? `<div class="walk-bottom-nav">
+          <button type="button" class="btn" id="btnWalkIssueCancel" data-cancel-issue="${idx}">✕ ${escapeHtml(t("btnCancelIssue"))}</button>
+          <div class="row-flex" style="gap:8px;">
+            ${idx < total - 1 ? `<button type="button" class="btn btn-dark" id="btnWalkNext">${escapeHtml(t("btnNextStep"))}</button>` : ""}
+            ${allChecked && idx === total - 1 ? `<button type="button" class="btn btn-ok" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>` : ""}
+          </div>
+        </div>`
+      : `<div class="walk-bottom-nav">
+          <button type="button" class="btn" id="btnWalkPrev" ${idx === 0 ? "disabled" : ""}>${escapeHtml(t("btnPrevStep"))}</button>
+          <div class="row-flex" style="gap:8px;">
+            ${idx < total - 1 ? `<button type="button" class="btn btn-dark" id="btnWalkNext">${escapeHtml(t("btnNextStep"))}</button>` : ""}
+            ${allChecked ? `<button type="button" class="btn btn-ok" id="btnWalkFinish">${escapeHtml(t("btnFinishSign"))}</button>` : ""}
+          </div>
+        </div>`;
 
     container.innerHTML =
       progressHtml +
@@ -1219,10 +1233,7 @@
         </div>
         ${renderRuleListHtml(s.rule, "walk-rule-list")}
         ${tempHtml}
-        <div class="walk-focus-buttons">
-          <button type="button" class="walk-big-btn ok ${w.status === "ok" ? "selected" : ""}" data-status="${idx}" data-val="ok">✓ ${escapeHtml(t("btnOk"))}</button>
-          <button type="button" class="walk-big-btn issue ${w.status === "issue" ? "selected" : ""}" data-status="${idx}" data-val="issue">✕ ${escapeHtml(t("btnNotDone"))}</button>
-        </div>
+        ${actionButtonsHtml}
         ${drawerHtml}
         ${bottomNavHtml}
       </div>`;
@@ -1258,6 +1269,18 @@
 
     $("#btnWalkPrev")?.addEventListener("click", () => {
       if (state.walkStepIdx > 0) state.walkStepIdx -= 1;
+      renderWalkCards();
+    });
+
+    $("#btnWalkIssueCancel")?.addEventListener("click", (e) => {
+      const i = Number(e.currentTarget.dataset.cancelIssue);
+      const prev = state.walk.items[i] || {};
+      if (prev.temp) {
+        state.walk.items[i] = { status: "", temp: prev.temp, note: "", issuePhoto: "" };
+      } else {
+        delete state.walk.items[i];
+      }
+      persistActive();
       renderWalkCards();
     });
 
@@ -1323,6 +1346,7 @@
           cur.status = "issue";
           cur.issuePhoto = url;
           state.walk.items[i] = cur;
+          inp.value = "";
           persistActive();
           renderWalkCards();
         } catch (e) {
@@ -1823,7 +1847,6 @@
       renderPrintSheet();
       window.print();
     });
-    $("#btnDownloadHtml").addEventListener("click", downloadStandaloneHtml);
 
     $("#btnSendReportWa").addEventListener("click", () => {
       const msg = encodeURIComponent(buildFullReportMessage());
