@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="stylesheet" href="./styles.css?v=25" />
+  <link rel="stylesheet" href="./styles.css?v=26" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -140,29 +140,59 @@
           <!-- Step 2: Add Pictures & Instructions -->
           <div class="panel">
             <h2 class="panel-title" data-i18n="step2Title">2. Add Your Pictures & Instructions</h2>
-            <div id="dropzone" class="dropzone">
-              <strong style="font-size: 14px;" data-i18n="dropTitle">Tap here or drop your pictures</strong>
-              <p style="margin: 4px 0 10px; font-size: 12px; color: var(--muted);" data-i18n="dropSub">JPG, PNG, HEIC supported · Missing photos can be added later in your Draft</p>
-              <input type="file" id="fileInput" multiple accept="image/*,.heic,.HEIC" class="hidden" />
-              <button type="button" class="btn btn-dark" id="btnPickPhotos" data-i18n="btnPickPhotos">Add Your Pictures</button>
+            <div class="step2-mode-tabs">
+              <button type="button" class="step2-mode-btn active" id="btnTabCreatePhotos" data-i18n="tabStep2Photos">📷 Add Photos & Notes</button>
+              <button type="button" class="step2-mode-btn" id="btnTabCreateBulk" data-i18n="tabStep2Bulk">📋 Paste Full List / .txt</button>
             </div>
 
-            <div id="queueThumbs" class="queue-thumbs hidden"></div>
-            <div id="addedLogBox" class="added-log-box hidden">
-              <div class="row-flex" style="justify-content: space-between; margin-bottom: 6px;">
-                <strong style="font-size: 12px; color: #065f46;" data-i18n="addedLogTitle">Added to queue (click Next when ready)</strong>
-                <button type="button" class="btn btn-sm hidden" id="btnClearQueue" data-i18n="btnClearQueue">Clear</button>
+            <div id="createPhotosMode">
+              <div id="dropzone" class="dropzone">
+                <strong style="font-size: 14px;" data-i18n="dropTitle">Tap here or drop your pictures</strong>
+                <p style="margin: 4px 0 10px; font-size: 12px; color: var(--muted);" data-i18n="dropSub">JPG, PNG, HEIC supported · Missing photos can be added later in your Draft</p>
+                <input type="file" id="fileInput" multiple accept="image/*,.heic,.HEIC" class="hidden" />
+                <button type="button" class="btn btn-dark" id="btnPickPhotos" data-i18n="btnPickPhotos">Add Your Pictures</button>
               </div>
-              <div id="addedLogList" class="added-log-list"></div>
+
+              <div id="queueThumbs" class="queue-thumbs hidden"></div>
+              <div id="addedLogBox" class="added-log-box hidden">
+                <div class="row-flex" style="justify-content: space-between; margin-bottom: 6px;">
+                  <strong style="font-size: 12px; color: #065f46;" data-i18n="addedLogTitle">Added to queue (click Next when ready)</strong>
+                  <button type="button" class="btn btn-sm hidden" id="btnClearQueue" data-i18n="btnClearQueue">Clear</button>
+                </div>
+                <div id="addedLogList" class="added-log-list"></div>
+              </div>
+
+              <div class="field" style="margin-top: 12px;">
+                <label data-i18n="lblInstructions">Add Instructions (one line per step — optional)</label>
+                <textarea id="rawInstructions" rows="4" data-i18n-ph="phInstructions" placeholder="Example..."></textarea>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <button type="button" class="btn btn-primary btn-lg" id="btnCreateDraft" data-i18n="btnCreateDraft">Next → Edit Draft</button>
+              </div>
             </div>
 
-            <div class="field" style="margin-top: 12px;">
-              <label data-i18n="lblInstructions">Add Instructions (one line per step — optional)</label>
-              <textarea id="rawInstructions" rows="4" data-i18n-ph="phInstructions" placeholder="Example..."></textarea>
-            </div>
+            <div id="createBulkMode" class="hidden">
+              <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.45;" data-i18n="bulkHint">Paste your checklist from Notes, WhatsApp, Word or Excel (or load a .txt/.csv file). Sections, bullets and temperatures are converted automatically into ready steps.</p>
+              <div class="row-flex" style="margin-bottom: 10px; justify-content: flex-start;">
+                <input type="file" id="bulkFileInput" accept=".txt,.csv,.md,text/plain" class="hidden" />
+                <button type="button" class="btn btn-dark btn-sm" id="btnLoadBulkFile" data-i18n="btnLoadBulkFile">📄 Load .txt / .csv File</button>
+                <button type="button" class="btn btn-sm" id="btnLoadBulkExample" data-i18n="btnLoadBulkExample">✨ Insert Example</button>
+              </div>
+              <div class="field">
+                <textarea id="bulkListInput" rows="8" data-i18n-ph="phBulkList" placeholder="1. Espresso Machine&#10;- Flush group heads & purge steam wands&#10;- Clean drip tray & stack cups&#10;&#10;2. Beer Fridge (2-5°C): Check cooling; restock FIFO"></textarea>
+              </div>
 
-            <div style="margin-top: 12px;">
-              <button type="button" class="btn btn-primary btn-lg" id="btnCreateDraft" data-i18n="btnCreateDraft">Next → Edit Draft</button>
+              <div id="bulkPreviewBox" class="bulk-preview-box hidden">
+                <div class="row-flex" style="justify-content: space-between; margin-bottom: 8px;">
+                  <strong style="font-size: 13px; color: #065f46;" id="bulkPreviewCount">0 ready steps</strong>
+                </div>
+                <div id="bulkPreviewList" class="bulk-preview-list"></div>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <button type="button" class="btn btn-primary btn-lg" id="btnBuildFromBulk" disabled data-i18n="btnBuildBulk">⚡ Create Ready Steps → Edit Draft</button>
+              </div>
             </div>
           </div>
         </div>
@@ -312,7 +342,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./i18n.js?v=25"></script>
-  <script src="./app.js?v=25"></script>
+  <script src="./i18n.js?v=26"></script>
+  <script src="./app.js?v=26"></script>
 </body>
 </html>

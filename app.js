@@ -220,6 +220,7 @@
     syncFormFromChecklist();
     syncCreateStage();
     renderQueue();
+    renderBulkPreview();
     renderSavedDropdowns();
     renderDraftList();
     switchTab(state.activeTab);
@@ -402,7 +403,233 @@
     logList.innerHTML = rowsHtml.join("");
   }
 
-  // ==================== CREATE DRAFT ====================
+    // ==================== CREATE DRAFT ====================
+  const TEMP_DETECT_RE = /temp|fridge|freezer|chiller|cooler|°c|حرارة|ثلاجة|فريزر|مبرد|темпер|холодиль|морозил/i;
+
+  function cleanBulletPrefix(line) {
+    return String(line || "")
+      .replace(/^\s*(?:[-–—•*☐✓□●▪]+)\s*/, "")
+      .replace(/^\s*(?:#?\d{1,3}[.)\]:\-]\s+|Step\s+\d+[:.\-]?\s+)/i, "")
+      .trim();
+  }
+
+  function splitInlineTitleAndBullets(cleanLine) {
+    const line = String(cleanLine || "").trim();
+    if (!line) return null;
+
+    // 1) Tab-separated (Excel / Google Sheets copy-paste)
+    const tabIdx = line.indexOf("\t");
+    if (tabIdx > 0) {
+      const lhs = cleanBulletPrefix(line.slice(0, tabIdx));
+      const rhs = line.slice(tabIdx + 1).trim();
+      if (lhs && rhs) {
+        return {
+          title: lhs,
+          bullets: rhs.split(/\t|\s*[;•|]\s*/).map(cleanBulletPrefix).filter(Boolean),
+        };
+      }
+    }
+
+    // 2) Pipe-separated ("Title | action 1; action 2")
+    const pipeIdx = line.indexOf("|");
+    if (pipeIdx > 1 && pipeIdx < 65) {
+      const lhs = cleanBulletPrefix(line.slice(0, pipeIdx));
+      const rhs = line.slice(pipeIdx + 1).trim();
+      if (lhs && rhs) {
+        return {
+          title: lhs,
+          bullets: rhs.split(/\s*[;•|]\s*/).map(cleanBulletPrefix).filter(Boolean),
+        };
+      }
+    }
+
+    // 3) Colon ("Title: action 1; action 2") - guard against times like "10:00"
+    const colonMatch = line.match(/^([^\d:\n]{2}[^:\n]{0,58}?):\s+(.+)$/);
+    if (colonMatch) {
+      const lhs = cleanBulletPrefix(colonMatch[1]);
+      const rhs = colonMatch[2].trim();
+      if (lhs && rhs) {
+        return {
+          title: lhs,
+          bullets: rhs.split(/\s*[;•]\s*/).map(cleanBulletPrefix).filter(Boolean),
+        };
+      }
+    }
+
+    // 4) Spaced dash ("Title - action 1; action 2" or "Title — action")
+    const dashMatch = line.match(/^([^:\n]{2,55}?)\s+[–—-]\s+(.+)$/);
+    if (dashMatch && dashMatch[1].trim().split(/\s+/).length <= 7) {
+      const lhs = cleanBulletPrefix(dashMatch[1]);
+      const rhs = dashMatch[2].trim();
+      if (lhs && rhs) {
+        return {
+          title: lhs,
+          bullets: rhs.split(/\s*[;•]\s*/).map(cleanBulletPrefix).filter(Boolean),
+        };
+      }
+    }
+
+    return null;
+  }
+
+  function makeStepFromParsed(rawTitle, rawBullets, defaultRule) {
+    const inline = !rawBullets.length ? splitInlineTitleAndBullets(cleanBulletPrefix(rawTitle)) : null;
+    let title = "";
+    let bullets = [];
+
+    if (inline) {
+      title = inline.title;
+      bullets = inline.bullets;
+    } else if (rawBullets.length) {
+      title = cleanBulletPrefix(rawTitle).replace(/:$/, "");
+      bullets = rawBullets.map(cleanBulletPrefix).filter(Boolean);
+    } else {
+      const single = cleanBulletPrefix(rawTitle);
+      const semicolonParts = single.split(/\s*[;•]\s*/).map((s) => s.trim()).filter(Boolean);
+      if (semicolonParts.length >= 2) {
+        title = semicolonParts[0].slice(0, 58);
+        bullets = semicolonParts;
+      } else if (single.length > 62) {
+        const commaIdx = single.indexOf(",");
+        title = commaIdx > 8 && commaIdx < 54 ? single.slice(0, commaIdx).trim() : single.slice(0, 52).replace(/\s+\S*$/, "").trim();
+        bullets = single.split(/\.\s+|\s*[;•]\s*/).map((s) => s.trim().replace(/\.$/, "")).filter(Boolean);
+      } else {
+        title = single;
+        bullets = [single];
+      }
+    }
+
+    const rule = (bullets.length ? bullets : [defaultRule]).join("\n");
+    return {
+      num: "00",
+      title: title || "Station",
+      rule,
+      photoUrl: "",
+      needsTemp: TEMP_DETECT_RE.test(title + " " + rule),
+    };
+  }
+
+  function parseBulkChecklistText(rawText) {
+    const text = String(rawText || "").replace(/\r\n?/g, "\n").trim();
+    if (!text) return [];
+
+    const defaultRule = state.checklist.outputLang === "ar" ? "تأكد من النظافة والجاهزية." : "Check clean, arranged, and working properly.";
+    const isBullet = (l) => /^\s*(?:[-–—•*☐✓□●▪])\s+/.test(l);
+    const isNumbered = (l) => /^\s*(?:#?\d{1,3}[.)\]]\s+|Step\s+\d+[:.\-]?\s+)/i.test(l);
+
+    const blocks = text
+      .split(/\n\s*\n+/)
+      .map((blk) => blk.split("\n").map((l) => l.trim()).filter(Boolean))
+      .filter((blk) => blk.length > 0);
+
+    const parsed = [];
+    blocks.forEach((lines) => {
+      const hasAnyBullet = lines.some(isBullet);
+      if (hasAnyBullet) {
+        let curTitle = "";
+        let curBullets = [];
+        lines.forEach((l) => {
+          if (isBullet(l)) {
+            if (!curTitle && curBullets.length === 0) {
+              parsed.push(makeStepFromParsed(l, [], defaultRule));
+            } else {
+              curBullets.push(l);
+            }
+          } else {
+            if (curTitle) parsed.push(makeStepFromParsed(curTitle, curBullets, defaultRule));
+            curTitle = l;
+            curBullets = [];
+          }
+        });
+        if (curTitle) parsed.push(makeStepFromParsed(curTitle, curBullets, defaultRule));
+        return;
+      }
+
+      if (lines.length === 1) {
+        parsed.push(makeStepFromParsed(lines[0], [], defaultRule));
+        return;
+      }
+
+      const numberedCount = lines.filter(isNumbered).length;
+      const inlineCount = lines.filter((l) => Boolean(splitInlineTitleAndBullets(cleanBulletPrefix(l)))).length;
+      const allNumbered = numberedCount >= Math.max(2, lines.length - 1);
+      const allInline = inlineCount >= Math.max(2, lines.length - 1);
+
+      if (allNumbered || allInline) {
+        lines.forEach((l) => parsed.push(makeStepFromParsed(l, [], defaultRule)));
+      } else if (blocks.length >= 2 || isNumbered(lines[0]) || /:\s*$/.test(lines[0])) {
+        parsed.push(makeStepFromParsed(lines[0], lines.slice(1), defaultRule));
+      } else {
+        lines.forEach((l) => parsed.push(makeStepFromParsed(l, [], defaultRule)));
+      }
+    });
+
+    return parsed;
+  }
+
+  function setStep2Mode(mode) {
+    const isBulk = mode === "bulk";
+    $("#btnTabCreatePhotos")?.classList.toggle("active", !isBulk);
+    $("#btnTabCreateBulk")?.classList.toggle("active", isBulk);
+    $("#createPhotosMode")?.classList.toggle("hidden", isBulk);
+    $("#createBulkMode")?.classList.toggle("hidden", !isBulk);
+  }
+
+  function renderBulkPreview() {
+    const raw = $("#bulkListInput")?.value || "";
+    const steps = parseBulkChecklistText(raw);
+    const box = $("#bulkPreviewBox");
+    const list = $("#bulkPreviewList");
+    const countEl = $("#bulkPreviewCount");
+    const buildBtn = $("#btnBuildFromBulk");
+    if (!box || !list || !buildBtn) return;
+
+    if (!steps.length) {
+      box.classList.add("hidden");
+      list.innerHTML = "";
+      buildBtn.disabled = true;
+      buildBtn.textContent = t("btnBuildBulk");
+      return;
+    }
+
+    box.classList.remove("hidden");
+    countEl.textContent = t("bulkCountFmt").replace("{n}", String(steps.length));
+    buildBtn.disabled = false;
+    buildBtn.textContent = t("btnBuildBulkCount").replace("{n}", String(steps.length));
+
+    list.innerHTML = steps
+      .map(
+        (st, idx) => `
+      <div class="bulk-preview-item">
+        <div class="bulk-preview-head">
+          <strong style="font-size:13px;color:#0f172a;">${String(idx + 1).padStart(2, "0")} · ${escapeHtml(st.title)}</strong>
+          ${st.needsTemp ? `<span class="bulk-temp-tag">🌡️ °C</span>` : ""}
+        </div>
+        ${renderRuleListHtml(st.rule, "a4-rule-list")}
+      </div>`
+      )
+      .join("");
+  }
+
+  function buildDraftFromBulkText() {
+    const steps = parseBulkChecklistText($("#bulkListInput")?.value || "");
+    if (!steps.length) {
+      showToast(t("msgBulkEmpty"), true);
+      return;
+    }
+    state.checklist.steps.push(...steps);
+    state.checklist.status = "draft";
+    state.createStage = "edit";
+    renumberSteps();
+    $("#bulkListInput").value = "";
+    renderBulkPreview();
+    syncFormFromChecklist();
+    syncCreateStage();
+    persistActive();
+    renderDraftList();
+    showToast(t("msgBulkBuilt").replace("{n}", String(steps.length)));
+  }
+
   function createDraftFromInputs() {
     const lines = ($("#rawInstructions").value || "")
       .split(/\r?\n/)
@@ -1754,6 +1981,28 @@
       renderQueue();
     });
     $("#rawInstructions").addEventListener("input", renderQueue);
+
+    $("#btnTabCreatePhotos")?.addEventListener("click", () => setStep2Mode("photos"));
+    $("#btnTabCreateBulk")?.addEventListener("click", () => setStep2Mode("bulk"));
+    $("#bulkListInput")?.addEventListener("input", renderBulkPreview);
+    $("#btnBuildFromBulk")?.addEventListener("click", buildDraftFromBulkText);
+    $("#btnLoadBulkExample")?.addEventListener("click", () => {
+      $("#bulkListInput").value = t("phBulkList");
+      renderBulkPreview();
+    });
+    const bfi = $("#bulkFileInput");
+    $("#btnLoadBulkFile")?.addEventListener("click", () => bfi?.click());
+    bfi?.addEventListener("change", () => {
+      const f = bfi.files && bfi.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        $("#bulkListInput").value = String(reader.result || "");
+        renderBulkPreview();
+        bfi.value = "";
+      };
+      reader.readAsText(f);
+    });
 
     $("#btnCreateDraft").addEventListener("click", createDraftFromInputs);
     $("#btnBackToAdd").addEventListener("click", () => {
