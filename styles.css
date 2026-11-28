@@ -651,6 +651,54 @@ input:focus, select:focus, textarea:focus {
   line-height: 1.45;
 }
 
+.walk-rule-list {
+  list-style: none;
+  margin: 0 auto 14px;
+  padding: 10px 13px;
+  max-width: 500px;
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+}
+
+.walk-rule-list li {
+  position: relative;
+  padding-inline-start: 14px;
+  font-size: 13.8px;
+  line-height: 1.38;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.walk-rule-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.48em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .walk-rule-list {
+    padding: 9px 11px;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .walk-rule-list li {
+    font-size: 13px;
+    line-height: 1.35;
+    padding-inline-start: 12px;
+  }
+}
+
 .walk-focus-buttons {
   display: flex;
   flex-direction: column;
@@ -1339,8 +1387,70 @@ tr.a4-group td {
 
 tr.a4-item td {
   border: 1px solid #cbd5e1;
-  padding: 4.5px 7px;
+  padding: 5px 7px;
   vertical-align: top;
+}
+
+.a4-rules-cell {
+  vertical-align: top;
+}
+
+.a4-rule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.a4-rule-list li {
+  position: relative;
+  padding-inline-start: 10px;
+  font-size: 8.1px;
+  line-height: 1.32;
+  color: #1e293b;
+}
+
+.a4-rule-list li::before {
+  content: "•";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  color: #0e7490;
+  font-weight: 800;
+}
+
+.a4-issue-box {
+  margin-top: 6px;
+  padding: 5px 6px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.a4-issue-badge {
+  display: inline-block;
+  padding: 1.5px 6px;
+  border-radius: 3px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 7.4px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.a4-issue-photo {
+  max-width: 140px;
+  max-height: 68px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid #fca5a5;
+  display: block;
 }
 
 .a4-photo {

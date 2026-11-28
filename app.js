@@ -1011,11 +1011,29 @@
     showToast(status === "ready" ? t("msgMarkedReady") : t("msgSavedDraft"));
   }
 
+  function splitRuleLines(ruleText) {
+    const raw = String(ruleText || "").trim();
+    if (!raw) return [];
+    return raw
+      .split(/\r?\n|\s*[·•]\s*/)
+      .map((line) => line.replace(/^[\s\-–•·☐✓]+/, "").trim())
+      .filter(Boolean);
+  }
+
+  function renderRuleListHtml(ruleText, cls) {
+    const lines = splitRuleLines(ruleText);
+    if (!lines.length) return "";
+    return `<ul class="${cls}">${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>`;
+  }
+
   function convertPresetToSimpleChecklist(p) {
     const steps = [];
     (p.rows || []).forEach((r) => {
       if (r.type !== "item") return;
-      const ruleText = (r.tasks || []).map((tk) => `${tk.lead} ${tk.body}`.trim()).join(" · ");
+      const ruleText = (r.tasks || [])
+        .map((tk) => [tk.lead, tk.body].filter(Boolean).join(" ").trim())
+        .filter(Boolean)
+        .join("\n");
       steps.push({
         num: r.num || String(steps.length + 1).padStart(2, "0"),
         title: r.title || "Station",
@@ -1199,7 +1217,7 @@
         <div class="walk-focus-photo" data-zoom="${escapeHtml(s.photoUrl)}">
           ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : `<span style="color:#64748b;font-size:13px;">No Photo</span>`}
         </div>
-        <p class="walk-focus-rule">${escapeHtml(s.rule)}</p>
+        ${renderRuleListHtml(s.rule, "walk-rule-list")}
         ${tempHtml}
         <div class="walk-focus-buttons">
           <button type="button" class="walk-big-btn ok ${w.status === "ok" ? "selected" : ""}" data-status="${idx}" data-val="ok">✓ ${escapeHtml(t("btnOk"))}</button>
@@ -1337,7 +1355,10 @@
         }
         const issueNote =
           includeWalk && w.status === "issue"
-            ? `<div style="margin-top:4px;padding:4px 6px;background:#fef2f2;border:1px solid #fecaca;border-radius:3px;font-size:7.8px;color:#991b1b;"><strong>NOT DONE ✕</strong>${w.issuePhoto ? `<br/><img src="${w.issuePhoto}" style="max-height:64px;margin-top:3px;border-radius:3px;" />` : ""}</div>`
+            ? `<div class="a4-issue-box">
+                <div class="a4-issue-badge">NOT DONE ✕</div>
+                ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="a4-issue-photo" alt="Issue Photo" />` : ""}
+              </div>`
             : "";
 
         return `
@@ -1345,7 +1366,7 @@
             <td style="width:22%;">
               <div style="display:flex;align-items:flex-start;gap:5px;">
                 <span style="background:#e2e8f0;padding:1px 5px;border-radius:3px;font-weight:800;font-size:7.6px;">${escapeHtml(s.num)}</span>
-                <strong style="font-size:8.6px;line-height:1.2;">${escapeHtml(s.title)}</strong>
+                <strong style="font-size:8.6px;line-height:1.25;">${escapeHtml(s.title)}</strong>
               </div>
             </td>
             <td style="width:21%;">
@@ -1353,8 +1374,8 @@
                 ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : ""}
               </div>
             </td>
-            <td style="width:44%;font-size:8.3px;">
-              <div>☐ ${escapeHtml(s.rule)}</div>
+            <td style="width:44%;" class="a4-rules-cell">
+              ${renderRuleListHtml(s.rule, "a4-rule-list")}
               ${issueNote}
             </td>
             <td style="width:13%;text-align:center;vertical-align:middle;">

@@ -25,13 +25,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Plants & Decor Neat:",
-            "body": "Water terracotta fern at terrace door, remove dry leaves & verify planters look neat and healthy."
+            "lead": "",
+            "body": "Water potted fern & remove dry leaves"
           },
           {
             "alert": false,
-            "lead": "Corners Clean & No Trash:",
-            "body": "Wipe timber threshold and sweep floor corners clear of fallen leaves or visible debris."
+            "lead": "",
+            "body": "Wipe wood sill & sweep door corners"
           }
         ]
       },
@@ -47,13 +47,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Check Gas Tank Level:",
-            "body": "Open heater cabinet door, check gas cylinder fill level/hose seal & swap empty tanks before dusk."
+            "lead": "",
+            "body": "Check gas cylinder level & swap if empty"
           },
           {
             "alert": false,
-            "lead": "Glass Chimney & Controls:",
-            "body": "Wipe tempered glass surround spotless, dust lava rocks & test piezo ignition knob cleanly."
+            "lead": "",
+            "body": "Wipe glass chimney, dust lava rocks & test igniter"
           }
         ]
       },
@@ -69,13 +69,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "High-Level Dusting (3-Day):",
-            "body": "Wipe high-mounted black PRIFIX fan cages, blades & control box free of marina dust."
+            "lead": "",
+            "body": "Dust black PRIFIX wall fan cages & blades"
           },
           {
             "alert": false,
-            "lead": "Power & Oscillation Check:",
-            "body": "Test fan speeds and oscillation sweep over pergola tables so airflow covers terrace evenly."
+            "lead": "",
+            "body": "Test fan power & oscillation across terrace"
           }
         ]
       },
@@ -91,13 +91,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Guest Entry Path Clear:",
-            "body": "Open cream umbrellas cleanly, lock pins, align wheeled bases & keep main guest walkway clear."
+            "lead": "",
+            "body": "Open umbrellas, lock pins & keep path clear"
           },
           {
             "alert": false,
-            "lead": "Exterior Floor & No Trash:",
-            "body": "Sweep cobblestone paving & curbs clean with zero visible litter, cigarette butts or puddles."
+            "lead": "",
+            "body": "Sweep terrace floor & curbs clean"
           }
         ]
       },
@@ -113,13 +113,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Exterior Lighting & Furniture:",
-            "body": "Test pergola woven lighting & clean glass patio heaters; align wooden chairs flush under tables."
+            "lead": "",
+            "body": "Turn on pergola lights & align chairs"
           },
           {
             "alert": false,
-            "lead": "Zero Trash & Clear Pass:",
-            "body": "Verify terrace floor free of stray cups/debris and no cleaning gear left in guest sightlines."
+            "lead": "",
+            "body": "Remove any trash or cleaning gear from terrace"
           }
         ]
       },
@@ -135,13 +135,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Exterior Floor & Courtyard:",
-            "body": "Confirm side terrace paving & corners spotless; wipe standing white heaters & chair cushions."
+            "lead": "",
+            "body": "Sweep side courtyard & wipe white heaters"
           },
           {
             "alert": false,
-            "lead": "Table Setup Complete:",
-            "body": "Check clean woven placemats, candle glasses & dried floral vases uniform on every table."
+            "lead": "",
+            "body": "Set placemats, candle glasses & flower vases"
           }
         ]
       },
@@ -157,13 +157,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Furniture & Clean Floors:",
-            "body": "Wipe marble tables, check seat cushions clean/dry & ensure marina paving completely litter-free."
+            "lead": "",
+            "body": "Wipe marble tables, check cushions & sweep pavers"
           },
           {
             "alert": false,
-            "lead": "Menus & Full Setup:",
-            "body": "Set clean placemats, vase, ashtray & updated menus neatly per marina waterfront table."
+            "lead": "",
+            "body": "Set placemats, vase, ashtray & clean menus"
           }
         ]
       },
@@ -179,13 +179,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Consistent Brand & Alignment:",
-            "body": "Sight down marina row: tables, chairs, parasols & tabletop items aligned with unified brand polish."
+            "lead": "",
+            "body": "Align all marina tables, chairs & umbrellas"
           },
           {
             "alert": false,
-            "lead": "Welcome Stand & Final Walk:",
-            "body": "Confirm exterior menu clean/updated, music, lights, Wi-Fi, restrooms (10:00–20:00 log) & staff ready."
+            "lead": "",
+            "body": "Check outdoor menu, lights, music & Wi-Fi ready"
           }
         ]
       }
@@ -216,19 +216,19 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clear & Wipe All Tables:",
-            "body": "Remove all menus, glassware, candle holders & placemats; wipe outdoor marble tops spotless."
-          },
-          {
-            "alert": false,
-            "lead": "Furniture, Floors & Debris:",
-            "body": "Push woven armchairs cleanly under tables; sweep terrace floor & curbs clear of visible litter."
-          },
-          {
             "alert": true,
-            "lead": "Exterior Lights, Fans & Heaters Off:",
-            "body": "Switch OFF all terrace wall fans, pergola pendant lights, white patio heaters & close parasols."
+            "lead": "",
+            "body": "Clear menus, glasses & candles; wipe marble tables"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Tuck chairs, sweep floor & close umbrellas"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Turn OFF terrace fans, lights & patio heaters"
           }
         ]
       },
@@ -244,18 +244,18 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Collect Menus & Placemats:",
-            "body": "Bring all Boho QR menu blocks, coasters, candles, floral vases & woven placemats indoors cleanly."
+            "lead": "",
+            "body": "Bring QR menus, coasters, candles & mats inside"
           },
           {
             "alert": false,
-            "lead": "Bag Pillows & Protect Softs:",
-            "body": "Place outdoor throw pillows/cushions inside clear plastic bags away from night dampness & dust."
+            "lead": "",
+            "body": "Pack outdoor pillows in clear plastic bags inside"
           },
           {
             "alert": false,
-            "lead": "Bring Pedestal Fans In:",
-            "body": "Move Fresh standing terrace fans indoors by the sideboard and coil cords safely off walkways."
+            "lead": "",
+            "body": "Bring standing fans indoors & coil cords neatly"
           }
         ]
       }
@@ -287,13 +287,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Comfortable Temp & Airflow:",
-            "body": "Power on dining room AC units (20°C–22°C comfortable setting); adjust louvers away from tables."
+            "lead": "",
+            "body": "Turn ON indoor AC units (20°C–22°C)"
           },
           {
             "alert": false,
-            "lead": "No Leaks or Odors:",
-            "body": "Confirm clean front grille, zero water leaks/drips and fresh odor-free indoor air."
+            "lead": "",
+            "body": "Check clean grille, no water leaks & fresh air"
           }
         ]
       },
@@ -309,13 +309,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Lighting & Signage Lit:",
-            "body": "Switch on rattan pendant lights & Boho neon sign cleanly; set wooden ceiling fans to low/medium."
+            "lead": "",
+            "body": "Turn ON pendant lights, neon sign & ceiling fans"
           },
           {
             "alert": false,
-            "lead": "High-Level Dusting (3-Day):",
-            "body": "Check coffered beams, fan blades & woven shades free of elevated dust and cobwebs (3-day cycle)."
+            "lead": "",
+            "body": "Check ceiling beams, fan blades & lamps dust-free"
           }
         ]
       },
@@ -331,13 +331,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Plants & Decor Appearance:",
-            "body": "Water hanging pothos carefully, trim dry leaves & straighten macramé rope wall neatly."
+            "lead": "",
+            "body": "Water hanging plant & straighten macramé wall"
           },
           {
             "alert": false,
-            "lead": "Corners, Arch & High Dust:",
-            "body": "Wipe white arched woodwork and check high wall corners free of dust or handprints."
+            "lead": "",
+            "body": "Wipe white arch woodwork & wall corners clean"
           }
         ]
       },
@@ -353,13 +353,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Entrance Glass & Handles:",
-            "body": "Clean entrance glass streak-free both sides; keep PUSH plate, hinges & guest entry path clear."
+            "lead": "",
+            "body": "Clean entrance glass both sides, handle & PUSH plate"
           },
           {
             "alert": false,
-            "lead": "Welcome Stand & Clean Menu:",
-            "body": "Confirm host reception stand ready, exterior signage clean and outdoor menu clean & updated."
+            "lead": "",
+            "body": "Check welcome stand & outdoor menu clean"
           }
         ]
       },
@@ -375,13 +375,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Windows & Glass Polish:",
-            "body": "Spray glass cleaner inside and outside patio door glass & adjoining windows; buff streak-free."
+            "lead": "",
+            "body": "Spray & wipe terrace glass doors & windows clean"
           },
           {
             "alert": false,
-            "lead": "Sill & Locks Check:",
-            "body": "Unlock terrace door bolts smoothly and wipe timber sill threshold clean."
+            "lead": "",
+            "body": "Unlock door bolts & wipe wood threshold"
           }
         ]
       },
@@ -397,13 +397,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Doors & Handles Clean:",
-            "body": "Wipe lower turquoise wood door panels, corners & brass handles free of sand, dust & smudges."
+            "lead": "",
+            "body": "Wipe turquoise wood door panels & brass handles"
           },
           {
             "alert": false,
-            "lead": "Zone-Separated Cloths:",
-            "body": "Use separate color-coded cleaning cloths for entrance woodwork vs restroom or kitchen areas."
+            "lead": "",
+            "body": "Use separate clean cloth (never restroom/kitchen)"
           }
         ]
       },
@@ -419,13 +419,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Tables, Chairs & No Bad Odors:",
-            "body": "Wipe furniture clean; align tables/chairs, fluff cushions & ensure fresh indoor air without odors."
+            "lead": "",
+            "body": "Wipe tables & chairs; fluff cushions evenly"
           },
           {
             "alert": false,
-            "lead": "Full Setup & Clean Menus:",
-            "body": "Check clean, up-to-date menus on Boho stands alongside centered round placemats & candles."
+            "lead": "",
+            "body": "Set clean menus, round placemats & candles"
           }
         ]
       },
@@ -445,13 +445,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Floors & Corners Spotless:",
-            "body": "Sweep and mop tiled floor & wall corners using dedicated zone mop; dry completely non-slip."
+            "lead": "",
+            "body": "Sweep & mop kids room floor until completely dry"
           },
           {
             "alert": false,
-            "lead": "Sanitize & Tool Storage:",
-            "body": "Wipe toy stroller & low furniture with child-safe sanitizer; stow mop/bucket in back cleaning zone."
+            "lead": "",
+            "body": "Sanitize low furniture; store mop/bucket in back"
           }
         ]
       },
@@ -467,13 +467,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Arrange Toys & Furniture:",
-            "body": "Organize stuffed bears in house shelf, wooden kitchen, train tracks & PAW Patrol tower neatly."
+            "lead": "",
+            "body": "Arrange bears, play kitchen, train & toys neatly"
           },
           {
             "alert": false,
-            "lead": "Clear Path & Safety Check:",
-            "body": "Reset black teepee, park ride-on car clear of arched doorway & confirm shutters secure."
+            "lead": "",
+            "body": "Park toy car clear of doorway & check shutters"
           }
         ]
       }
@@ -505,18 +505,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Polish & Bring Trays Indoors:",
-            "body": "Clear, clean & stack gray cutlery and sugar/sweetener trays neatly indoors off service pass."
+            "lead": "",
+            "body": "Clear, wipe & stack cutlery and sugar trays inside"
           },
           {
             "alert": false,
-            "lead": "Store Linen & Caddies Clean:",
-            "body": "Gather folded linen napkins into woven basket, wipe wooden cutlery/condiment caddies & cover neatly."
-          },
-          {
-            "alert": false,
-            "lead": "Sideboard & Pass Clean:",
-            "body": "Wipe marble prep table & service counter free of crumbs, syrup spills or water rings."
+            "lead": "",
+            "body": "Gather linen napkins, wipe caddies & prep counter"
           }
         ]
       },
@@ -531,19 +526,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Furniture, Floor & No Trash:",
-            "body": "Straighten indoor banquettes, cushions & chairs; sweep/mop floor tiles & corners completely clean."
-          },
-          {
-            "alert": false,
-            "lead": "Check Menu & Service Sideboard:",
-            "body": "Confirm all indoor menus clean and stored properly; leave service stations tidy with zero waste."
-          },
-          {
             "alert": true,
-            "lead": "AC, Ceiling Fans & Lights Off:",
-            "body": "Turn off split AC units, wood ceiling fans, rattan pendant lights & Boho neon sign upon departure."
+            "lead": "",
+            "body": "Align banquettes & chairs; sweep & mop hall dry"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Store clean menus; switch OFF AC, fans & lights"
           }
         ]
       },
@@ -558,19 +548,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Gather Toys & Vacuum Rug:",
-            "body": "Return all trains, kitchen toys, stuffed animals & PAW Patrol figures neatly onto shelves/tables."
-          },
-          {
-            "alert": false,
-            "lead": "Safe Perimeter Placement:",
-            "body": "Park black Mercedes ride-on car beside teepee tent, align stroller cleanly & check clean carpet/tiles."
-          },
-          {
             "alert": true,
-            "lead": "Lock Doors & Window Shutters:",
-            "body": "Close and bolt white louvered window shutters and garden patio doors completely before locking up."
+            "lead": "",
+            "body": "Put all toys back on shelves & park ride-on car"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Close & bolt window shutters and patio doors"
           }
         ]
       },
@@ -586,8 +571,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "SOP Control:",
-            "body": "Sanitize toilets & sinks, empty trash bins, wipe floor completely dry, verify zero water leaks, restock morning par rolls/soap, & check door locks secure."
+            "lead": "",
+            "body": "Sanitize toilets & sinks; mop floor dry; empty bin"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Restock rolls & soap; check no leaks & lock doors"
           }
         ]
       },
@@ -603,8 +593,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "SOP Control:",
-            "body": "Clean smudge spots off entrance door glass & brass handles; inspect host welcome stand empty, sweep front threshold & confirm all exterior doors locked tight."
+            "lead": "",
+            "body": "Wipe entrance door glass & brass handles clean"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Sweep front threshold & lock all exterior doors"
           }
         ]
       },
@@ -620,8 +615,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "SOP Control:",
-            "body": "Count closing cash & close cash shift in Poster POS; place all 3 Banque Misr terminals, 6 waiter tablets, phone & 4 brass table lamps cleanly on overnight charge."
+            "lead": "",
+            "body": "Count cash & close cash shift in Poster POS"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Plug in 3 card machines, 6 tablets, phone & 4 lamps"
           }
         ]
       },
@@ -637,8 +637,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "SOP Control:",
-            "body": "Rinse & store color-coded mops/cloths in back utility area; ensure all chemical bottles remain clearly labeled; seal waste bags & clean trash storage zone."
+            "lead": "",
+            "body": "Rinse & store labeled mops/chemicals in utility zone"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Tie trash bags & leave waste area clean"
           }
         ]
       }
@@ -670,13 +675,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Verify Data Quota & Balance:",
-            "body": "Check remaining MBs & EGP balance on Orange app before service; recharge immediately if low."
+            "lead": "",
+            "body": "Check Orange Wi-Fi quota & balance (01278396472)"
           },
           {
             "alert": false,
-            "lead": "Guest & POS Wi-Fi Test:",
-            "body": "Confirm stable internet signal across indoor dining room, bar counter & marina terrace."
+            "lead": "",
+            "body": "Test Wi-Fi signal inside, at bar & on terrace"
           }
         ]
       },
@@ -692,13 +697,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Start System & Open Cash Shift:",
-            "body": "Count physical opening float in cashbox, enter exact amount & tap Open in Poster POS."
+            "lead": "",
+            "body": "Count opening cash & open cash shift in Poster POS"
           },
           {
             "alert": false,
-            "lead": "Drawer & Main Sync Check:",
-            "body": "Verify cash drawer key/trigger operates and billing tablet remains plugged in & online."
+            "lead": "",
+            "body": "Check cash drawer opens & main tablet stays plugged"
           }
         ]
       },
@@ -714,13 +719,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Charge & Paper Roll Check:",
-            "body": "Verify all 3 Banque Misr card terminals are ≥80% charged, powered on & loaded with paper."
+            "lead": "",
+            "body": "Check 3 Banque Misr terminals ≥80% charged & paper"
           },
           {
             "alert": false,
-            "lead": "Connectivity & Settlement:",
-            "body": "Confirm terminals connect smoothly to Wi-Fi so card payments work at opening."
+            "lead": "",
+            "body": "Confirm terminals connect to Wi-Fi cleanly"
           }
         ]
       },
@@ -736,13 +741,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Inspect Every Waiter Device:",
-            "body": "Check battery level, intact screens & clean cases across all 6 tablets and waiter smartphone."
+            "lead": "",
+            "body": "Check all 6 waiter tablets & phone charged & clean"
           },
           {
             "alert": false,
-            "lead": "Order Accuracy & Staff Prep:",
-            "body": "Verify Poster app syncs cleanly and confirm staff uniform, menu knowledge & upselling readiness."
+            "lead": "",
+            "body": "Confirm Poster app works smoothly for orders"
           }
         ]
       },
@@ -758,13 +763,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Switch On Amplifier (SP1–SP5):",
-            "body": "Turn ON main audio amplifier inside slatted cabinet and set zone levels for hall & terrace."
+            "lead": "",
+            "body": "Turn ON audio amplifier (SP1–SP5) in cabinet"
           },
           {
             "alert": false,
-            "lead": "Router Rack Inspection:",
-            "body": "Confirm Wi-Fi router & switch LEDs active/green, wiring neat and cabinet vents unobstructed."
+            "lead": "",
+            "body": "Check Wi-Fi router green lights & tidy cables"
           }
         ]
       },
@@ -780,13 +785,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Play Music (Approved Playlist):",
-            "body": "Open Spotify tablet, queue 'Beach Chill' lounge playlist & confirm ≥80% charge or plugged in."
+            "lead": "",
+            "body": "Open Spotify tablet (≥80%) & play 'Beach Chill'"
           },
           {
             "alert": false,
-            "lead": "Volume Balance Check:",
-            "body": "Walk indoor dining room and terrace to verify pleasant background volume without harsh spots."
+            "lead": "",
+            "body": "Check nice music volume inside & on terrace"
           }
         ]
       },
@@ -806,13 +811,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Recharge the Stand Lamps:",
-            "body": "Verify all 4 brass wireless table lamps are fully charged, test touch LEDs & hide cords neatly."
+            "lead": "",
+            "body": "Check 4 brass table lamps 100% charged & working"
           },
           {
             "alert": false,
-            "lead": "Red Bull Counter Fridge:",
-            "body": "Wipe wooden chiller glass streak-free, confirm full stock and chilled 0°C–4°C cooling."
+            "lead": "",
+            "body": "Wipe Red Bull fridge glass; stock & check 0°C–4°C"
           }
         ]
       },
@@ -828,13 +833,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Par Stock & Facing Check:",
-            "body": "Ensure red/rosé wine bottles, beer bottles & Schweppes/Cola/Sprite cases are neatly lined up."
+            "lead": "",
+            "body": "Line up wines, beer & sodas neatly (FIFO)"
           },
           {
             "alert": false,
-            "lead": "Back Areas & Shelf Hygiene:",
-            "body": "Wipe cabinet shelves dust-free, keep labeled chemicals separate & rotate stock strictly by FIFO."
+            "lead": "",
+            "body": "Wipe shelves dust-free & keep chemicals away"
           }
         ]
       },
@@ -850,13 +855,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Milk & Expiry Verification:",
-            "body": "Check best-before dates on Alpro Barista packs, Lamar milk & bottled juices before coffee service."
+            "lead": "",
+            "body": "Check expiry dates on Alpro, Lamar milk & juices"
           },
           {
             "alert": false,
-            "lead": "Water & Takeaway Stock:",
-            "body": "Restock Puvana still/sparkling glass water, paper coffee cups, lids & cup carriers cleanly."
+            "lead": "",
+            "body": "Restock Puvana water, paper cups, lids & carriers"
           }
         ]
       },
@@ -876,13 +881,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Service Station & Glassware:",
-            "body": "Polish glassware spotless; verify Reserved stands, candle holders & linen stacked cleanly."
+            "lead": "",
+            "body": "Polish bar glasses, Reserved signs & candle holders"
           },
           {
             "alert": false,
-            "lead": "Labeled Chemicals & Safety:",
-            "body": "Confirm spray sanitizer clearly labeled, properly diluted & stored apart from guest tableware."
+            "lead": "",
+            "body": "Keep labeled spray sanitizer separate from dishes"
           }
         ]
       },
@@ -898,13 +903,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Oil Set Exterior:",
-            "body": "Wipe glass olive-oil/balsamic cruets spotless of oily drips or fingerprints before service."
+            "lead": "",
+            "body": "Wipe glass oil & vinegar bottles clean"
           },
           {
             "alert": false,
-            "lead": "Refill & Check Corks:",
-            "body": "Top up oil & vinegar to par levels and ensure natural cork stoppers seal cleanly without crumbs."
+            "lead": "",
+            "body": "Refill oil & vinegar and close corks tight"
           }
         ]
       },
@@ -920,13 +925,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Salt & Pepper Set:",
-            "body": "Polish gold grinder caps and clear glass bodies free of smudges, dust or moisture clumping."
+            "lead": "",
+            "body": "Polish gold caps & glass on salt/pepper mills"
           },
           {
             "alert": false,
-            "lead": "Refill & Grinder Test:",
-            "body": "Verify every mill is at least 3/4 filled with pink salt/peppercorns and aligned neatly in wooden tray."
+            "lead": "",
+            "body": "Keep mills ≥3/4 full & lined up in wooden tray"
           }
         ]
       },
@@ -942,13 +947,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Folding Napkins Standard:",
-            "body": "Fold clean, stain-free white cloth napkins evenly and slide gold geometric napkin rings neatly."
+            "lead": "",
+            "body": "Fold clean white cloth napkins with gold rings"
           },
           {
             "alert": false,
-            "lead": "Basket Par Level Check:",
-            "body": "Stack uniform folded napkins inside woven basket ready for full indoor & marina covers."
+            "lead": "",
+            "body": "Stack folded napkins neatly in woven basket"
           }
         ]
       },
@@ -964,13 +969,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Paper Napkin Set Prep:",
-            "body": "Wipe beaded glass napkin holders spotless inside/out before refilling with crisp white napkins."
+            "lead": "",
+            "body": "Wipe glass napkin cups clean inside & out"
           },
           {
             "alert": false,
-            "lead": "Uniform Fold & Tray Count:",
-            "body": "Arrange upright folded paper napkins uniformly in all glass cups on service tray for fast turnarounds."
+            "lead": "",
+            "body": "Fill cups neatly with folded paper napkins"
           }
         ]
       },
@@ -986,13 +991,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Cutlery Polish:",
-            "body": "Polish gold forks, knives, spoons & serving tongs completely free of water spots using dry cloth."
+            "lead": "",
+            "body": "Polish gold forks, knives, spoons & tongs spotless"
           },
           {
             "alert": false,
-            "lead": "Sort Compartments & Sugar:",
-            "body": "Separate flatware neatly by type in gray cutlery trays alongside white, brown & pink sugar sticks."
+            "lead": "",
+            "body": "Sort cutlery by type in trays + sugar packets"
           }
         ]
       },
@@ -1008,13 +1013,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Plates, Wipes & Pass Counter:",
-            "body": "Check stacked ceramic side plates chip-free and spotless; refill wet-wipe/condiment bin & tablet."
+            "lead": "",
+            "body": "Check side plates spotless & refill wet wipes"
           },
           {
             "alert": false,
-            "lead": "Euccoi Receipt Printer Check:",
-            "body": "Ensure thermal service printer is powered ON, online with POS and loaded with fresh paper roll."
+            "lead": "",
+            "body": "Check Euccoi printer ON, online & loaded with paper"
           }
         ]
       }
@@ -1046,13 +1051,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Switch Off Fruit Dryer:",
-            "body": "Turn temperature/power dials completely to Off and unplug wall socket safely."
+            "lead": "",
+            "body": "Turn OFF & unplug fruit dryer safely"
           },
           {
             "alert": false,
-            "lead": "Store Dried Slices & Wipe:",
-            "body": "Once cooled, transfer finished citrus slices to airtight labeled jars and wipe housing clean."
+            "lead": "",
+            "body": "Pack dried citrus in airtight jars & wipe machine"
           }
         ]
       },
@@ -1068,13 +1073,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Switch Off Espresso Machine:",
-            "body": "Backflush group heads, purge steam wands, empty knock box & turn main power OFF."
+            "lead": "",
+            "body": "Backflush espresso machine, purge wands & turn OFF"
           },
           {
             "alert": false,
-            "lead": "Wash Blenders & Juicer:",
-            "body": "Wash & dry JTC blender jugs, juicer parts, portafilters and stainless drip tray spotless."
+            "lead": "",
+            "body": "Wash & dry blenders, juicer, portafilters & drip tray"
           }
         ]
       },
@@ -1090,13 +1095,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Cover Clean Equipment:",
-            "body": "After cooling & drying, drape blue protective plastic sheet neatly over machine, grinder & blenders."
+            "lead": "",
+            "body": "Drape blue cover over cool dry espresso & blenders"
           },
           {
             "alert": false,
-            "lead": "Tuck Edges Flush:",
-            "body": "Tuck bottom edges around stainless counter so zero gaps expose equipment to night dust or pests."
+            "lead": "",
+            "body": "Tuck cover edges flat around stainless counter"
           }
         ]
       },
@@ -1112,13 +1117,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Fit Protective Cover Board:",
-            "body": "Secure the fitted wooden shield board tightly in place across the exposed service/counter opening."
+            "lead": "",
+            "body": "Fit wooden shield board tightly over bar pass"
           },
           {
             "alert": false,
-            "lead": "Perimeter & Counter Dry:",
-            "body": "Wipe adjacent stainless ledges completely dry and remove all stray cloths or bottles."
+            "lead": "",
+            "body": "Wipe counter dry & clear all cloths or bottles"
           }
         ]
       },
@@ -1138,13 +1143,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Wash & Stack Bar Mats:",
-            "body": "Scrub black branded rubber mats clean of syrup/liquor residue and stack neatly to air-dry."
+            "lead": "",
+            "body": "Wash black bar mats & stack neatly to air-dry"
           },
           {
             "alert": false,
-            "lead": "Scrub & Dry Bar Sink:",
-            "body": "Wash stainless sink bowl, faucet & strainer clean; wipe stainless counter dry before closing."
+            "lead": "",
+            "body": "Scrub bar sink, strainer & wipe counter dry"
           }
         ]
       },
@@ -1160,13 +1165,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Glassware & Dry Stock:",
-            "body": "Invert spotless wine glasses & carafes on upper rack; clip coffee bags & shut wooden tea box."
+            "lead": "",
+            "body": "Hang clean glasses upside down; seal coffee & tea"
           },
           {
             "alert": false,
-            "lead": "Sanitize Prep Sink:",
-            "body": "Clean backbar dual sink, rinse splashback & confirm Red Bull counter chiller door shuts tight."
+            "lead": "",
+            "body": "Clean backbar sink & shut Red Bull chiller tight"
           }
         ]
       },
@@ -1182,13 +1187,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Stock & Gasket Clean:",
-            "body": "Restock chilled water, sodas, beer & tonic cleanly (FIFO); wipe door seals and interior dry."
+            "lead": "",
+            "body": "Restock water, beer & sodas (FIFO); wipe seals"
           },
           {
             "alert": false,
-            "lead": "Verify Chiller Temp:",
-            "body": "Confirm digital display holds 0°C–4°C, magnetic door latches tight and log closing temperature."
+            "lead": "",
+            "body": "Check chiller holds 0°C–4°C & door shuts tight"
           }
         ]
       },
@@ -1204,13 +1209,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Scrub Floor & Trench Drain:",
-            "body": "Remove debris from perforated stainless floor drain; scrub quarry tiles and squeegee completely dry."
+            "lead": "",
+            "body": "Clear floor drain; scrub & squeegee bar tiles dry"
           },
           {
             "alert": false,
-            "lead": "Waste Bin & Doors Flush:",
-            "body": "Empty bar waste bin with fresh liner and double-check all under-counter fridge doors shut tight."
+            "lead": "",
+            "body": "Empty trash with fresh liner & check fridge doors"
           }
         ]
       },
@@ -1226,13 +1231,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Switch Off Fan & Lighting:",
-            "body": "Turn OFF bar ceiling fan, wall sconces, backbar LEDs & palm neon sign at closing."
+            "lead": "",
+            "body": "Turn OFF ceiling fan, bar lights & neon sign"
           },
           {
             "alert": false,
-            "lead": "Final Lock-Up Check:",
-            "body": "Confirm only designated chillers remain powered on and zero appliances/taps left running."
+            "lead": "",
+            "body": "Leave only chillers ON; check taps & tools off"
           }
         ]
       }
@@ -1264,13 +1269,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Sinks & No Water Leaks:",
-            "body": "Sanitize twin sinks, mosaic counter & check taps/pipes for zero water leaks; floor clean & dry."
+            "lead": "",
+            "body": "Sanitize twin sinks, counter & check no water leaks"
           },
           {
             "alert": false,
-            "lead": "Mirrors, Soap & Hand Towels:",
-            "body": "Polish illuminated mirrors shiny; stock liquid soap, paper hand towels/dryer & scented candle."
+            "lead": "",
+            "body": "Polish mirrors & stock soap, paper towels & candle"
           }
         ]
       },
@@ -1285,14 +1290,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Lighting & General Condition:",
-            "body": "Verify all restroom lights & oval mirror LEDs work and general maintenance condition is sound."
+            "alert": true,
+            "lead": "",
+            "body": "Check all restroom & mirror lights work cleanly"
           },
           {
-            "alert": true,
-            "lead": "Fresh Scent & Dry Floor:",
-            "body": "Confirm pleasant fresh fragrance, zero unwanted odors, spotless mirror glass & dry floor."
+            "alert": false,
+            "lead": "",
+            "body": "Confirm fresh scent, clean mirrors & dry floor"
           }
         ]
       },
@@ -1308,13 +1313,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Sanitize WC & Check Locks:",
-            "body": "Disinfect toilet bowl/seat/flush plate, confirm door lock & lighting work & check no water leaks."
+            "lead": "",
+            "body": "Sanitize toilet & flush plate; check lock & no leaks"
           },
           {
             "alert": false,
-            "lead": "Tissue, Bin & 2-Hr Log:",
-            "body": "Stock paper rolls, empty pedal bin cleanly, check diffuser scent & update 10:00–20:00 WC log."
+            "lead": "",
+            "body": "Stock toilet rolls, empty bin & update 2-hr log"
           }
         ]
       },
@@ -1330,13 +1335,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Sanitized WC & Dry Floor:",
-            "body": "Confirm porcelain spotless, tiles wiped, floor completely dry and zero damp or bad odors."
+            "lead": "",
+            "body": "Keep porcelain & tiles spotless; floor completely dry"
           },
           {
             "alert": false,
-            "lead": "Refills, Lock & Purchasing Note:",
-            "body": "Stack 3 spare toilet rolls neatly; confirm door lock works & log any low-stock purchasing needs."
+            "lead": "",
+            "body": "Stack 3 spare rolls, check lock & note low stock"
           }
         ]
       }
@@ -1368,13 +1373,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Outdoor Tables:",
-            "body": "Wipe all outdoor wooden tabletops clean of morning dust, dew, and smudges."
+            "lead": "",
+            "body": "Wipe all outdoor wood tables clean of morning dust"
           },
           {
             "alert": false,
-            "lead": "Terrace Cushions:",
-            "body": "Brush off terrace bench cushions and straighten throw pillows evenly."
+            "lead": "",
+            "body": "Brush off bench cushions & straighten pillows"
           }
         ]
       },
@@ -1390,13 +1395,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Outdoor Chairs:",
-            "body": "Wipe wooden armrests, grey fabric seats, and frames of all patio chairs."
+            "lead": "",
+            "body": "Wipe chair armrests, grey seats & metal frames"
           },
           {
             "alert": false,
-            "lead": "Align Seating:",
-            "body": "Position outdoor chairs evenly along tables with clear guest walkways."
+            "lead": "",
+            "body": "Align chairs evenly with clear guest walkways"
           }
         ]
       },
@@ -1412,13 +1417,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Heaters Free from Dust:",
-            "body": "Wipe standing heater housings, bases, and protective mesh guards completely dust-free."
+            "lead": "",
+            "body": "Wipe standing patio heaters completely dust-free"
           },
           {
             "alert": false,
-            "lead": "Fuel & Umbrellas:",
-            "body": "Verify gas tank levels for evening readiness and open umbrellas as weather requires."
+            "lead": "",
+            "body": "Check heater gas levels & open umbrellas as needed"
           }
         ]
       }
@@ -1450,13 +1455,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Arrange Tables/Chairs:",
-            "body": "Wipe all wooden tabletops, brush crumbs from upholstered banquettes, and tuck chairs evenly."
+            "lead": "",
+            "body": "Wipe wood tables, brush banquettes & tuck chairs"
           },
           {
             "alert": false,
-            "lead": "Walkways & Umbrellas:",
-            "body": "Keep terrace aisle completely clear and confirm background umbrellas are closed."
+            "lead": "",
+            "body": "Keep walkway clear & close background umbrellas"
           }
         ]
       },
@@ -1472,13 +1477,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Arrange Exterior:",
-            "body": "Wipe exterior tables and square chairs cleanly at storefront entrance."
+            "lead": "",
+            "body": "Wipe front entrance outdoor tables & chairs clean"
           },
           {
             "alert": false,
-            "lead": "Sweep & Mop Threshold:",
-            "body": "Sweep and damp-mop stone terrace tiles and doorway threshold free of debris."
+            "lead": "",
+            "body": "Sweep & damp-mop stone tiles and entrance sill"
           }
         ]
       },
@@ -1493,14 +1498,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Arrange Furniture:",
-            "body": "Clear and wipe perimeter high-tops and dining tables; align chairs neatly."
+            "alert": true,
+            "lead": "",
+            "body": "Clear & wipe perimeter tables; align chairs"
           },
           {
-            "alert": true,
-            "lead": "Heaters & Umbrellas Safety:",
-            "body": "Close and secure umbrellas; turn off all gas patio heaters, shut valves & verify pilot lights out."
+            "alert": false,
+            "lead": "",
+            "body": "Close umbrellas, turn OFF gas heaters & close valves"
           }
         ]
       }
@@ -1532,13 +1537,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean Bar Counter by Soap:",
-            "body": "Wash black stone bar counter and service ledges with soap, rinse clean & wipe dry."
+            "lead": "",
+            "body": "Wash black stone bar counter with soap & rinse"
           },
           {
             "alert": false,
-            "lead": "Streak-Free Finish:",
-            "body": "Buff counter dry with a clean microfiber cloth until zero streaks or dust remain."
+            "lead": "",
+            "body": "Buff counter dry with microfiber (zero streaks)"
           }
         ]
       },
@@ -1554,13 +1559,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Blue Placemats:",
-            "body": "Wipe both sides of all blue leather placemats clean of crumbs, rings, and stains."
+            "lead": "",
+            "body": "Wipe both sides of all blue leather placemats"
           },
           {
             "alert": false,
-            "lead": "Align at Bar Seats:",
-            "body": "Place placemats evenly centered in front of each wooden bar stool."
+            "lead": "",
+            "body": "Center placemats neatly in front of bar stools"
           }
         ]
       },
@@ -1576,13 +1581,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Bamboo Placemats:",
-            "body": "Shake off crumbs and wipe woven bamboo chargers clean before laying tables."
+            "lead": "",
+            "body": "Shake & wipe woven bamboo mats clean"
           },
           {
             "alert": false,
-            "lead": "Quality Check:",
-            "body": "Inspect edges for fraying or food stains; replace damaged mats immediately."
+            "lead": "",
+            "body": "Replace any frayed or stained mats before service"
           }
         ]
       },
@@ -1598,13 +1603,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Indoor Tables:",
-            "body": "Sanitize all wooden indoor tabletops thoroughly with a clean cloth."
+            "lead": "",
+            "body": "Sanitize all indoor wood tables thoroughly"
           },
           {
             "alert": false,
-            "lead": "Centerpieces & Caddies:",
-            "body": "Center candles, floral vases, and stocked napkin/cutlery holders cleanly."
+            "lead": "",
+            "body": "Center candles, vases & napkin/cutlery caddies"
           }
         ]
       },
@@ -1620,13 +1625,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Indoor Chairs:",
-            "body": "Wipe every chair seat, backrest, wooden armrest, and frame free of overnight dust."
+            "lead": "",
+            "body": "Wipe dining chairs & wooden bar stools dust-free"
           },
           {
             "alert": false,
-            "lead": "Tuck & Align:",
-            "body": "Align all dining chairs and wooden bar stools evenly around tables and bar."
+            "lead": "",
+            "body": "Align chairs & stools evenly around tables & bar"
           }
         ]
       },
@@ -1642,13 +1647,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Hanging Lamps:",
-            "body": "Dust pendant lamp shades, copper/metal cages, and suspension rods over tables."
+            "lead": "",
+            "body": "Dust hanging pendant shades, cages & rods"
           },
           {
             "alert": false,
-            "lead": "Bulb & Dust Check:",
-            "body": "Verify all bulbs work properly and no dust falls onto set tables."
+            "lead": "",
+            "body": "Check all bulbs work & wipe any dust off tables"
           }
         ]
       },
@@ -1664,13 +1669,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Sofas & Black Marble:",
-            "body": "Brush booth crevices, wipe leather bench seating & polish black marble window ledge."
+            "lead": "",
+            "body": "Brush sofa crevices, wipe benches & black marble"
           },
           {
             "alert": false,
-            "lead": "Cushions & Windows:",
-            "body": "Fluff and square accent pillows neatly; check window glass for smudges."
+            "lead": "",
+            "body": "Fluff accent pillows & check window glass clean"
           }
         ]
       },
@@ -1686,13 +1691,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Handle Kids Area:",
-            "body": "Wipe wooden playhouse shelves, mesh wall panel, and baseboards clean."
+            "lead": "",
+            "body": "Wipe playhouse shelves, mesh wall & baseboards"
           },
           {
             "alert": false,
-            "lead": "Safety & Carpet:",
-            "body": "Vacuum/check kids play mat and ensure no loose hazards or sharp items."
+            "lead": "",
+            "body": "Vacuum play mat & check no sharp/loose hazards"
           }
         ]
       },
@@ -1707,14 +1712,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean Bike in Kids Area:",
-            "body": "Dust and wipe the blue fender, tire, spokes, handlebars, and headlight thoroughly."
+            "alert": true,
+            "lead": "",
+            "body": "Dust blue wall bike: fender, tire, spokes & lamp"
           },
           {
-            "alert": true,
-            "lead": "Mounting Safety Check:",
-            "body": "Confirm decorative bike mount is secure and wall grid behind it is clean."
+            "alert": false,
+            "lead": "",
+            "body": "Check bike wall mount tight & grid clean"
           }
         ]
       },
@@ -1730,13 +1735,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean & Sanitize Toys:",
-            "body": "Wipe plastic trucks, dinosaurs, play kitchen, and accessories with kid-safe sanitizer."
+            "lead": "",
+            "body": "Sanitize trucks, dinosaurs, play kitchen & toys"
           },
           {
             "alert": false,
-            "lead": "Arrange Nicely:",
-            "body": "Line up toy vehicles, dinosaurs, plush toys, and play food neatly on shelves & mat."
+            "lead": "",
+            "body": "Arrange all toys neatly on shelves & play mat"
           }
         ]
       }
@@ -1768,13 +1773,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Tables & Chairs:",
-            "body": "Wipe wooden tabletops, chair backs, and tan leather banquettes/pillows spotless."
+            "lead": "",
+            "body": "Wipe wood tables, chairs, leather booths & pillows"
           },
           {
             "alert": false,
-            "lead": "Arrange Seating:",
-            "body": "Align all dining chairs evenly around tables ready for opening shift."
+            "lead": "",
+            "body": "Align all dining chairs neatly for morning shift"
           }
         ]
       },
@@ -1790,13 +1795,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean Pick-Up Counter by Soap:",
-            "body": "Scrub black granite pass counter with soap/detergent, rinse clean, and wipe streak-free."
+            "lead": "",
+            "body": "Soap-wash black granite pass counter & wipe dry"
           },
           {
             "alert": false,
-            "lead": "Overhead Pass Shelf:",
-            "body": "Organize wooden menu/napkin boxes, napkin holders, and stacked black plates above pass."
+            "lead": "",
+            "body": "Organize menu boxes, napkins & black plates above"
           }
         ]
       },
@@ -1812,13 +1817,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Prepare Cutlery Boxes:",
-            "body": "Empty grey sorting trays, wash/sanitize compartments, and wipe tray exteriors."
+            "lead": "",
+            "body": "Empty, wash & sanitize gray cutlery trays"
           },
           {
             "alert": false,
-            "lead": "Restock for Opening:",
-            "body": "Polish silverware and restock napkin caddies and menus cleanly for the opening shift."
+            "lead": "",
+            "body": "Polish silverware & restock napkins and menus"
           }
         ]
       },
@@ -1834,13 +1839,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Pepper & Salt:",
-            "body": "Wipe every salt and pepper mill with a clean microfiber cloth to remove fingerprints/residue."
+            "lead": "",
+            "body": "Wipe salt & pepper grinders free of fingerprints"
           },
           {
             "alert": false,
-            "lead": "Refill & Stage:",
-            "body": "Top up salt/pepper levels and group grinders neatly on the service counter."
+            "lead": "",
+            "body": "Refill mills & group neatly on service counter"
           }
         ]
       },
@@ -1856,13 +1861,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Refill Ketchup/BBQ:",
-            "body": "Refill squeeze bottles from bulk ketchup & BBQ containers using clean funnels/spouts."
+            "lead": "",
+            "body": "Refill ketchup & BBQ squeeze bottles with funnel"
           },
           {
             "alert": false,
-            "lead": "Wipe Bottle Exteriors:",
-            "body": "Wipe bottle sides and necks clean of drips before capping."
+            "lead": "",
+            "body": "Wipe bottle sides & necks clean before capping"
           }
         ]
       },
@@ -1878,13 +1883,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Wash Nozzles & Caps:",
-            "body": "Remove, wash, and sanitize all squeeze bottle nozzles and caps in the bar sink."
+            "lead": "",
+            "body": "Wash & sanitize all bottle nozzles & caps in sink"
           },
           {
             "alert": false,
-            "lead": "Dry & Line Up:",
-            "body": "Dry nozzles thoroughly and stage clean capped ketchup & BBQ bottles on the bar mat."
+            "lead": "",
+            "body": "Dry nozzles well & stage bottles on bar mat"
           }
         ]
       },
@@ -1900,13 +1905,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Remove Black Curtain:",
-            "body": "Unclip and remove the black rubber strip curtain from the tuk-tuk rack for washing."
+            "lead": "",
+            "body": "Unclip black rubber curtain from tuk-tuk for wash"
           },
           {
             "alert": false,
-            "lead": "Clean Tuk-Tuk Interior:",
-            "body": "Wipe down tuk-tuk interior surfaces, shelf, front bodywork, glass, and headlights."
+            "lead": "",
+            "body": "Wipe tuk-tuk interior, shelf, body, glass & lights"
           }
         ]
       },
@@ -1921,14 +1926,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Wash Black Curtain:",
-            "body": "Scrub rubber curtain strips thoroughly with soap/detergent and warm water in the bar sink."
+            "alert": true,
+            "lead": "",
+            "body": "Wash rubber curtain strips with soap & warm water"
           },
           {
-            "alert": true,
-            "lead": "Rinse & Make Dry:",
-            "body": "Rinse all soap residue off and wipe/air-dry curtain strips completely."
+            "alert": false,
+            "lead": "",
+            "body": "Rinse off soap & dry strips completely"
           }
         ]
       },
@@ -1944,13 +1949,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Fix Curtain After Cleaning:",
-            "body": "Re-hang and secure clean, completely dry black rubber curtain strips evenly in place."
+            "lead": "",
+            "body": "Re-hang clean dry black curtain strips evenly"
           },
           {
             "alert": false,
-            "lead": "Final Trim Check:",
-            "body": "Wipe carbon-fiber frame and check curtain alignment cleanly."
+            "lead": "",
+            "body": "Wipe carbon frame & check straight alignment"
           }
         ]
       },
@@ -1965,14 +1970,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Floor & Bar Stools:",
-            "body": "Sweep & mop polished concrete floor dry; align all bar stools uniformly along the bar."
+            "alert": true,
+            "lead": "",
+            "body": "Sweep & mop floor dry; align bar stools neatly"
           },
           {
-            "alert": true,
-            "lead": "Last Check & Security:",
-            "body": "Confirm POS terminals settled, fridges closed & at temp, lights off, and exterior doors locked."
+            "alert": false,
+            "lead": "",
+            "body": "Settle POS, close fridges, lights OFF & lock doors"
           }
         ]
       }
@@ -2003,14 +2008,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Working Well:",
-            "body": "Verify cooler holds 2°C–5°C, shelves are clean, and Coca-Cola is stocked FIFO."
+            "alert": true,
+            "lead": "",
+            "body": "Check cooler holds 2°C–5°C & restock Coca-Cola (FIFO)"
           },
           {
-            "alert": true,
-            "lead": "Dairy, Juices & Citrus:",
-            "body": "Confirm fresh milk, juices, chilled mugs & lemon/orange/ginger bins are within dates."
+            "alert": false,
+            "lead": "",
+            "body": "Check fresh milk, juices, chilled mugs & citrus dates"
           }
         ]
       },
@@ -2025,14 +2030,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Full FIFO Stock:",
-            "body": "Restock Red Bull, Fanta, Sprite, Schweppes, Dasani water & chilled stemware on top."
+            "alert": true,
+            "lead": "",
+            "body": "Restock Red Bull, sodas, Dasani & top wine glasses"
           },
           {
-            "alert": true,
-            "lead": "Cleanliness & Labeling:",
-            "body": "Wipe shelves/door clean and inspect date/labeling on wines, mixers & prepped items."
+            "alert": false,
+            "lead": "",
+            "body": "Wipe shelves/door & check wine and mixer dates"
           }
         ]
       },
@@ -2052,13 +2057,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Check Mise en Place:",
-            "body": "Verify clean inverted rocks/highball glasses on dry mats beside jiggers, straws & napkins."
+            "lead": "",
+            "body": "Stage clean rocks/highball glasses, straws & napkins"
           },
           {
             "alert": false,
-            "lead": "Garnish Tray & Buckets:",
-            "body": "Check sliced lemons/limes in caddy and dried orange wheels in stainless buckets."
+            "lead": "",
+            "body": "Check sliced citrus tray & dried oranges buckets"
           }
         ]
       },
@@ -2073,14 +2078,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Prepare Bar Mise en Place:",
-            "body": "Wash and slice fresh lemons/oranges into garnish caddy prior to service."
+            "alert": true,
+            "lead": "",
+            "body": "Wash & slice fresh lemons/oranges into garnish box"
           },
           {
-            "alert": true,
-            "lead": "Fresh Mint Prep:",
-            "body": "Sort fresh mint leaves cleanly into sanitized containers and keep upright in chilled water."
+            "alert": false,
+            "lead": "",
+            "body": "Sort fresh mint stems cleanly in chilled water"
           }
         ]
       },
@@ -2096,13 +2101,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Jars Cleaned & Filled:",
-            "body": "Wash and dry glass jars first, then refill dried orange wheels & garnish; seal lids tight."
+            "lead": "",
+            "body": "Wash & dry glass jars; fill dried oranges & seal"
           },
           {
             "alert": false,
-            "lead": "Speed Rail & Tools:",
-            "body": "Stage speed-rail liquor pourers, fresh mint cup, bar spoons, and stirrers cleanly."
+            "lead": "",
+            "body": "Arrange speed-rail pourers, spoons & stirrers"
           }
         ]
       },
@@ -2122,13 +2127,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Check All Bar Equipment:",
-            "body": "Power on espresso machine to operating temp, flush group heads, and verify steam wands."
+            "lead": "",
+            "body": "Heat espresso machine, flush groups & test wands"
           },
           {
             "alert": false,
-            "lead": "Grinder & Stainless Counter:",
-            "body": "Fill bean hopper, test grinder, stage clean tamper on mat & stack clean cups upside down."
+            "lead": "",
+            "body": "Fill coffee beans, test grinder & stack clean cups"
           }
         ]
       },
@@ -2144,13 +2149,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean Bar Counter by Soap:",
-            "body": "Wash black stone bar top with soap/detergent, rinse clean, and polish dry streak-free."
+            "lead": "",
+            "body": "Soap-wash black bar top, rinse & wipe dry"
           },
           {
             "alert": false,
-            "lead": "Stools, Ice & POS Ready:",
-            "body": "Wipe & align bar stools; confirm ice wells filled, POS/printer online & lights/music set."
+            "lead": "",
+            "body": "Align bar stools; check ice, POS, lights & music"
           }
         ]
       }
@@ -2182,13 +2187,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Restock & FIFO:",
-            "body": "Refill bottled water, sodas, mixers & chilled drinks using FIFO with labels facing forward."
+            "lead": "",
+            "body": "Restock water, sodas & mixers (FIFO, labels front)"
           },
           {
             "alert": false,
-            "lead": "Clean Refrigerator:",
-            "body": "Mist glass cleaner across exterior/interior doors; sanitize handles, gaskets & lower vents."
+            "lead": "",
+            "body": "Spray glass cleaner on cooler doors, handles & seals"
           }
         ]
       },
@@ -2204,13 +2209,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean & Make It Dry:",
-            "body": "Wipe cooler glass top-to-bottom with a lint-free towel until dry and streak-free."
+            "lead": "",
+            "body": "Wipe cooler glass top-to-bottom streak-free"
           },
           {
             "alert": false,
-            "lead": "Tight Seal Check:",
-            "body": "Confirm both cooler doors close flush with no moisture or fingerprints remaining."
+            "lead": "",
+            "body": "Check both cooler doors close & seal tightly"
           }
         ]
       },
@@ -2229,14 +2234,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Wash & Unload:",
-            "body": "Run all used glassware through the glasswasher and unload rack cleanly."
+            "alert": true,
+            "lead": "",
+            "body": "Run all used glassware through glasswasher"
           },
           {
-            "alert": true,
-            "lead": "Clean Before Arranging:",
-            "body": "Inspect every glass under light for chips, lipstick, or water spots; polish rims dry."
+            "alert": false,
+            "lead": "",
+            "body": "Inspect for chips/spots & polish rims dry"
           }
         ]
       },
@@ -2252,13 +2257,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Arrange After Cleaning Mats:",
-            "body": "Wash/sanitize bar mats first, then stack clean tumblers & highballs upside down in rows."
+            "lead": "",
+            "body": "Wash bar mats first, then stack tumblers inverted"
           },
           {
             "alert": false,
-            "lead": "Sanitize Bar Tools:",
-            "body": "Wash, dry, and organize gold shakers, jiggers, strainers, straw caddies, scoop & citrus press."
+            "lead": "",
+            "body": "Wash, dry & organize shakers, jiggers, spoons & press"
           }
         ]
       },
@@ -2278,13 +2283,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Check & Clean All Equipment:",
-            "body": "Backflush espresso group heads, purge/wipe steam wands, empty knock box & brush grinder."
+            "lead": "",
+            "body": "Backflush espresso, purge wands & clean grinder"
           },
           {
             "alert": false,
-            "lead": "Blender, Syrups & Counter:",
-            "body": "Clean blender & dehydrator, wipe Monin syrups/nozzles, align shelves & refrigerate milk."
+            "lead": "",
+            "body": "Clean blender & dehydrator; wipe syrups & chill milk"
           }
         ]
       },
@@ -2300,13 +2305,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Trash & Drain Grates:",
-            "body": "Remove all trash bags and clear behind-bar floor drain grates before mopping."
+            "lead": "",
+            "body": "Remove trash bags & clear floor drain grates"
           },
           {
             "alert": false,
-            "lead": "Clean the Floor:",
-            "body": "Scrub and mop the entire behind-bar tile floor thoroughly from back to exit."
+            "lead": "",
+            "body": "Scrub & mop entire behind-bar tile floor"
           }
         ]
       },
@@ -2322,13 +2327,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Last Check Walkthrough:",
-            "body": "Verify floor is spotless and drying evenly, drain grates are clear, and aisle is free of debris."
+            "lead": "",
+            "body": "Check floor clean/dry & drains clear with no trash"
           },
           {
             "alert": false,
-            "lead": "Equipment & Lock-Up:",
-            "body": "Confirm coolers sealed, espresso & non-essential equipment switched off, and bar ready to open."
+            "lead": "",
+            "body": "Check coolers sealed & espresso/equipment OFF"
           }
         ]
       }
@@ -2360,13 +2365,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Check Hood Cleanliness:",
-            "body": "Inspect baffle filters, grease troughs & suppression piping free of oil buildup."
+            "lead": "",
+            "body": "Check hood filters, grease tray & pipes oil-free"
           },
           {
             "alert": false,
-            "lead": "Ventilation & Line Power:",
-            "body": "Switch on exhaust hoods, open gas supply, and prepare sanitizer buckets at prep stations."
+            "lead": "",
+            "body": "Turn ON exhaust hoods, open gas & prep sanitizers"
           }
         ]
       },
@@ -2382,13 +2387,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Verify Overnight Temp:",
-            "body": "Read Toxinox controller before opening doors; target is 0°C–4°C (5.5°C requires adjustment)."
+            "lead": "",
+            "body": "Check soup fridge temp is 0°C–4°C (5.5°C needs fix)"
           },
           {
             "alert": false,
-            "lead": "Seal & Airflow Check:",
-            "body": "Confirm evaporator fan runs unobstructed and magnetic door gasket closes flush."
+            "lead": "",
+            "body": "Confirm fan blows clear & door gasket seals tight"
           }
         ]
       },
@@ -2404,13 +2409,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Check Freezer Setpoint:",
-            "body": "Verify freezer controller holds target temperature; escalate if defrost/drift holds near -5.1°C."
+            "lead": "",
+            "body": "Check freezer setpoint (flag if near -5.1°C)"
           },
           {
             "alert": false,
-            "lead": "Compressor & Seals:",
-            "body": "Confirm green cooling indicator is active and zero warm-air gaps along gasket."
+            "lead": "",
+            "body": "Confirm green cooling light ON & tight door seal"
           }
         ]
       },
@@ -2426,13 +2431,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Check Vegetable Fridge Temp:",
-            "body": "Log digital temperature reading at shift start; report any fluctuation above 4°C immediately."
+            "lead": "",
+            "body": "Log veg fridge temp at opening (report if >4°C)"
           },
           {
             "alert": false,
-            "lead": "Cooling Recovery:",
-            "body": "Confirm compressor cycles normally and doors are not propped open during morning deliveries."
+            "lead": "",
+            "body": "Keep doors closed cleanly between morning pulls"
           }
         ]
       },
@@ -2448,13 +2453,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Verify Grill Fridge Temp:",
-            "body": "Confirm digital panel reads within 0°C–4°C safe zone (3.5°C benchmark)."
+            "lead": "",
+            "body": "Check grill fridge reads 0°C–4°C (~3.5°C target)"
           },
           {
             "alert": false,
-            "lead": "Power & Cleaning:",
-            "body": "Wipe thermostat panel clean of grease splash and verify power switch is locked On."
+            "lead": "",
+            "body": "Wipe thermostat clean & keep power switch ON"
           }
         ]
       },
@@ -2470,13 +2475,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Hot Station Temp Alert:",
-            "body": "Log Toxinox display reading; 6.1°C exceeds safe limit — verify door seal or schedule temp recovery."
+            "lead": "",
+            "body": "Check display (6.1°C too high — fix seal/cooling)"
           },
           {
             "alert": false,
-            "lead": "Thermometer Cross-Check:",
-            "body": "Confirm internal probe matches digital readout before starting hot-line prep."
+            "lead": "",
+            "body": "Verify internal probe temp matches digital display"
           }
         ]
       },
@@ -2496,13 +2501,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Inspect Salad Fridge:",
-            "body": "Confirm wire racks, stainless floor & buckets are spotless and unit holds 0°C–4°C."
+            "lead": "",
+            "body": "Check racks/floor clean & temp holds 0°C–4°C"
           },
           {
             "alert": false,
-            "lead": "Seal & FIFO Rotation:",
-            "body": "Check inner liners are knotted tight, snap lids shut, and rotate older open buckets forward."
+            "lead": "",
+            "body": "Tie liners tight, snap lids & rotate sauces (FIFO)"
           }
         ]
       },
@@ -2518,13 +2523,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Labeling All Sauces:",
-            "body": "Confirm every GN pan & steel bowl has intact cling wrap and a clear prep/use-by date sticker."
+            "lead": "",
+            "body": "Check every sauce pan/bowl wrapped & date labeled"
           },
           {
             "alert": false,
-            "lead": "Condition & Quality:",
-            "body": "Inspect reductions, pesto & dressings visually for separation, mold, or off-odor before service."
+            "lead": "",
+            "body": "Check pesto, reductions & dressings fresh (no mold)"
           }
         ]
       },
@@ -2540,13 +2545,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Working & Cooling Well:",
-            "body": "Verify evaporator airflow is clear, cooling is steady at 0°C–4°C, and shelves are neatly spaced."
+            "lead": "",
+            "body": "Check airflow clear, steady 0°C–4°C & neat shelves"
           },
           {
             "alert": false,
-            "lead": "FIFO & Wrapping:",
-            "body": "Confirm all clear tubs and top wrapped pan have visible labels and zero exposed edges."
+            "lead": "",
+            "body": "Check all soup tubs & wrapped pans clearly labeled"
           }
         ]
       },
@@ -2562,13 +2567,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Check All Expired Dates:",
-            "body": "Verify date tags on small sauce bowls, marinated proteins & herb containers; discard expired items."
+            "lead": "",
+            "body": "Check date stickers on sauces & meats; toss expired"
           },
           {
             "alert": false,
-            "lead": "Condition & Freshness:",
-            "body": "Inspect fresh rosemary & chopped parsley for wilting and confirm lids/wrap are tight."
+            "lead": "",
+            "body": "Check parsley & rosemary fresh with tight wrap"
           }
         ]
       },
@@ -2588,13 +2593,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Check & Handle Fridge:",
-            "body": "Confirm ready-to-use GN pans remain above raw meat packs on wire shelf to avoid drip risk."
+            "lead": "",
+            "body": "Keep ready GN pans above raw meat (no drip risk)"
           },
           {
             "alert": false,
-            "lead": "Par Stock & Labels:",
-            "body": "Check prep dates on every stainless GN pan and sealed pack; log morning prep refills needed."
+            "lead": "",
+            "body": "Check prep dates on all pans & note morning refills"
           }
         ]
       },
@@ -2609,14 +2614,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Good Condition Check:",
-            "body": "Inspect wrapped buns/dough, Whipping Cream carton & sealed tomato jar for bloat, leaks or spoilage."
+            "alert": true,
+            "lead": "",
+            "body": "Check buns, cream carton & tomato jar (no bloat/leaks)"
           },
           {
-            "alert": true,
-            "lead": "Dairy & Expiry Tags:",
-            "body": "Verify printed expiry on cream carton and opened jar dates before moving to morning service."
+            "alert": false,
+            "lead": "",
+            "body": "Verify expiry dates before moving items to line"
           }
         ]
       },
@@ -2636,13 +2641,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Check Temp & Cooling:",
-            "body": "Measure and record fryer under-counter temperature (0°C–4°C); inspect bottom GN pans cleanly organized."
+            "lead": "",
+            "body": "Check fryer fridge temp holds 0°C–4°C & tidy pans"
           },
           {
             "alert": false,
-            "lead": "Portion Bags & Dates:",
-            "body": "Confirm raw shrimp & poultry portions sit cleanly in drip-proof pans with clear prep tags."
+            "lead": "",
+            "body": "Store raw shrimp & chicken in drip-proof tagged pans"
           }
         ]
       },
@@ -2658,13 +2663,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Expired Dates Check:",
-            "body": "Check all date stickers inside fryer fridge; discard any expired fish, chicken or marinade batch immediately."
+            "lead": "",
+            "body": "Check all date stickers; toss expired fish/marinade"
           },
           {
             "alert": false,
-            "lead": "Separate & Wrap:",
-            "body": "Ensure each stainless pan and mixing bowl is individually cling-wrapped to prevent odor transfer."
+            "lead": "",
+            "body": "Cling-wrap every steel pan & bowl separately"
           }
         ]
       },
@@ -2680,13 +2685,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Expired Products Check:",
-            "body": "Check Brie cheese manufacturer expiry, white onion-ring tub label, yellow sauce bottle & GN pan."
+            "lead": "",
+            "body": "Check Brie expiry, onion-ring tub & sauce bottle dates"
           },
           {
             "alert": false,
-            "lead": "Good Condition Check:",
-            "body": "Discard wilted/soggy breaded rings or expired dairy before breading/frying prep begins."
+            "lead": "",
+            "body": "Discard soggy breaded rings or expired dairy"
           }
         ]
       },
@@ -2702,13 +2707,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Check Fryer Labeling:",
-            "body": "Confirm every wrapped meat pack & poultry stack has an outward-facing receiving/prep date sticker."
+            "lead": "",
+            "body": "Face date stickers outward on all meat & poultry"
           },
           {
             "alert": false,
-            "lead": "Stacking & Airflow:",
-            "body": "Keep clear clearance below ceiling evaporator fan and verify zero torn cling-wrap packs."
+            "lead": "",
+            "body": "Keep space below fan & replace any torn cling wrap"
           }
         ]
       },
@@ -2724,13 +2729,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Good Condition Check:",
-            "body": "Inspect calamari bags, steaks & dark lid tub for freezer burn, ice crystals or broken seals."
+            "lead": "",
+            "body": "Check calamari & steaks for freezer burn or torn bags"
           },
           {
             "alert": false,
-            "lead": "Temp & Door Seal:",
-            "body": "Confirm freezer holds ≤ -18°C and scheduled thawing items are moved cleanly under cold control."
+            "lead": "",
+            "body": "Confirm freezer ≤ -18°C & door seals tightly"
           }
         ]
       },
@@ -2745,14 +2750,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean, Check & Handle:",
-            "body": "Verify gaskets & interior free of heavy frost/debris; keep GN pans cleanly stacked on upper wire rack."
+            "alert": true,
+            "lead": "",
+            "body": "Keep gaskets & interior frost-free; GN pans on top"
           },
           {
-            "alert": true,
-            "lead": "Labeling Verification:",
-            "body": "Check all frozen chicken trays and upper GN pans carry clear, legible prep/expiry labels."
+            "alert": false,
+            "lead": "",
+            "body": "Check clear prep/expiry labels on all chicken trays"
           }
         ]
       }
@@ -2784,13 +2789,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Hood Filters:",
-            "body": "Degrease all stainless baffle filters and wipe lower grease troughs spotless."
+            "lead": "",
+            "body": "Degrease hood baffle filters & grease troughs clean"
           },
           {
             "alert": false,
-            "lead": "Suppression Nozzles:",
-            "body": "Check fire-suppression nozzles and piping free of oil and residue."
+            "lead": "",
+            "body": "Check fire-suppression nozzles & pipes oil-free"
           }
         ]
       },
@@ -2806,13 +2811,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Double-Check Hood Cleanliness:",
-            "body": "Degrease and polish inner canopy walls, ceiling panels & cage light housing."
+            "lead": "",
+            "body": "Degrease inner hood canopy, ceiling & cage light"
           },
           {
             "alert": false,
-            "lead": "Drip-Free Finish:",
-            "body": "Verify zero grease droplets remain over cooking equipment."
+            "lead": "",
+            "body": "Confirm zero grease drops over cooking line"
           }
         ]
       },
@@ -2828,13 +2833,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean 2 Grills & Switch Off:",
-            "body": "Turn off all gas valves and power switches completely; scrape & polish plates."
+            "lead": "",
+            "body": "Turn OFF gas & power on both grills; scrape & polish"
           },
           {
             "alert": false,
-            "lead": "Knobs & Splash Walls:",
-            "body": "Degrease red/black control knobs, rear vents, and side splashes."
+            "lead": "",
+            "body": "Degrease control knobs, vents & side splashes"
           }
         ]
       },
@@ -2850,13 +2855,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Sanitize Prep Counters:",
-            "body": "Clear utensils/containers; wash tables & lower shelves with degreaser/sanitizer."
+            "lead": "",
+            "body": "Clear & sanitize prep tables and lower shelves"
           },
           {
             "alert": false,
-            "lead": "Scrub & Squeegee Floor:",
-            "body": "Scrub red quarry tile floor around fridges/tables and squeegee toward drains."
+            "lead": "",
+            "body": "Scrub red tile floor & squeegee toward drains"
           }
         ]
       },
@@ -2872,13 +2877,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Hot Line & Fryers:",
-            "body": "Degrease stove grates, cover fryers cleanly, and wipe stainless counters/shelves."
+            "lead": "",
+            "body": "Degrease stove grates, cover fryers & wipe counters"
           },
           {
             "alert": false,
-            "lead": "Hot Station Floor:",
-            "body": "Scrub hot-station floor with soap/degreaser and squeegee dry."
+            "lead": "",
+            "body": "Scrub hot-station floor & squeegee dry"
           }
         ]
       },
@@ -2894,13 +2899,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Trench Drains:",
-            "body": "Lift perforated grates, remove sediment from stainless channel & sanitize trough."
+            "lead": "",
+            "body": "Lift grates, clear debris & sanitize floor trench"
           },
           {
             "alert": false,
-            "lead": "Reseat Grates:",
-            "body": "Wash perforated covers and reseat flush with floor."
+            "lead": "",
+            "body": "Wash grates & place them back flush with floor"
           }
         ]
       },
@@ -2916,13 +2921,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Soap & Chemical Scrub:",
-            "body": "Empty solid food debris from baskets; scrub baffles with hot soapy water & chemicals."
+            "lead": "",
+            "body": "Empty grease trap baskets; scrub baffles with soap"
           },
           {
             "alert": false,
-            "lead": "Flush & Rinse:",
-            "body": "Flush grease trap clean so water flows freely without odor or buildup."
+            "lead": "",
+            "body": "Flush trap clean so water drains with zero odor"
           }
         ]
       },
@@ -2942,13 +2947,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Interior & Racks:",
-            "body": "Wipe wire racks and stainless interior spotless; keep produce crates off floor."
+            "lead": "",
+            "body": "Wipe racks & interior clean; keep crates off floor"
           },
           {
             "alert": false,
-            "lead": "Wrap & Cover:",
-            "body": "Confirm all perforated GN pans and produce bags are tightly wrapped."
+            "lead": "",
+            "body": "Wrap all GN pans & produce bags tightly"
           }
         ]
       },
@@ -2963,14 +2968,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Arrange by Shelf:",
-            "body": "Keep ready-to-eat items above washed greens, bagged prep & bottom crates."
+            "alert": true,
+            "lead": "",
+            "body": "Keep ready-to-eat items above washed greens & crates"
           },
           {
-            "alert": true,
-            "lead": "Labeling Check:",
-            "body": "Verify legible prep and use-by date labels on every GN pan and tray."
+            "alert": false,
+            "lead": "",
+            "body": "Check legible prep & use-by labels on every pan"
           }
         ]
       },
@@ -2986,13 +2991,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Handle Doors:",
-            "body": "Wipe stainless exteriors, door handles & rubber gaskets; verify tight seals."
+            "lead": "",
+            "body": "Wipe stainless doors, handles & rubber gaskets"
           },
           {
             "alert": false,
-            "lead": "Shelf Organization:",
-            "body": "Confirm both compartments are cleanly organized with zero floor spillage."
+            "lead": "",
+            "body": "Keep both compartments organized with clean floor"
           }
         ]
       },
@@ -3008,13 +3013,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Check Expired Dates:",
-            "body": "Inspect Brie, butter, whipping cream, mushrooms & cheese blocks for expiry dates."
+            "lead": "",
+            "body": "Check expiry on Brie, butter, cream & mushrooms"
           },
           {
             "alert": false,
-            "lead": "Labeling & Wrap:",
-            "body": "Wrap sliced cheddar & opened cheese tightly with visible date stickers."
+            "lead": "",
+            "body": "Wrap cheddar & opened cheese tight with date tags"
           }
         ]
       },
@@ -3029,14 +3034,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean Fridge Down Grill:",
-            "body": "Wipe stainless drawers and perforated walls clean of meat/cheese residue."
+            "alert": true,
+            "lead": "",
+            "body": "Wipe stainless drawers & walls clean of food bits"
           },
           {
-            "alert": true,
-            "lead": "Wrap & Labeling:",
-            "body": "Wrap cheddar GN pan, meat bowl & burger patty stacks; check all date tags."
+            "alert": false,
+            "lead": "",
+            "body": "Wrap cheddar, meat bowl & patties with date tags"
           }
         ]
       },
@@ -3051,14 +3056,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Handle Products & Wrap:",
-            "body": "Keep burger patties separated from pineapple, feta/blue cheese & grape GN pans."
+            "alert": true,
+            "lead": "",
+            "body": "Keep burger patties separate from cheese/fruit pans"
           },
           {
-            "alert": true,
-            "lead": "Labeling Check:",
-            "body": "Verify every GN pan and bowl has a readable prep/expiry date sticker."
+            "alert": false,
+            "lead": "",
+            "body": "Check prep/expiry date sticker on every pan & bowl"
           }
         ]
       },
@@ -3073,14 +3078,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Arrange:",
-            "body": "Wipe wire shelf and cabinet floor; keep yogurt, Kiri & squeeze bottle upright."
+            "alert": true,
+            "lead": "",
+            "body": "Wipe shelf/floor; keep yogurt & Kiri upright"
           },
           {
-            "alert": true,
-            "lead": "Check All Labeling:",
-            "body": "Confirm cling film and valid date labels on mixing bowl, GN pans & bottle."
+            "alert": false,
+            "lead": "",
+            "body": "Confirm tight wrap & valid dates on bowls & pans"
           }
         ]
       },
@@ -3099,14 +3104,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Working Well:",
-            "body": "Confirm fridge holds 0°C–4°C and wipe racks/walls clean of dressing drips."
+            "alert": true,
+            "lead": "",
+            "body": "Confirm 0°C–4°C & wipe dressing drips off racks"
           },
           {
-            "alert": true,
-            "lead": "Seal & Label Buckets:",
-            "body": "Tie inner plastic liners tightly, snap lids shut, and verify date labels."
+            "alert": false,
+            "lead": "",
+            "body": "Tie inner bucket liners, snap lids & check dates"
           }
         ]
       },
@@ -3121,14 +3126,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Handle Salad Station:",
-            "body": "Group squeeze bottles, jars, pesto & jalapeño bowls neatly on racks."
+            "alert": true,
+            "lead": "",
+            "body": "Group squeeze bottles, jars, pesto & bowls neatly"
           },
           {
-            "alert": true,
-            "lead": "Labeling & Wrap:",
-            "body": "Ensure cling wrap is tight and date stickers are intact on all bowls/pans."
+            "alert": false,
+            "lead": "",
+            "body": "Confirm tight wrap & intact date tags on all pans"
           }
         ]
       },
@@ -3143,14 +3148,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Check Salad Station:",
-            "body": "Inspect bottom/middle GN pans and bowls for cleanliness and fresh wrap."
+            "alert": true,
+            "lead": "",
+            "body": "Inspect middle & bottom pans clean with fresh wrap"
           },
           {
-            "alert": true,
-            "lead": "Date Labeling:",
-            "body": "Verify every single GN pan and bowl displays a clear prep/expiry label."
+            "alert": false,
+            "lead": "",
+            "body": "Check clear prep/expiry date on every bowl & pan"
           }
         ]
       },
@@ -3170,13 +3175,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Handle Fridge:",
-            "body": "Wipe stainless racks & floor; check Lamar cream & Heinz jar lids/dates."
+            "lead": "",
+            "body": "Wipe racks/floor; check Lamar cream & Heinz dates"
           },
           {
             "alert": false,
-            "lead": "Wrap & Separate:",
-            "body": "Keep wrapped dough/buns on upper rack neatly sealed."
+            "lead": "",
+            "body": "Keep dough & buns wrapped tight on upper rack"
           }
         ]
       },
@@ -3191,14 +3196,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Each Product in Place:",
-            "body": "Stack wrapped meat & poultry trays neatly by category with zero torn film."
+            "alert": true,
+            "lead": "",
+            "body": "Stack wrapped meat & poultry neatly (no torn film)"
           },
           {
-            "alert": true,
-            "lead": "Check All Labeling:",
-            "body": "Verify legible date/item labels face outward on every tray and pack."
+            "alert": false,
+            "lead": "",
+            "body": "Face item & date labels outward on every tray"
           }
         ]
       },
@@ -3214,13 +3219,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Organized by Shelf:",
-            "body": "Keep clear prep box and wrapped trays on top; calamari & bulk cuts below."
+            "lead": "",
+            "body": "Keep clear box & trays on top; calamari & meat below"
           },
           {
             "alert": false,
-            "lead": "Seal & Frost Check:",
-            "body": "Check bags/wraps are airtight and door closes flush without ice buildup."
+            "lead": "",
+            "body": "Check airtight wraps & door shuts with no ice"
           }
         ]
       },
@@ -3235,14 +3240,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Handle Fryer Fridge:",
-            "body": "Keep wrapped GN pans on top rack strictly above lower protein pans."
+            "alert": true,
+            "lead": "",
+            "body": "Keep wrapped GN pans strictly above raw protein"
           },
           {
-            "alert": true,
-            "lead": "Labeling & Portions:",
-            "body": "Verify date labels on shrimp and portioned chicken bags in bottom pans."
+            "alert": false,
+            "lead": "",
+            "body": "Check date tags on shrimp & chicken portion bags"
           }
         ]
       },
@@ -3258,13 +3263,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Expired Dates Check:",
-            "body": "Check all GN pans, mixing bowl & protein trays for valid expiry/use-by dates."
+            "lead": "",
+            "body": "Check expiry/use-by dates on all pans & meat trays"
           },
           {
             "alert": false,
-            "lead": "Clean & Wrap Tight:",
-            "body": "Replace loose cling wrap and wipe interior walls/racks clean."
+            "lead": "",
+            "body": "Replace loose wrap & wipe racks/walls clean"
           }
         ]
       },
@@ -3279,14 +3284,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Check & Handle Soups Fridge:",
-            "body": "Wipe shelves; keep clear storage tubs, breads & wrapped pans neatly aligned."
+            "alert": true,
+            "lead": "",
+            "body": "Wipe shelves & align soup tubs, bread & wrapped pans"
           },
           {
-            "alert": true,
-            "lead": "Labeling & Cooling:",
-            "body": "Verify date tags on every clear tub and confirm unit holds 0°C–4°C."
+            "alert": false,
+            "lead": "",
+            "body": "Check date tags on tubs & verify 0°C–4°C cooling"
           }
         ]
       }
@@ -3318,13 +3323,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Sweep Between Chairs & Tables:",
-            "body": "Clear crumbs, dust & leaves beneath all terrace tables, stools and upholstered chairs."
+            "lead": "",
+            "body": "Sweep crumbs & dust under all terrace tables/chairs"
           },
           {
             "alert": false,
-            "lead": "Blanket & Base Check:",
-            "body": "Confirm chair throws hang neatly off the floor and table pedestals are wiped clean."
+            "lead": "",
+            "body": "Straighten throws off floor & wipe table bases"
           }
         ]
       },
@@ -3340,13 +3345,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Check Floor Very Well:",
-            "body": "Double-check behind the decorative tree, along wooden planters & tight corners for zero litter."
+            "lead": "",
+            "body": "Check behind tree, planters & corners for zero trash"
           },
           {
             "alert": false,
-            "lead": "Spot-Mop Stains:",
-            "body": "Treat any sticky beverage spots or grease marks immediately with neutral floor cleaner."
+            "lead": "",
+            "body": "Spot-mop any sticky drink or grease marks clean"
           }
         ]
       },
@@ -3362,13 +3367,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Sweep Front of Entrance:",
-            "body": "Sweep patio tiles directly outside the main glass entrance doors and around mushroom heaters."
+            "lead": "",
+            "body": "Sweep tiles outside glass entrance & around heaters"
           },
           {
             "alert": false,
-            "lead": "Walkway Presentation:",
-            "body": "Ensure zero dustpans, brooms, or loose debris remain visible along the guest approach."
+            "lead": "",
+            "body": "Keep brooms, dustpans & debris out of guest view"
           }
         ]
       },
@@ -3383,14 +3388,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Check Hood Cleanliness:",
-            "body": "Verify stainless hood baffles, outer canopy & suppression pipes are clean and free of oil drips."
+            "alert": true,
+            "lead": "",
+            "body": "Check stainless hood baffles, canopy & pipes clean"
           },
           {
-            "alert": true,
-            "lead": "Supervisor Inspection:",
-            "body": "Flag any missed carbon buildup or grease streaks to kitchen cleaning crew before service."
+            "alert": false,
+            "lead": "",
+            "body": "Report any missed grease buildup to kitchen crew"
           }
         ]
       },
@@ -3410,13 +3415,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean with Glass Cleaner:",
-            "body": "Spray blue glass cleaner across both sides of entrance doors and black metal frames."
+            "lead": "",
+            "body": "Clean entrance glass both sides & black frames"
           },
           {
             "alert": false,
-            "lead": "Buff Handles & Edges:",
-            "body": "Remove all fingerprints around door handles and bottom glass mullions for a crisp finish."
+            "lead": "",
+            "body": "Wipe fingerprints off handles & bottom edges"
           }
         ]
       },
@@ -3432,13 +3437,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean All Mirrors Inside:",
-            "body": "Use glass cleaner & lint-free cloth to polish all interior mirrors and upper reflective panels."
+            "lead": "",
+            "body": "Polish all interior mirrors & reflective panels"
           },
           {
             "alert": false,
-            "lead": "Dust Frames & Trim:",
-            "body": "Wipe wooden ledge and pass trim beneath high mirrors free of dust and smudges."
+            "lead": "",
+            "body": "Dust mirror wood frames & ledges clean"
           }
         ]
       },
@@ -3454,13 +3459,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Sweep Indoor Floor:",
-            "body": "Sweep thoroughly beneath tan leather banquettes, table bases & wooden dining chairs."
+            "lead": "",
+            "body": "Sweep under banquettes, table bases & chair legs"
           },
           {
             "alert": false,
-            "lead": "Mop & Dry Finish:",
-            "body": "Damp-mop high-traffic aisles so floor dries clean, non-slip, and free of footprints."
+            "lead": "",
+            "body": "Damp-mop main walkways dry & streak-free"
           }
         ]
       },
@@ -3475,14 +3480,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean Hanging Lamps Inside:",
-            "body": "Gently wipe glass Edison bulbs, brass sockets & drop cords with a clean dry microfiber cloth."
+            "alert": true,
+            "lead": "",
+            "body": "Ensure lamps OFF/cool; gently wipe Edison bulbs & cords"
           },
           {
-            "alert": true,
-            "lead": "Electrical Safety Check:",
-            "body": "Verify lamps are cool/switched off before wiping; report any flickering bulbs immediately."
+            "alert": false,
+            "lead": "",
+            "body": "Report any flickering or burned-out bulbs"
           }
         ]
       },
@@ -3498,13 +3503,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean All Hanging Lamps:",
-            "body": "Complete dusting across all dining room, bar & window pendant fixtures and hanging metal shades."
+            "lead": "",
+            "body": "Dust all ceiling/bar/window pendant lamps cleanly"
           },
           {
             "alert": false,
-            "lead": "Planter & Decor Check:",
-            "body": "Confirm nearby hanging planters, snowflake ornaments & window sills are tidy and cobweb-free."
+            "lead": "",
+            "body": "Check hanging planters, ornaments & sills tidy"
           }
         ]
       }
@@ -3536,13 +3541,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Tables Very Well:",
-            "body": "Wipe glass tabletops spotless of dust, salt mist, streaks, and smudges."
+            "lead": "",
+            "body": "Wipe glass tabletops spotless (no dust or streaks)"
           },
           {
             "alert": false,
-            "lead": "QR Stickers & Cushions:",
-            "body": "Verify QR menu stickers are intact; brush off grey seat cushions and align benches."
+            "lead": "",
+            "body": "Check QR stickers intact; brush & align cushions"
           }
         ]
       },
@@ -3558,13 +3563,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Arrange Sofas & Pillows:",
-            "body": "Place cream \"Le Garage\" pillows upright with logos facing outward on every sofa."
+            "lead": "",
+            "body": "Set cream 'Le Garage' pillows upright, logo outward"
           },
           {
             "alert": false,
-            "lead": "Inspect & Sweep:",
-            "body": "Check pillows for stains/dampness and sweep stone pavers around sofa frames."
+            "lead": "",
+            "body": "Check pillows dry/clean & sweep around sofa frames"
           }
         ]
       },
@@ -3580,18 +3585,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Tables & Chairs:",
-            "body": "Sanitize glass tabletops, wooden chair seats, and metal backrests thoroughly."
+            "lead": "",
+            "body": "Sanitize glass tabletops, wood seats & chair backs"
           },
           {
             "alert": false,
-            "lead": "Arrange Evenly:",
-            "body": "Align chairs cleanly along both sides and ends of each long dining table."
-          },
-          {
-            "alert": false,
-            "lead": "Open Umbrellas:",
-            "body": "Open cream canvas umbrellas and verify locking pins and weighted bases are secure."
+            "lead": "",
+            "body": "Align chairs evenly; open umbrellas & lock pins"
           }
         ]
       },
@@ -3607,13 +3607,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Gas Full & Cleaned Well:",
-            "body": "Verify gas cylinders are full/ready for service and wipe black housings dust-free."
+            "lead": "",
+            "body": "Check gas tanks full/ready & wipe black housings"
           },
           {
-            "alert": true,
-            "lead": "Safety Check:",
-            "body": "Inspect protective mesh guards, caster wheels, and base stability; keep valves off until evening."
+            "alert": false,
+            "lead": "",
+            "body": "Check guards & wheels stable; keep gas off till dusk"
           }
         ]
       },
@@ -3629,18 +3629,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Add Ashtray to Each Table:",
-            "body": "Place one clean, empty ashtray and verify intact QR menu sticker on every table."
+            "lead": "",
+            "body": "Set 1 clean ashtray & intact QR sticker per table"
           },
           {
             "alert": false,
-            "lead": "Clean Glass & Edges:",
-            "body": "Wipe tabletops, glass corners, and table edges spotless before opening."
-          },
-          {
-            "alert": false,
-            "lead": "Welcome Chalkboard:",
-            "body": "Verify \"Welcome to Le Garage — Open from 1 PM–12 AM\" board is clean and legible."
+            "lead": "",
+            "body": "Wipe glass edges & check Welcome chalkboard clean"
           }
         ]
       },
@@ -3656,13 +3651,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Heaters & Umbrellas in Place:",
-            "body": "Verify all umbrellas and patio heaters are positioned in their exact standard spots."
+            "lead": "",
+            "body": "Check all umbrellas & heaters sit in standard spots"
           },
           {
             "alert": false,
-            "lead": "Walkways & Entrance:",
-            "body": "Clean glass entry doors, wipe entrance bar stools, and keep walkways unobstructed."
+            "lead": "",
+            "body": "Clean entry glass, wipe stools & keep aisles clear"
           }
         ]
       }
@@ -3694,13 +3689,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Remove Sofas Indoors:",
-            "body": "Bring all outdoor grey sofa cushions and throw pillows inside for overnight storage."
+            "lead": "",
+            "body": "Bring all grey sofa cushions & pillows indoors"
           },
           {
             "alert": false,
-            "lead": "Wipe Bare Benches:",
-            "body": "Clear and wipe bare wooden benches and glass coffee tables clean."
+            "lead": "",
+            "body": "Clear & wipe bare wooden benches & coffee tables"
           }
         ]
       },
@@ -3716,13 +3711,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Tables & Chairs:",
-            "body": "Clear all items; wipe glass tabletops, wooden seats, and metal backrests."
+            "lead": "",
+            "body": "Clear tables; wipe glass tops, seats & backrests"
           },
           {
             "alert": false,
-            "lead": "Tuck Chairs Evenly:",
-            "body": "Align chairs neatly along both sides and ends of each dining table."
+            "lead": "",
+            "body": "Align chairs neatly along sides and ends of tables"
           }
         ]
       },
@@ -3738,13 +3733,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Arrange Furniture:",
-            "body": "Align all wooden benches, coffee tables, and chairs in standard closing layout."
+            "lead": "",
+            "body": "Align benches, coffee tables & chairs for closing"
           },
           {
             "alert": false,
-            "lead": "Check Pavers:",
-            "body": "Clear any visible debris or trash around terrace seating frames."
+            "lead": "",
+            "body": "Sweep any trash or debris around terrace seating"
           }
         ]
       },
@@ -3760,13 +3755,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Organize Umbrellas:",
-            "body": "Position and set patio umbrellas to cover outdoor tables and seating properly."
+            "lead": "",
+            "body": "Set patio umbrellas over outdoor tables & seating"
           },
           {
             "alert": false,
-            "lead": "Weighted Bases:",
-            "body": "Confirm rolling bases are centered and locking pins are secured."
+            "lead": "",
+            "body": "Center weighted rolling bases & lock pins"
           }
         ]
       },
@@ -3782,13 +3777,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Switch Off & Shut Gas:",
-            "body": "Turn off all patio heaters and close gas cylinder valves completely."
+            "lead": "",
+            "body": "Turn OFF all patio heaters & shut gas valves tight"
           },
           {
             "alert": false,
-            "lead": "Cool & Organize:",
-            "body": "Allow units to cool and position heaters neatly between wooden benches."
+            "lead": "",
+            "body": "Let heaters cool & park neatly between benches"
           }
         ]
       },
@@ -3803,14 +3798,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Full Walkthrough:",
-            "body": "Inspect entire terrace from entrance to promenade: seating, umbrellas, and heaters."
+            "alert": true,
+            "lead": "",
+            "body": "Inspect whole terrace: seating, umbrellas & heaters"
           },
           {
-            "alert": true,
-            "lead": "Lock-Up & Lights:",
-            "body": "Verify cushions are stored inside, doors are locked, and non-security lights off."
+            "alert": false,
+            "lead": "",
+            "body": "Confirm cushions inside, doors locked & lights OFF"
           }
         ]
       }
@@ -3842,13 +3837,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Tables, Chairs & Floor:",
-            "body": "Wipe barrel/dining tables, leather banquettes, and wall mirror; sweep & mop floor."
+            "lead": "",
+            "body": "Wipe tables, banquettes & mirror; sweep & mop floor"
           },
           {
             "alert": false,
-            "lead": "Arrange Chairs & Tables:",
-            "body": "Align high stools and dining chairs evenly; turn on split A/C units, fans & lights."
+            "lead": "",
+            "body": "Align stools/chairs; turn ON A/C units, fans & lights"
           }
         ]
       },
@@ -3864,13 +3859,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Pick-Up Area:",
-            "body": "Sanitize black stone counter, stainless ledge, and align green rubber bar mats."
+            "lead": "",
+            "body": "Sanitize black stone counter & align green bar mats"
           },
           {
             "alert": false,
-            "lead": "Stock Overhead Racks:",
-            "body": "Verify clean black plates, skillets, and wooden boards are stacked; restock coolers."
+            "lead": "",
+            "body": "Stack clean black plates/boards above & restock coolers"
           }
         ]
       },
@@ -3886,13 +3881,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Keep Cleaned & Arranged:",
-            "body": "Stack round non-slip trays and wrapped items neatly inside cabinet shelves."
+            "lead": "",
+            "body": "Stack trays & wrapped items neatly under counter"
           },
           {
             "alert": false,
-            "lead": "Bucket & Sanitizer:",
-            "body": "Sanitize white ice bucket, check spray bottle fill, and keep chemicals separate."
+            "lead": "",
+            "body": "Sanitize ice bucket; keep spray bottles separate"
           }
         ]
       },
@@ -3908,13 +3903,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Boxes Cleaned & Arranged:",
-            "body": "Wipe all wooden cutlery boxes clean and line compartments with fresh white napkins."
+            "lead": "",
+            "body": "Wipe wood cutlery boxes & line with fresh napkins"
           },
           {
             "alert": false,
-            "lead": "Full Table Setup:",
-            "body": "Stock clean forks/knives, red & brown squeeze bottles, hot sauce, and shakers."
+            "lead": "",
+            "body": "Stock cutlery, ketchup/BBQ bottles, hot sauce & shakers"
           }
         ]
       },
@@ -3929,14 +3924,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Cashier Cleaned & Arranged:",
-            "body": "Wipe wooden stand/shelves; organize menus, receipt rolls, cash drawer & tip box."
+            "alert": true,
+            "lead": "",
+            "body": "Wipe cashier counter; organize menus, cash & tip box"
           },
           {
-            "alert": true,
-            "lead": "POS, Safe & Safety:",
-            "body": "Confirm 3 red card POS terminals are charged/ready, safe locked, and extinguishers clear."
+            "alert": false,
+            "lead": "",
+            "body": "Check 3 POS machines charged, safe locked & pass clear"
           }
         ]
       }
@@ -3968,13 +3963,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Line:",
-            "body": "Wipe wooden cutlery boxes clean and line bottoms with fresh napkins."
+            "lead": "",
+            "body": "Wipe wood cutlery boxes & line with fresh napkins"
           },
           {
             "alert": false,
-            "lead": "Arrange & Restock:",
-            "body": "Stock cutlery, salt/pepper shakers, toothpicks, and clean sauce/hot sauce bottles."
+            "lead": "",
+            "body": "Restock cutlery, shakers, toothpicks & clean sauces"
           }
         ]
       },
@@ -3990,13 +3985,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean Pick Area:",
-            "body": "Wipe pass ledge, wooden counter front, and stainless pickup surface clean."
+            "lead": "",
+            "body": "Wipe pass ledge, counter front & steel pickup clean"
           },
           {
             "alert": false,
-            "lead": "Arrange Overhead:",
-            "body": "Stack black plates, bowls, and wooden boards neatly; turn off pass lights."
+            "lead": "",
+            "body": "Stack black plates, bowls & boards; pass lights OFF"
           }
         ]
       },
@@ -4012,13 +4007,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Store at Tables 2 & 3:",
-            "body": "Stack outdoor sofa cushions neatly on indoor tables/benches 2 and 3."
+            "lead": "",
+            "body": "Stack outdoor cushions neatly at indoor tables 2 & 3"
           },
           {
             "alert": false,
-            "lead": "Hall & Floor:",
-            "body": "Wipe indoor tables, align bar stools neatly, and sweep/mop wood-plank floor."
+            "lead": "",
+            "body": "Wipe indoor tables, align stools & sweep/mop floor"
           }
         ]
       }
@@ -4049,19 +4044,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Working Well & Clean:",
-            "body": "Inspect ice bin interior for cleanliness and confirm fresh ice production is active."
-          },
-          {
             "alert": true,
-            "lead": "Sanitation Check:",
-            "body": "Sanitize ice scoop and store it in a dedicated holder strictly outside the bin."
+            "lead": "",
+            "body": "Check ice bin clean inside & making fresh ice"
           },
           {
             "alert": false,
-            "lead": "Exterior & Vent:",
-            "body": "Wipe stainless steel door, clean vent grille, and close bin flap properly."
+            "lead": "",
+            "body": "Sanitize scoop (keep outside bin) & close flap"
           }
         ]
       },
@@ -4076,14 +4066,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Working & Sealed:",
-            "body": "Verify all three freezer drawers close flush, gasket seals tight, and items stay frozen."
+            "alert": true,
+            "lead": "",
+            "body": "Check all 3 freezer drawers seal tight & stay frozen"
           },
           {
-            "alert": true,
-            "lead": "Date Labels & FIFO:",
-            "body": "Check date labels on frozen fruit purees/pulps and rotate older stock forward."
+            "alert": false,
+            "lead": "",
+            "body": "Check date labels on fruit purees & rotate FIFO"
           }
         ]
       },
@@ -4099,18 +4089,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Full & Working Well:",
-            "body": "Confirm cooling is within 2°C–5°C and top shelves are fully stocked, faced forward."
+            "lead": "",
+            "body": "Confirm 2°C–5°C & restock top shelves (FIFO)"
           },
           {
             "alert": false,
-            "lead": "Chilled Glassware:",
-            "body": "Verify third-shelf beer mugs and stemmed wine glasses are clean, dry, and frosted."
-          },
-          {
-            "alert": false,
-            "lead": "Wines & Lemon Juice:",
-            "body": "Check bottom-shelf wines (Cape Bay, Lavita, Beausoleil) and dated lemon juice bottle."
+            "lead": "",
+            "body": "Check chilled beer mugs/wine glasses & dated lemon juice"
           }
         ]
       },
@@ -4125,19 +4110,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Full & Working Well:",
-            "body": "Restock & face Mirinda, 7Up, Schweppes, Pepsi/Diet Pepsi, Red Bull & Aquafina."
-          },
-          {
-            "alert": false,
-            "lead": "Highballs & Coconut:",
-            "body": "Verify fourth-shelf chilled highball glasses and sealed coconut milk can."
-          },
-          {
             "alert": true,
-            "lead": "Expiry & Herbs:",
-            "body": "Check bottom-shelf Juhayna juice cartons and blue herb container for valid dates."
+            "lead": "",
+            "body": "Restock sodas, Red Bull & water neatly (FIFO)"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Check chilled highballs, coconut milk & juice dates"
           }
         ]
       },
@@ -4157,13 +4137,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Fresh Bar Mise en Place:",
-            "body": "Prep fresh cut limes, fresh mint leaves, and sliced lemons in clean dated trays."
+            "lead": "",
+            "body": "Prep cut limes, fresh mint & lemons in dated trays"
           },
           {
             "alert": false,
-            "lead": "Mats & Crusher Well:",
-            "body": "Sanitize green Heineken bar mats, black well mat, metal ice scoop/pan & ice crusher."
+            "lead": "",
+            "body": "Sanitize bar mats, metal scoop, ice pan & crusher"
           }
         ]
       },
@@ -4179,18 +4159,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Cleaned & Arranged:",
-            "body": "Wipe all Monin syrups, caramel/chocolate sauces & spirit bottles; check speed pourers."
+            "lead": "",
+            "body": "Wipe Monin syrups, sauces, bottles & check pourers"
           },
           {
             "alert": false,
-            "lead": "Bar Tools & Dehydrator:",
-            "body": "Verify shakers, jiggers, strainers, bar spoons & dehydrated citrus trays are ready."
-          },
-          {
-            "alert": false,
-            "lead": "Equipment & Stock:",
-            "body": "Check Wi-Fi router, speaker, recipe cards, takeaway cups, Nescafé, tea & backups."
+            "lead": "",
+            "body": "Check bar tools, dried citrus, Wi-Fi, speaker & cups"
           }
         ]
       },
@@ -4206,18 +4181,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Bar Sink Cleaned:",
-            "body": "Sanitize both sink basins, drain strainers, and surrounding stainless steel counter."
+            "lead": "",
+            "body": "Sanitize both sink basins, strainers & steel counter"
           },
           {
             "alert": false,
-            "lead": "Brushes & Wash Setup:",
-            "body": "Clean triple glass brushes & sponge; fill wash basin with fresh detergent/sanitizer."
-          },
-          {
-            "alert": false,
-            "lead": "Water Flow Check:",
-            "body": "Test hot/cold spray faucet and filtered drinking water tap for proper flow."
+            "lead": "",
+            "body": "Clean brushes/sponge, fill wash soap & test water taps"
           }
         ]
       },
@@ -4233,18 +4203,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Confirm Working Well:",
-            "body": "Power on machine, verify boiler pressure/temp, and flush both group heads & portafilters."
+            "lead": "",
+            "body": "Turn ON espresso machine, flush groups & purge wands"
           },
           {
             "alert": false,
-            "lead": "Wands & Drip Tray:",
-            "body": "Purge and wipe steam wands clean; confirm drip tray grate is empty and spotless."
-          },
-          {
-            "alert": false,
-            "lead": "Cups & Saucers:",
-            "body": "Check that ceramic espresso cups, mugs, and saucers are clean and stacked upside down."
+            "lead": "",
+            "body": "Empty drip tray & stack clean cups/saucers inverted"
           }
         ]
       }
@@ -4276,18 +4241,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Remove Mats & Wash:",
-            "body": "Pull all green bar drainage mats, wash thoroughly, and air-dry on sink basin."
+            "lead": "",
+            "body": "Wash green bar mats, scrub sinks & wipe counter"
           },
           {
             "alert": false,
-            "lead": "Counter & Sinks:",
-            "body": "Wipe stainless countertops clean; scrub sinks and clear drains."
-          },
-          {
-            "alert": false,
-            "lead": "Overhead Glassware:",
-            "body": "Wash, sanitize, and stack glasses, mugs, and pitchers upside down on racks."
+            "lead": "",
+            "body": "Wash, sanitize & invert glasses on overhead racks"
           }
         ]
       },
@@ -4302,19 +4262,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Arrange:",
-            "body": "Wipe Monin syrups, purees, and bottles; wash bar tools on mats; clean dehydrator."
-          },
-          {
             "alert": true,
-            "lead": "Check Labeling:",
-            "body": "Verify all open syrups, purees, and prep items have clear, valid date labels."
+            "lead": "",
+            "body": "Wipe syrups & bottles; check date tags & dehydrator"
           },
           {
             "alert": false,
-            "lead": "Under-Counter Safety:",
-            "body": "Confirm water filtration is dry/leak-free, stool stowed, and extinguishers clear."
+            "lead": "",
+            "body": "Check water filter dry/leak-free & stow bar stool"
           }
         ]
       },
@@ -4329,19 +4284,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Deep Clean:",
-            "body": "Clean group heads, purge & wipe steam wands, scrub drip tray, and wipe portafilters."
-          },
-          {
-            "alert": false,
-            "lead": "Cup Warmer:",
-            "body": "Stack clean ceramic cups and saucers neatly on top of the cup warmer."
-          },
-          {
             "alert": true,
-            "lead": "Switch Off:",
-            "body": "Turn off the espresso machine main power switch completely before leaving."
+            "lead": "",
+            "body": "Backflush groups, purge wands & scrub drip tray"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Stack clean cups on top & turn OFF main power switch"
           }
         ]
       },
@@ -4361,13 +4311,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Restock & Face:",
-            "body": "Restock bottled beverages and chilled glassware; face all labels forward."
+            "lead": "",
+            "body": "Restock bottles & chilled glasses (labels forward)"
           },
           {
             "alert": false,
-            "lead": "Clean & Inspect:",
-            "body": "Wipe interior shelves, rubber gaskets, and glass door; check expiry dates."
+            "lead": "",
+            "body": "Wipe shelves, gaskets & glass door; check expiry dates"
           }
         ]
       },
@@ -4382,19 +4332,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Restock by Shelf:",
-            "body": "Refill sodas, energy drinks, water, and juices neatly; stage chilled glasses."
-          },
-          {
             "alert": true,
-            "lead": "Check Expiry Dates:",
-            "body": "Inspect all cans, bottles, and juice cartons; remove any expired stock."
+            "lead": "",
+            "body": "Refill sodas, water & juices; stage chilled glasses"
           },
           {
             "alert": false,
-            "lead": "Clean Glass & Racks:",
-            "body": "Wipe interior racks and glass door clean inside and out."
+            "lead": "",
+            "body": "Remove any expired stock; wipe racks & door glass"
           }
         ]
       },
@@ -4410,13 +4355,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Final Inspection:",
-            "body": "Verify both display coolers are clean, fully stocked, and faced forward."
+            "lead": "",
+            "body": "Check both coolers clean, full & labels facing front"
           },
           {
             "alert": false,
-            "lead": "Doors & Cooling:",
-            "body": "Confirm temperatures are normal and both glass doors are tightly closed."
+            "lead": "",
+            "body": "Confirm cooling temp OK & both doors closed tight"
           }
         ]
       },
@@ -4436,13 +4381,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Refill & Wipe:",
-            "body": "Refill all squeeze bottles and hot sauce bottles; wipe bottle exteriors clean."
+            "lead": "",
+            "body": "Refill squeeze & hot sauce bottles; wipe sides clean"
           },
           {
             "alert": false,
-            "lead": "Remove All Caps:",
-            "body": "Unscrew all red and clear caps/nozzles for overnight washing and sanitizing."
+            "lead": "",
+            "body": "Remove all red & clear caps/nozzles for sanitizing"
           }
         ]
       },
@@ -4458,13 +4403,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Ensure Clean Well:",
-            "body": "Scrub all red caps and nozzle tips thoroughly; zero dried sauce residue."
+            "lead": "",
+            "body": "Scrub all red caps & nozzle tips clean of sauce"
           },
           {
             "alert": false,
-            "lead": "Dry Surface:",
-            "body": "Lay sanitized red caps cleanly on fresh paper towels."
+            "lead": "",
+            "body": "Lay clean sanitized red caps on dry paper towels"
           }
         ]
       },
@@ -4479,14 +4424,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Overnight Air-Dry:",
-            "body": "Arrange all clear and red nozzles evenly on dry paper towels."
+            "alert": true,
+            "lead": "",
+            "body": "Arrange clean red & clear nozzles on dry paper towels"
           },
           {
-            "alert": true,
-            "lead": "No Water Inside:",
-            "body": "Confirm zero standing water or moisture remains inside caps or tips."
+            "alert": false,
+            "lead": "",
+            "body": "Make sure zero water drops remain inside tips"
           }
         ]
       }
@@ -4517,19 +4462,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Sealed:",
-            "body": "Verify wrapped foam trays of chicken cuts/fillets are sealed without tears."
-          },
-          {
             "alert": true,
-            "lead": "Labeling & FIFO:",
-            "body": "Check white date labels on all trays and Cyril Chicken packs for FIFO rotation."
+            "lead": "",
+            "body": "Check chicken trays sealed tight with no tears"
           },
           {
             "alert": false,
-            "lead": "Frost & Freeze:",
-            "body": "Confirm poultry is solidly frozen and interior shelves/walls have no excess frost."
+            "lead": "",
+            "body": "Check white date tags (FIFO) & zero heavy frost"
           }
         ]
       },
@@ -4544,19 +4484,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Arranged:",
-            "body": "Inspect bottom drawer bagged shrimp/seafood and glass shelves for cleanliness."
-          },
-          {
             "alert": true,
-            "lead": "Labeling & FIFO:",
-            "body": "Confirm date labels on all portioned trays face outward for quick service lookup."
+            "lead": "",
+            "body": "Check shrimp drawer & shelves clean; zero frost"
           },
           {
             "alert": false,
-            "lead": "Sealed Packaging:",
-            "body": "Verify cling-wrapped herb/green and fish trays are intact and frost-free."
+            "lead": "",
+            "body": "Keep cling-wrapped fish trays sealed & labeled front"
           }
         ]
       },
@@ -4571,19 +4506,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Arrange & Clean:",
-            "body": "Check orange-tied bread/bun bags on top shelf are airtight and neatly stacked."
-          },
-          {
             "alert": true,
-            "lead": "Labeling Check:",
-            "body": "Verify date tags on buns plus Domty mozzarella and green-labeled packs below."
+            "lead": "",
+            "body": "Stack orange-tied bun bags airtight on top shelf"
           },
           {
             "alert": false,
-            "lead": "Door & Gasket:",
-            "body": "Confirm freezer door closes flush with no ice buildup on ceiling or walls."
+            "lead": "",
+            "body": "Check tags on buns & Domty mozzarella; door tight"
           }
         ]
       },
@@ -4598,19 +4528,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Arrange & Rotate:",
-            "body": "Rotate older wrapped burger patty stacks to the top of the red crate (FIFO)."
-          },
-          {
             "alert": true,
-            "lead": "Labeling Check:",
-            "body": "Verify white date labels on right-side steak trays and yellow bulk meat bags."
+            "lead": "",
+            "body": "Rotate older burger patties to top of red crate (FIFO)"
           },
           {
             "alert": false,
-            "lead": "Clean & Seal:",
-            "body": "Confirm chest lid gasket seals cleanly with no ice obstruction."
+            "lead": "",
+            "body": "Check white date tags on steak trays & seal lid tight"
           }
         ]
       },
@@ -4625,14 +4550,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Working Well & Clean:",
-            "body": "Verify freezer holds ≤ -18°C with clean walls and intact blue/white packs."
+            "alert": true,
+            "lead": "",
+            "body": "Check freezer ≤ -18°C, clean walls & intact packs"
           },
           {
-            "alert": true,
-            "lead": "Labeling & FIFO:",
-            "body": "Check white date labels on right-side wrapped trays and rotate older stock up."
+            "alert": false,
+            "lead": "",
+            "body": "Check white date tags on wrapped trays (FIFO)"
           }
         ]
       },
@@ -4647,14 +4572,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Arrange & Check:",
-            "body": "Separate Cyril packs, yellow trays, and bulk poultry neatly by type."
+            "alert": true,
+            "lead": "",
+            "body": "Separate Cyril packs, yellow trays & bulk poultry"
           },
           {
-            "alert": true,
-            "lead": "Labeling Check:",
-            "body": "Verify legible prep/expiry date tags on all wrapped foam trays before service."
+            "alert": false,
+            "lead": "",
+            "body": "Check legible prep/expiry date tags on all trays"
           }
         ]
       },
@@ -4670,13 +4595,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Arrange & Clean:",
-            "body": "Keep fry and wedge bags neatly separated, stacked flat, and interior clean."
+            "lead": "",
+            "body": "Keep fry & wedge bags separated & stacked flat"
           },
           {
             "alert": false,
-            "lead": "Par & FIFO:",
-            "body": "Count available 2500g bags for shift par; rotate older stock to top for first use."
+            "lead": "",
+            "body": "Count 2500g bags for shift & rotate older stock up"
           }
         ]
       },
@@ -4695,14 +4620,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Check, Clean & Arrange:",
-            "body": "Check expiry on Lamar cream, Brie, Domty, and cheddar blocks/wheel; wipe racks."
+            "alert": true,
+            "lead": "",
+            "body": "Check expiry on cream, Brie, Domty & cheddar; wipe racks"
           },
           {
-            "alert": true,
-            "lead": "Cross-Contamination:",
-            "body": "Keep blue, green & red raw patty crates strictly below dairy and cheese."
+            "alert": false,
+            "lead": "",
+            "body": "Keep raw patty crates strictly below cheese & dairy"
           }
         ]
       },
@@ -4718,18 +4643,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Dessert Labeling & Wrap:",
-            "body": "Verify cling film and date labels on glass dessert bowls and wrapped cake."
+            "lead": "",
+            "body": "Check wrap & date tags on desserts, yogurt & Kiri"
           },
           {
             "alert": false,
-            "lead": "Dairy & Freshness:",
-            "body": "Inspect apples, Zabady yogurt, Kiri tubs, and fresh mushrooms for freshness."
-          },
-          {
-            "alert": false,
-            "lead": "Arranged Vegetables:",
-            "body": "Check O'Roots greens and clean bell peppers, tomatoes & cucumbers in crispers."
+            "lead": "",
+            "body": "Check apples, greens, peppers & tomatoes fresh"
           }
         ]
       },
@@ -4744,19 +4664,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Salad Station Arranged:",
-            "body": "Confirm all 6 stainless steel GN pans are clean, organized, and tightly wrapped."
-          },
-          {
             "alert": true,
-            "lead": "Labeling Check:",
-            "body": "Verify white tape labels on every pan clearly show item name and prep/use-by date."
+            "lead": "",
+            "body": "Keep 6 GN pans clean, tightly wrapped & date tagged"
           },
           {
             "alert": false,
-            "lead": "Drip Control:",
-            "body": "Ensure perforated pans sit strictly above solid pans to prevent dripping."
+            "lead": "",
+            "body": "Place perforated pans strictly above solid pans"
           }
         ]
       },
@@ -4771,14 +4686,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Arranged:",
-            "body": "Keep salad fridge interior clean and GN pans neatly arranged on shelf."
+            "alert": true,
+            "lead": "",
+            "body": "Keep salad fridge clean & GN pans neat on shelf"
           },
           {
-            "alert": true,
-            "lead": "Labeling & Wrap:",
-            "body": "Confirm tight cling film and valid prep/expiry labels on all sliced produce."
+            "alert": false,
+            "lead": "",
+            "body": "Check tight cling film & valid dates on sliced veg"
           }
         ]
       },
@@ -4793,14 +4708,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean Stainless & Doors:",
-            "body": "Wipe salad prep top, door hinges, front louvers, and surrounding floor clean."
+            "alert": true,
+            "lead": "",
+            "body": "Wipe salad top, hinges, louvers & floor clean"
           },
           {
-            "alert": true,
-            "lead": "Temp Display Check:",
-            "body": "Verify digital thermostat reads within 0°C–4°C; report immediately if above range."
+            "alert": false,
+            "lead": "",
+            "body": "Check thermostat reads 0°C–4°C (report if above)"
           }
         ]
       },
@@ -4815,14 +4730,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Arrange & Clean:",
-            "body": "Keep GN pans and stainless bowls neatly stacked on clean wire racks."
+            "alert": true,
+            "lead": "",
+            "body": "Stack GN pans & steel bowls neatly on clean racks"
           },
           {
-            "alert": true,
-            "lead": "Labeling & Wrap:",
-            "body": "Confirm tight cling wrap and valid prep date labels on every bowl and pan."
+            "alert": false,
+            "lead": "",
+            "body": "Check tight cling wrap & valid prep date on every pan"
           }
         ]
       },
@@ -4842,13 +4757,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Containment Check:",
-            "body": "Ensure top-shelf wrapped roast/bread sits on a solid tray above open sauces."
+            "lead": "",
+            "body": "Keep top roast/bread on solid tray above open sauces"
           },
           {
             "alert": false,
-            "lead": "Clean & Labeling:",
-            "body": "Check cling wrap and date labels on mixing bowl, sauce GN pans, and fresh herbs."
+            "lead": "",
+            "body": "Check wrap & date tags on sauces, bowl & fresh herbs"
           }
         ]
       },
@@ -4863,14 +4778,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean & Arranged:",
-            "body": "Verify perforated stainless shelf, walls, and containers are spotless and organized."
+            "alert": true,
+            "lead": "",
+            "body": "Keep perforated shelf, walls & tubs spotless"
           },
           {
-            "alert": true,
-            "lead": "Labeling & Wrap:",
-            "body": "Confirm tight cling wrap and clear prep/use-by labels on meat tray and bowls."
+            "alert": false,
+            "lead": "",
+            "body": "Check tight wrap & date tags on meat tray & bowls"
           }
         ]
       },
@@ -4885,14 +4800,14 @@
         "logType": "TEMP",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Cleaned & Arranged:",
-            "body": "Keep perforated shelf, walls, Mayo buckets, and GN pan spotless and neatly spaced."
+            "alert": true,
+            "lead": "",
+            "body": "Wipe perforated shelf, walls & Mayo buckets clean"
           },
           {
-            "alert": true,
-            "lead": "Labeling & Wrap:",
-            "body": "Verify cling wrap and valid date labels on stainless bowls and brown squeeze bottle."
+            "alert": false,
+            "lead": "",
+            "body": "Check wrap & valid date tags on bowls & squeeze bottle"
           }
         ]
       }
@@ -4923,12 +4838,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "lead": "Degrease & Clean:",
-            "body": "Verify cast-iron grates, burners, knobs, and stainless body are completely degreased."
+            "alert": false,
+            "lead": "",
+            "body": "Degrease grates, burners, knobs & stainless cooker"
           },
           {
-            "lead": "Foil & Gas Off:",
-            "body": "Replace soiled burner foil cleanly and confirm all gas valves are shut off."
+            "alert": false,
+            "lead": "",
+            "body": "Replace burner foil & turn all gas valves OFF"
           }
         ]
       },
@@ -4944,13 +4861,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Grill Plate Spotless:",
-            "body": "Confirm small griddle plate, rear vent slots, and drip trough are clean with zero residue."
+            "lead": "",
+            "body": "Scrape small grill plate, vents & drip tray spotless"
           },
           {
             "alert": false,
-            "lead": "Controls & Wall:",
-            "body": "Check surrounding wall tiles, sockets, and front control knobs are clean and dry."
+            "lead": "",
+            "body": "Wipe surrounding tiles, sockets & knobs dry"
           }
         ]
       },
@@ -4965,12 +4882,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "lead": "Fryers Clean & Covered:",
-            "body": "Verify fryer exteriors, stainless lids, baskets, and knobs are degreased and wiped dry."
+            "alert": false,
+            "lead": "",
+            "body": "Degrease fryer bodies, lids, baskets & knobs"
           },
           {
-            "lead": "Power Off & Filter:",
-            "body": "Switch fryers off, check oil state/filter, and wipe side ledge clean."
+            "alert": false,
+            "lead": "",
+            "body": "Turn fryers OFF, check/filter oil & wipe side ledge"
           }
         ]
       },
@@ -4985,12 +4904,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "lead": "Switch Off & Scrape Clean:",
-            "body": "Switch off grill, scrape plate spotless, empty grease trap, and place overnight cover."
+            "alert": false,
+            "lead": "",
+            "body": "Turn grill OFF, scrape spotless, empty trap & cover"
           },
           {
-            "lead": "Backsplash & Controls:",
-            "body": "Verify rear vent slots, wall tiles, overhead shelf, and front knobs are grease-free."
+            "alert": false,
+            "lead": "",
+            "body": "Degrease rear vents, wall tiles, shelf & knobs"
           }
         ]
       },
@@ -5005,12 +4926,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "lead": "Clean Oven Very Well:",
-            "body": "Degrease oven interior walls, floor, rack rails, and door glass completely."
+            "alert": false,
+            "lead": "",
+            "body": "Degrease oven interior walls, floor, rails & glass"
           },
           {
-            "lead": "Switch Off & Dry:",
-            "body": "Confirm power is off and zero chemical/soap residue remains inside chamber."
+            "alert": false,
+            "lead": "",
+            "body": "Turn power OFF & rinse away all soap residue"
           }
         ]
       },
@@ -5026,13 +4949,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Hood Filters Cleaned:",
-            "body": "Verify all stainless baffle filters are degreased, dry, and seated properly with no gaps."
+            "lead": "",
+            "body": "Check all hood filters degreased, dry & seated tight"
           },
           {
             "alert": false,
-            "lead": "Surroundings Clean:",
-            "body": "Check hood rim, wall tiles, hanging tongs/utensils, and oil bottles are clean."
+            "lead": "",
+            "body": "Wipe hood rim, wall tiles, hanging tools & oil bottles"
           }
         ]
       },
@@ -5048,13 +4971,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Hood & Channel Clean:",
-            "body": "Confirm all grill-line baffle filters and lower grease lip are wiped spotless."
+            "lead": "",
+            "body": "Wipe grill-line hood filters & lower grease lip clean"
           },
           {
             "alert": false,
-            "lead": "Skillet Rack Arranged:",
-            "body": "Verify cast-iron skillets/trays on shelf below are clean and stacked neatly."
+            "lead": "",
+            "body": "Check cast-iron skillets & trays clean on lower shelf"
           }
         ]
       },
@@ -5074,13 +4997,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "All Tables Sanitized:",
-            "body": "Wipe and sanitize top, middle, and lower stainless steel table surfaces completely."
+            "lead": "",
+            "body": "Wash & sanitize top, middle & lower steel tables"
           },
           {
             "alert": false,
-            "lead": "Arranged & Clear:",
-            "body": "Keep Knorr bases, glove box, wrapped bowls, and GN box neatly organized."
+            "lead": "",
+            "body": "Keep Knorr bases, gloves, wrapped bowls & box tidy"
           }
         ]
       },
@@ -5096,13 +5019,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Middle Counter Clean:",
-            "body": "Sanitize center stainless counter, spice rack shelves, and microwave exterior."
+            "lead": "",
+            "body": "Sanitize center island counter, spice rack & microwave"
           },
           {
             "alert": false,
-            "lead": "Floor & Walkways:",
-            "body": "Verify kitchen tile floor around island and upright fridges is clean, dry, and clear."
+            "lead": "",
+            "body": "Sweep & mop kitchen floor around island dry & clear"
           }
         ]
       },
@@ -5118,13 +5041,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Soap-Wash & Sanitize:",
-            "body": "Wash all stainless counters with soap, rinse clean, sanitize, and wipe dry."
+            "lead": "",
+            "body": "Wash, rinse, sanitize & dry all steel wall counters"
           },
           {
             "alert": false,
-            "lead": "Dry & Clutter-Free:",
-            "body": "Keep worktops clear of personal items, rags, or stray packaging before prep starts."
+            "lead": "",
+            "body": "Remove personal items, loose rags & packaging"
           }
         ]
       },
@@ -5140,13 +5063,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "All Surfaces Cleaned Well:",
-            "body": "Wash/sanitize stainless pass ledge and black granite service counter thoroughly."
+            "lead": "",
+            "body": "Wash & sanitize stainless pass & black granite top"
           },
           {
             "alert": false,
-            "lead": "Dry & Streak-Free:",
-            "body": "Wipe counters dry with zero water puddles, crumbs, or personal items before opening."
+            "lead": "",
+            "body": "Wipe completely dry with zero water or crumbs"
           }
         ]
       },
@@ -5162,13 +5085,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Arrange Pass Shelves:",
-            "body": "Stack clean copper fry baskets, wooden boards, skillets, and plates neatly above pass."
+            "lead": "",
+            "body": "Stack clean fry baskets, boards & skillets above pass"
           },
           {
             "alert": false,
-            "lead": "Cutlery & KDS Ready:",
-            "body": "Verify stainless utensil bucket is stocked and KDS order screen is clean/active."
+            "lead": "",
+            "body": "Check utensil bucket stocked & KDS screen clean"
           }
         ]
       },
@@ -5184,13 +5107,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Sanitized & Arranged:",
-            "body": "Confirm all chef knives are washed, sanitized, dry, and mounted neatly in place."
+            "lead": "",
+            "body": "Wash, sanitize & dry all chef knives on magnet rack"
           },
           {
             "alert": false,
-            "lead": "Color-Coding Ready:",
-            "body": "Verify color-coded handles (red, green, blue, yellow, white) are complete for prep."
+            "lead": "",
+            "body": "Keep color-coded knives (red/green/blue/yellow/white)"
           }
         ]
       },
@@ -5205,14 +5128,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Steward Area Clean:",
-            "body": "Wipe dishwasher exterior, stainless table, and overhead shelf with stacked bowls/ramekins."
+            "alert": true,
+            "lead": "",
+            "body": "Wipe dishwasher, steel table & overhead bowl shelf"
           },
           {
-            "alert": true,
-            "lead": "Cutting Boards & Pans:",
-            "body": "Verify color-coded cutting boards are clean, dry, and sorted vertically underneath."
+            "alert": false,
+            "lead": "",
+            "body": "Store clean dry color-coded cutting boards upright"
           }
         ]
       },
@@ -5228,13 +5151,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Steward Sink Cleaned:",
-            "body": "Sanitize both sink basins, clear drains/strainers, and wipe wall tiles & scrapers."
+            "lead": "",
+            "body": "Sanitize both steward sinks, clear drains & wipe tiles"
           },
           {
             "alert": false,
-            "lead": "Lower Shelf & Buckets:",
-            "body": "Keep buckets, sanitizer containers, and aprons neatly organized below the sink."
+            "lead": "",
+            "body": "Organize buckets, chemical jugs & aprons below sink"
           }
         ]
       }
@@ -5266,13 +5189,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Floor & Walls:",
-            "body": "Sweep and damp-mop wood-plank tiles streak-free; wipe metal kickplates & diamond-plate walls."
+            "lead": "",
+            "body": "Sweep & damp-mop corridor floor; wipe metal walls"
           },
           {
             "alert": false,
-            "lead": "Decor & Doors:",
-            "body": "Dust decorative bicycle and license plates; wipe white restroom doors and latches clean."
+            "lead": "",
+            "body": "Dust bike & plates; wipe restroom doors & latches"
           }
         ]
       },
@@ -5287,14 +5210,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Sanitize Fixtures:",
-            "body": "Scrub urinal, drain strainer, toilet, flush plate, chrome faucet & white ceramic floor/grout."
+            "alert": true,
+            "lead": "",
+            "body": "Scrub urinal, toilet, drain, chrome & white tiles"
           },
           {
-            "alert": true,
-            "lead": "Refill & Scent:",
-            "body": "Refill paper napkins/towels, toilet rolls & hand soap; polish mirror and verify good smell."
+            "alert": false,
+            "lead": "",
+            "body": "Refill towels, rolls & soap; polish mirror & scent"
           }
         ]
       },
@@ -5309,14 +5232,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Sanitize & Waste Bin:",
-            "body": "Disinfect toilet, sink, floor drain & white tiles; empty stainless bin and reline."
+            "alert": true,
+            "lead": "",
+            "body": "Sanitize toilet, sink, drain & tiles; empty waste bin"
           },
           {
-            "alert": true,
-            "lead": "Refill Napkins & Smell:",
-            "body": "Refill paper napkins/towels, 65-TBK rolls & soap; verify automatic air freshener & fresh scent."
+            "alert": false,
+            "lead": "",
+            "body": "Refill towels, 65-TBK rolls & soap; check air freshener"
           }
         ]
       },
@@ -5336,13 +5259,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Tables & Chair Legs:",
-            "body": "Wipe wooden table legs, crossbeams, metal chair legs, and barrel bases clean of dust/marks."
+            "lead": "",
+            "body": "Wipe wooden table legs, crossbars & chair/barrel bases"
           },
           {
             "alert": false,
-            "lead": "Clean Floor Well:",
-            "body": "Sweep crumbs/debris and damp-mop wood-plank floor streak-free before opening."
+            "lead": "",
+            "body": "Sweep & damp-mop indoor wood-plank floor streak-free"
           }
         ]
       },
@@ -5358,13 +5281,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Floor Under Tables & Chairs:",
-            "body": "Sweep and mop thoroughly underneath communal tables, benches, and metal chair legs."
+            "lead": "",
+            "body": "Sweep & mop under communal tables, benches & chairs"
           },
           {
             "alert": false,
-            "lead": "Benches & Access:",
-            "body": "Wipe grey bench cushions & frames; confirm floor by fire extinguishers is clean and clear."
+            "lead": "",
+            "body": "Wipe grey benches & keep extinguisher area clear"
           }
         ]
       },
@@ -5380,13 +5303,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean Baby Chairs:",
-            "body": "Wash and sanitize black baby high chair seats, removable trays, backrests, and bases."
+            "lead": "",
+            "body": "Wash & sanitize black baby chairs, trays & bases"
           },
           {
             "alert": false,
-            "lead": "Stands & Window Area:",
-            "body": "Wipe adjacent chrome wine-bucket stands, glass window edge, and floor underneath."
+            "lead": "",
+            "body": "Wipe chrome wine stands, window edge & floor below"
           }
         ]
       },
@@ -5406,13 +5329,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean Floor Outside Well:",
-            "body": "Sweep sand, leaves, and cigarette butts from flagstone joints and brick pavers."
+            "lead": "",
+            "body": "Sweep sand, leaves & butts off stone pavers"
           },
           {
             "alert": false,
-            "lead": "Spot-Wash & Dry:",
-            "body": "Spot-wash any food/grease stains, wipe heater/chair legs, and confirm walking surface is dry."
+            "lead": "",
+            "body": "Spot-wash stains, wipe heater/chair legs & dry floor"
           }
         ]
       },
@@ -5427,14 +5350,14 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "Clean Tuk-Tuk Well:",
-            "body": "Dust and wipe red bodywork, side glass windows, license plates, and indicator lights."
+            "alert": true,
+            "lead": "",
+            "body": "Dust & wipe red tuk-tuk body, glass, plates & lights"
           },
           {
-            "alert": true,
-            "lead": "Condition & Curtains:",
-            "body": "Wipe black rubber curtains & interior shelf; verify good condition with no damage."
+            "alert": false,
+            "lead": "",
+            "body": "Wipe black rubber curtains & inside shelf cleanly"
           }
         ]
       }
@@ -5466,13 +5389,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Collect All Seat Cushions:",
-            "body": "Remove all outdoor bench/chair cushions cleanly off terrace seating at close."
+            "lead": "",
+            "body": "Remove all outdoor bench & chair cushions at close"
           },
           {
             "alert": false,
-            "lead": "Brush & Stack Indoors:",
-            "body": "Shake off crumbs/dust and stack bench cushions neatly on indoor booth tables away from moisture."
+            "lead": "",
+            "body": "Brush off crumbs & stack neatly on indoor booths"
           }
         ]
       },
@@ -5488,13 +5411,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Bag Throw Pillows:",
-            "body": "Gather all patterned & white accent pillows from terrace/lounge booths into clean blue bags."
+            "lead": "",
+            "body": "Collect all terrace throw pillows into blue bags"
           },
           {
             "alert": false,
-            "lead": "Tie & Store Safely:",
-            "body": "Close bag tops cleanly and store indoors off floor aisles so fabric stays dry and spotless."
+            "lead": "",
+            "body": "Tie bags shut & store indoors off floor aisles"
           }
         ]
       },
@@ -5510,13 +5433,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clear & Wipe All Tables:",
-            "body": "Remove every glass, menu & ashtray; wipe black terrace table tops clean and streak-free."
+            "lead": "",
+            "body": "Clear glassware, menus & ashtrays; wipe black tables"
           },
           {
             "alert": false,
-            "lead": "Align Chairs & Check Floor:",
-            "body": "Push woven rattan chairs flush under tables, sweep wooden deck clear & shut off patio heaters."
+            "lead": "",
+            "body": "Tuck rattan chairs, sweep deck & shut patio heaters"
           }
         ]
       },
@@ -5532,13 +5455,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Wipe Lower Deck Tables:",
-            "body": "Clean every lower patio table & base; ensure floor underneath furniture is swept completely clean."
+            "lead": "",
+            "body": "Wipe lower deck tables & sweep completely underneath"
           },
           {
             "alert": false,
-            "lead": "Verify Zero Leftovers:",
-            "body": "Double-check no glassware, cushions, candles or garbage bags remain outdoors overnight."
+            "lead": "",
+            "body": "Confirm zero glasses, cushions or trash left outside"
           }
         ]
       }
@@ -5569,29 +5492,19 @@
         "logType": "OK",
         "tasks": [
           {
-            "alert": false,
-            "lead": "1. Refill Salt & Pepper:",
-            "body": "Top up all salt & pepper shakers cleanly and wipe exteriors spotless."
-          },
-          {
-            "alert": false,
-            "lead": "2. Refill Tissues & Toothpicks:",
-            "body": "Restock woven rattan tissue cups and toothpick holders to full par."
-          },
-          {
-            "alert": false,
-            "lead": "3. Centerpieces & Physical Menus:",
-            "body": "Collect table centerpieces neatly and stack physical menus at the entrance/cabinet."
-          },
-          {
             "alert": true,
-            "lead": "4. Charge All Tablets & POS:",
-            "body": "Plug in all waiter tablets, Banque Misr card terminals & cash drawer POS for overnight charging."
+            "lead": "",
+            "body": "Wipe & refill salt/pepper, tissue cups & toothpicks"
           },
           {
             "alert": false,
-            "lead": "5. Check Folders & Clean Guest Plates:",
-            "body": "Gather all black bill/check folders neatly and stack clean guest plates squarely on shelves."
+            "lead": "",
+            "body": "Collect menus & decor; stack check folders & plates"
+          },
+          {
+            "alert": false,
+            "lead": "",
+            "body": "Plug in all tablets, Banque Misr POS & cashier to charge"
           }
         ]
       },
@@ -5607,13 +5520,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Charge Wireless Table Lamps:",
-            "body": "Collect all gold table lamps from tables, wipe bases clean and plug into charging cables."
+            "lead": "",
+            "body": "Collect gold bar lamps, wipe bases & plug to charge"
           },
           {
             "alert": false,
-            "lead": "Collect Candle Holders:",
-            "body": "Gather all glass candle hurricanes & tea lights onto tray; extinguish wicks cleanly and trim wax."
+            "lead": "",
+            "body": "Gather glass candle holders onto tray & snuff wicks"
           }
         ]
       },
@@ -5629,13 +5542,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Collect & Wash Ashtrays:",
-            "body": "Gather all brass table ashtrays/vessels from dining & terrace areas, empty safely and wash clean."
+            "lead": "",
+            "body": "Collect all brass ashtrays from dining & terrace"
           },
           {
             "alert": false,
-            "lead": "Dry & Stack at Bar:",
-            "body": "Wipe completely dry and stack cleanly at the bar counter ready for morning table setup."
+            "lead": "",
+            "body": "Wash, wipe completely dry & stack neatly at bar"
           }
         ]
       },
@@ -5651,13 +5564,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Prepare Silvers for Next Day:",
-            "body": "Polish forks, knives & spoons clean and sort neatly into gray flatware trays on lower shelves."
+            "lead": "",
+            "body": "Polish forks, knives & spoons; sort in gray trays"
           },
           {
             "alert": false,
-            "lead": "Fold & Roll Guest Napkins:",
-            "body": "Prepare folded & ring-rolled white guest napkins neatly beside ceramic plates & wooden bowls."
+            "lead": "",
+            "body": "Fold & roll white napkins beside plates & wood bowls"
           }
         ]
       }
@@ -5689,13 +5602,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Clean & Backflush Machine:",
-            "body": "Backflush group heads, soak/scrub portafilters & filter baskets, empty knock box & switch OFF."
+            "lead": "",
+            "body": "Backflush groups, scrub portafilters, empty & turn OFF"
           },
           {
             "alert": false,
-            "lead": "Purge Steam Wands & Tools:",
-            "body": "Purge & wipe milk steam wands spotless; wash milk frothing pitchers, tamper & tasting spoon dry."
+            "lead": "",
+            "body": "Purge/wipe steam wands; wash & dry pitchers & tamper"
           }
         ]
       },
@@ -5711,13 +5624,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Empty & Re-Line Blue Bin:",
-            "body": "Pull full blue bin liner, tie tightly for disposal and fit a fresh clean liner inside basket."
+            "lead": "",
+            "body": "Empty blue bin under bar sink & fit clean bag liner"
           },
           {
             "alert": false,
-            "lead": "Clean Sink & Strainer:",
-            "body": "Wash stainless bar sink, empty drain basket, rinse cleaning brush/cup and wipe surrounding lip dry."
+            "lead": "",
+            "body": "Wash bar sink, clear drain & wipe counter edge dry"
           }
         ]
       },
@@ -5733,13 +5646,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Empty & Sanitize Pedal Bin:",
-            "body": "Remove closing trash bag from stainless pedal bin, wipe lid/rim with sanitizer & insert fresh liner."
+            "lead": "",
+            "body": "Empty stainless pedal bin, sanitize lid & reline bag"
           },
           {
             "alert": false,
-            "lead": "Inspect Disposal Area:",
-            "body": "Take all sealed garbage bags to main waste point and confirm bar bin zone is clean & odor-free."
+            "lead": "",
+            "body": "Take sealed bags to main waste & leave zone odor-free"
           }
         ]
       },
@@ -5755,13 +5668,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Sanitize Tools & Cutting Board:",
-            "body": "Wash & dry yellow board, bar knives, scoops, jiggers, muddlers, strainers, shakers & scissors."
+            "lead": "",
+            "body": "Wash & dry yellow board, knives, jiggers & shakers"
           },
           {
             "alert": false,
-            "lead": "Wipe Bottles & Bar Mats:",
-            "body": "Clean sticky spills off Monin syrups & liquor pourers; align neatly dry on sanitized woven bar mats."
+            "lead": "",
+            "body": "Wipe Monin syrups & pourers; place dry on bar mats"
           }
         ]
       },
@@ -5777,13 +5690,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Clean & Wipe Bar Surfaces:",
-            "body": "Wash & sanitize granite bar top, steel drain tray & gooseneck faucet spotless without streaks."
+            "lead": "",
+            "body": "Sanitize granite bar top, drain tray & gooseneck tap"
           },
           {
             "alert": false,
-            "lead": "Top Up Straws & Check Sink:",
-            "body": "Keep wrapped straws neatly in clean jar and leave small bar sink empty, dry & shiny."
+            "lead": "",
+            "body": "Refill wrapped straws & leave small bar sink dry"
           }
         ]
       },
@@ -5799,13 +5712,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Full Surface Sanitization:",
-            "body": "Wipe the full length of dark granite bar surface completely clean of rings, drips & dust."
+            "lead": "",
+            "body": "Wipe full length of dark granite bar clean of drips"
           },
           {
             "alert": false,
-            "lead": "Clear Walkway & Check Locks:",
-            "body": "Ensure bar stools aligned cleanly, potted plant neat and rear utility hallway clear of clutter."
+            "lead": "",
+            "body": "Align bar stools, tidy plant & keep back hall clear"
           }
         ]
       },
@@ -5821,13 +5734,13 @@
         "tasks": [
           {
             "alert": false,
-            "lead": "Polish & Invert Glassware:",
-            "body": "Polish all coupe, wine, rocks glasses & decanters crystal-clear and align inverted in straight rows."
+            "lead": "",
+            "body": "Polish all glasses & decanters; stack inverted in rows"
           },
           {
             "alert": false,
-            "lead": "Restock & Wipe Wood Shelves:",
-            "body": "Dust wooden backbar shelves and align spirits bottles, Ahmad & King's Crown tea boxes neatly."
+            "lead": "",
+            "body": "Dust wood shelves & align spirits & tea boxes"
           }
         ]
       },
@@ -5843,13 +5756,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Polish Mirrors & Wine Glasses:",
-            "body": "Use glass cleaner on geometric mirror panels until spotless; polish display wine glasses & wipe wood shelf."
+            "lead": "",
+            "body": "Polish mirror panels & display glasses spotless"
           },
           {
             "alert": false,
-            "lead": "Face Bottles & Bar Show Decor:",
-            "body": "Align wine bottles & Saigon figurines straight; wipe Brema ice maker front & glasswasher doors clean."
+            "lead": "",
+            "body": "Align wine/figurines; wipe ice maker & washer doors"
           }
         ]
       },
@@ -5865,13 +5778,13 @@
         "tasks": [
           {
             "alert": true,
-            "lead": "Polish Showcase & Glassware:",
-            "body": "Ensure every goblet, champagne flute, martini & highball glass in front display is spotless & aligned."
+            "lead": "",
+            "body": "Polish front display glasses & align rows straight"
           },
           {
             "alert": false,
-            "lead": "Mirror Backing, Floor & Lights Off:",
-            "body": "Clean showcase glass shelves/mirrors, mop front marble floor, then shut OFF bar showcase & hall lights."
+            "lead": "",
+            "body": "Clean showcase mirrors, mop floor & turn lights OFF"
           }
         ]
       }
