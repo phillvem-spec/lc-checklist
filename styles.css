@@ -1633,11 +1633,41 @@ table.a4-signoff td.lbl {
 
 @media (max-width: 640px) {
   .topbar {
-    padding: 10px 12px;
-    gap: 8px;
+    flex-wrap: nowrap;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .brand {
+    gap: 7px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+    min-width: 0;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 13.5px;
+    white-space: nowrap;
   }
   .brand-sub {
     display: none;
+  }
+  .topbar-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+  #btnOpenAlerts,
+  #btnInstallPwa {
+    padding: 5px 8px;
+    font-size: 11px;
+    white-space: nowrap;
   }
   .home-hero-title { font-size: 20px; }
   .home-cards-grid,

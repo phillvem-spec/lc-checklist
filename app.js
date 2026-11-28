@@ -268,7 +268,7 @@
     const hasMatch = missing.some((s) => `${s.station}|${s.shift}` === curVal);
     if (hasMatch) {
       sel.value = curVal;
-    } else {
+    } else if (state.createMode === "create" && state.createStage === "add" && state.activeTab === "create") {
       state.checklist.station = missing[0].station;
       state.checklist.shiftType = missing[0].shift;
       sel.value = `${missing[0].station}|${missing[0].shift}`;
