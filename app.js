@@ -2190,7 +2190,7 @@
     const { html: inner } = buildPrintSheetHtml("en");
     if (!window.__cachedReportCss) {
       try {
-        window.__cachedReportCss = await (await fetch("./styles.css?v=44")).text();
+        window.__cachedReportCss = await (await fetch("./styles.css?v=45")).text();
       } catch (_) {
         window.__cachedReportCss = "";
       }
@@ -2557,6 +2557,18 @@
       renderWalkCards();
     });
 
+    function finishAndReturnHome() {
+      $("#afterSaveModal")?.classList.add("hidden");
+      state.walkPickedStation = false;
+      state.walkStepIdx = 0;
+      state.walk = { inspector: "", completedAt: "", sent: false, savedPdf: false, signatureDataUrl: "", items: {} };
+      if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
+      clearSignatureCanvas();
+      persistActive();
+      switchTab("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     async function dispatchReportToControl(btn, restoreLabelKey) {
       const inspectorName = (state.walk.inspector || "").trim();
       if (!inspectorName) {
@@ -2602,9 +2614,8 @@
         }
         state.walk.sent = true;
         markChecklistDoneToday(state.checklist, inspectorName, { sent: true, savedPdf: state.walk.savedPdf });
-        persistActive();
-        syncPrintLockUI();
         showToast(t(cfg.toastKey));
+        finishAndReturnHome();
         return true;
       } catch (_) {
         showToast(t("msgSendFailed"), true);
@@ -2668,6 +2679,7 @@
         persistActive();
         syncPrintLockUI();
         showToast(t("msgPdfSaved"));
+        $("#afterSaveModal")?.classList.remove("hidden");
         return true;
       } catch (_) {
         showToast(t("msgSendFailed"), true);
@@ -2717,6 +2729,10 @@
 
     // Save PDF & Send Completed Report
     $("#btnSavePdf")?.addEventListener("click", saveChecklistPdfToDevice);
+    $("#btnAfterSaveReturn")?.addEventListener("click", finishAndReturnHome);
+    $("#btnAfterSaveSend")?.addEventListener("click", async () => {
+      await dispatchReportToControl($("#btnAfterSaveSend"), "btnSendReportWa");
+    });
 
     $("#btnSendReportWa").addEventListener("click", async () => {
       await dispatchReportToControl($("#btnSendReportWa"), "btnSendReportWa");

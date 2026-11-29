@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="L&C Checklist" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="stylesheet" href="./styles.css?v=44" />
+  <link rel="stylesheet" href="./styles.css?v=45" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -364,6 +364,21 @@
     </div>
   </div>
 
+  <!-- ==================== AFTER SAVE PDF MODAL ==================== -->
+  <div id="afterSaveModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align: center; max-width: 440px;">
+      <div style="font-size: 36px; margin-bottom: 6px;">📄✅</div>
+      <h3 style="margin: 0 0 8px; font-size: 18px;" data-i18n="afterSaveTitle">PDF Saved!</h3>
+      <p style="margin: 0 0 18px; font-size: 14px; color: #475569; line-height: 1.5;" data-i18n="afterSaveDesc">
+        Would you like to send it to control or return to main screen?
+      </p>
+      <div class="row-flex" style="justify-content: center; gap: 10px;">
+        <button type="button" class="btn" id="btnAfterSaveReturn" data-i18n="btnAfterSaveReturn">Return to Main Screen</button>
+        <button type="button" class="btn btn-ok btn-lg" id="btnAfterSaveSend" data-i18n="btnSendReportWa">Send it to control</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Zoom lightbox -->
   <div id="photoLightbox" class="modal-backdrop hidden" onclick="this.classList.add('hidden')">
     <img id="lightboxImg" src="" style="max-width: 92vw; max-height: 90vh; border-radius: 10px;" />
@@ -371,7 +386,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./i18n.js?v=44"></script>
-  <script src="./app.js?v=44"></script>
+  <script src="./i18n.js?v=45"></script>
+  <script src="./app.js?v=45"></script>
 </body>
 </html>
