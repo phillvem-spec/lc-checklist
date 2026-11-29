@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="L&C Checklist" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="stylesheet" href="./styles.css?v=34" />
+  <link rel="stylesheet" href="./styles.css?v=35" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -30,15 +30,37 @@
         <button class="lang-btn active" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="ar">العربية</button>
       </div>
-      <button class="btn btn-sm" id="btnOpenAlerts" data-i18n="btnAlerts">GM Alerts</button>
+      <button type="button" class="btn btn-sm btn-logout hidden" id="btnLogout" title="Exit / Switch Restaurant" aria-label="Exit / Switch Restaurant">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span data-i18n="btnLogout">Exit</span>
+      </button>
       <button class="btn btn-primary btn-sm hidden" id="btnInstallPwa" data-i18n="btnInstall">Install App</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== TAB 0: HOME HUB (2 HERO CARDS) ==================== -->
-    <section id="viewHome">
+    <!-- ==================== LOGIN GATE: 4 RESTAURANTS + PASSWORD ==================== -->
+    <section id="viewLogin" class="hidden">
       <div class="home-hero-head">
+        <h1 class="home-hero-title" data-i18n="loginTitle">Sign In to Your Restaurant</h1>
+        <p class="home-hero-sub" data-i18n="loginSub">Choose your restaurant and enter its password. This tablet will remember your restaurant for future checks.</p>
+      </div>
+      <div class="panel">
+        <div id="loginRestaurantCards" class="rest-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 0: HOME HUB (2 HERO CARDS) ==================== -->
+    <section id="viewHome" class="hidden">
+      <div class="home-hero-head">
+        <div class="home-venue-pill hidden" id="homeVenuePill">
+          <span aria-hidden="true">🏢</span>
+          <span id="homeVenueName"></span>
+        </div>
         <h1 class="home-hero-title" data-i18n="homeTitle">What would you like to do?</h1>
         <p class="home-hero-sub" data-i18n="homeSub">Choose whether to build a checklist or run a daily restaurant check.</p>
       </div>
@@ -268,8 +290,8 @@
               <select id="walkStationSelect"></select>
             </div>
             <div class="field" id="walkTopInspectorField">
-              <label data-i18n="lblInspector">Checked By (Manager)</label>
-              <input type="text" id="walkInspector" data-i18n-ph="phInspector" placeholder="Manager name" />
+              <label data-i18n="lblInspector">Checked By</label>
+              <input type="text" id="walkInspector" data-i18n-ph="phInspector" placeholder="Enter your name" autocomplete="off" />
             </div>
           </div>
         </div>
@@ -281,13 +303,13 @@
           <h2 class="panel-title" data-i18n="signOffHeading">Final Sign-Off & Save</h2>
           <div class="form-grid" style="margin-bottom: 12px;">
             <div class="field">
-              <label data-i18n="lblInspector">Checked By (Manager)</label>
-              <input type="text" id="walkInspectorBottom" data-i18n-ph="phInspector" placeholder="Manager name" />
+              <label data-i18n="lblInspector">Checked By</label>
+              <input type="text" id="walkInspectorBottom" data-i18n-ph="phInspector" placeholder="Enter your name" autocomplete="off" />
             </div>
           </div>
           <div class="field" style="margin-bottom: 12px;">
             <div class="row-flex" style="justify-content: space-between; margin-bottom: 4px;">
-              <label style="margin: 0;" data-i18n="lblSignature">Manager Signature (sign inside the box)</label>
+              <label style="margin: 0;" data-i18n="lblSignature">Signature (sign inside the box)</label>
               <button type="button" class="btn btn-sm" id="btnClearSig" data-i18n="btnClearSig">Clear Signature</button>
             </div>
             <div class="sig-pad-wrap">
@@ -325,24 +347,28 @@
     </section>
   </main>
 
-  <!-- ==================== CONTROLLER SETTINGS MODAL ==================== -->
-  <div id="alertsModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-height: 90vh; overflow-y: auto;">
-      <div class="row-flex" style="justify-content: space-between; margin-bottom: 14px;">
-        <h3 style="margin: 0;" data-i18n="alertsTitle">Controller Settings</h3>
-        <button class="btn btn-sm" id="btnCloseAlerts" data-i18n="btnClose">Close</button>
+  <!-- ==================== RESTAURANT PASSWORD MODAL ==================== -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="row-flex" style="justify-content: space-between; margin-bottom: 10px;">
+        <h3 style="margin: 0;" data-i18n="lockTitle">Enter Restaurant Password</h3>
+        <button type="button" class="btn btn-sm" id="btnClosePin" data-i18n="btnCancelPin">Cancel</button>
       </div>
-      <div class="field" style="margin-bottom: 12px;">
-        <label data-i18n="lblGmPhone">Controller WhatsApp — Anna (BOHO & Saigon)</label>
-        <input type="text" id="setGmPhone" placeholder="491622336150" />
+      <div class="pin-rest-chip">
+        <div id="pinRestName" style="font-size: 16px; font-weight: 800; color: #0f172a;"></div>
+        <div id="pinRestMeta" style="font-size: 12.5px; color: var(--muted);"></div>
       </div>
-      <div class="field" style="margin-bottom: 14px;">
-        <label data-i18n="lblLudmilaPhone">Ms Ludmila WhatsApp (Le Garage El Gouna & Cairo)</label>
-        <input type="text" id="setLudmilaPhone" placeholder="201273905425" />
-      </div>
-      <div class="row-flex" style="justify-content: flex-end;">
-        <button class="btn btn-primary" id="btnSaveAlerts" data-i18n="btnSaveAlerts">Save</button>
-      </div>
+      <p style="margin: 0 0 12px; font-size: 13px; color: #475569;" data-i18n="lockDesc">Enter the password for this restaurant to view and run its checklists.</p>
+      <form id="pinForm">
+        <div class="field" style="margin-bottom: 10px;">
+          <input type="password" id="pinInput" inputmode="numeric" data-i18n-ph="phPin" placeholder="Enter password" autocomplete="off" />
+        </div>
+        <div id="pinErrorMsg" class="pin-error-msg hidden"></div>
+        <div class="row-flex" style="justify-content: flex-end; margin-top: 12px;">
+          <button type="button" class="btn" id="btnCancelPin2" data-i18n="btnCancelPin">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitPin" data-i18n="btnUnlock">Sign In</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -353,7 +379,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./i18n.js?v=34"></script>
-  <script src="./app.js?v=34"></script>
+  <script src="./i18n.js?v=35"></script>
+  <script src="./app.js?v=35"></script>
 </body>
 </html>

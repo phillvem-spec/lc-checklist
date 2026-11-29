@@ -1,11 +1,10 @@
 (() => {
   "use strict";
 
-  const STORAGE_ALERTS = "opscheck_alerts_v2";
   const STORAGE_SAVED = "opscheck_saved_v2";
   const STORAGE_ACTIVE = "opscheck_active_v2";
   const STORAGE_LANG = "opscheck_ui_lang_v2";
-  const STORAGE_UNLOCKED = "lnc_unlocked_restaurants_v1";
+  const STORAGE_LOGGED_REST = "lnc_logged_restaurant_v1";
   const STORAGE_HIDDEN_PRESETS = "lc_hidden_presets_v1";
   const STORAGE_DONE_TODAY = "lc_done_today_v1";
 
@@ -32,6 +31,13 @@
   const DEFAULT_CONTROLLER_PHONE = "491622336150"; // Anna (BOHO & Saigon)
   const DEFAULT_LUDMILA_PHONE = "201273905425"; // Ms Ludmila (Le Garage El Gouna & Cairo)
 
+  const RESTAURANT_PINS = {
+    "Le Garage El Gouna": "1001",
+    "Le Garage Cairo": "1002",
+    "BOHO Cafe & Restaurant": "1003",
+    "Saigon Restaurant & Bar": "1004",
+  };
+
   const STANDARD_SLOTS = [
     { station: "Terrace", shift: "Opening", label: "Terrace · Opening" },
     { station: "Terrace", shift: "Closing", label: "Terrace · Closing" },
@@ -54,14 +60,14 @@
       return {
         role: "ludmila",
         name: "Ms Ludmila",
-        phone: (state.alerts.ludmilaPhone || DEFAULT_LUDMILA_PHONE).replace(/[^0-9]/g, ""),
+        phone: DEFAULT_LUDMILA_PHONE,
         labelKey: "btnSendReportLudmila",
       };
     }
     return {
       role: "controller",
       name: "Anna",
-      phone: (state.alerts.gmPhone || DEFAULT_CONTROLLER_PHONE).replace(/[^0-9]/g, ""),
+      phone: DEFAULT_CONTROLLER_PHONE,
       labelKey: "btnSendReportWa",
     };
   }
@@ -147,11 +153,10 @@
     presets: [],
     hiddenPresets: [],
     savedChecklists: [],
-    alerts: { gmPhone: DEFAULT_CONTROLLER_PHONE, ludmilaPhone: DEFAULT_LUDMILA_PHONE },
-    unlockedRestaurants: {}, // { [restaurantName]: true }
+    loggedInRestaurant: "",
+    pendingLoginRestaurant: "",
     walkRestaurant: "Le Garage El Gouna",
     walkStepIdx: 0,
-    pendingUnlock: null, // { restaurant, onSuccess }
     queuePhotos: [], // [{ id, name, dataUrl }]
     checklist: {
       id: "draft_" + Date.now().toString(36),
@@ -250,18 +255,48 @@
     });
   }
 
+  function renderLoginRestaurantCards() {
+    renderRestaurantCardsGrid("#loginRestaurantCards", "", (name) => {
+      openPinModal(name);
+    });
+  }
+
   function switchTab(tabName) {
-    state.activeTab = tabName;
-    $("#viewHome")?.classList.toggle("hidden", tabName !== "home");
-    $("#viewCreate")?.classList.toggle("hidden", tabName !== "create");
-    $("#viewWalk")?.classList.toggle("hidden", tabName !== "walk");
-    $("#viewPrint")?.classList.toggle("hidden", tabName !== "print");
-    if (tabName === "create") {
+    const isLoggedIn = Boolean(state.loggedInRestaurant);
+    const targetTab = isLoggedIn ? (tabName === "login" ? "home" : tabName) : "login";
+    state.activeTab = targetTab;
+
+    $("#btnLogout")?.classList.toggle("hidden", !isLoggedIn);
+    if ($("#homeVenuePill") && $("#homeVenueName")) {
+      $("#homeVenuePill").classList.toggle("hidden", !isLoggedIn);
+      $("#homeVenueName").textContent = state.loggedInRestaurant || "";
+    }
+
+    $("#viewLogin")?.classList.toggle("hidden", targetTab !== "login");
+    $("#viewHome")?.classList.toggle("hidden", targetTab !== "home");
+    $("#viewCreate")?.classList.toggle("hidden", targetTab !== "create");
+    $("#viewWalk")?.classList.toggle("hidden", targetTab !== "walk");
+    $("#viewPrint")?.classList.toggle("hidden", targetTab !== "print");
+
+    if (targetTab === "login") {
+      renderLoginRestaurantCards();
+    }
+    if (targetTab === "create") {
+      if (state.loggedInRestaurant) {
+        state.checklist.restaurant = state.loggedInRestaurant;
+        state.createPickedRestaurant = true;
+      }
       renderCreateRestaurantCards();
       syncCreateStage();
     }
-    if (tabName === "walk") renderWalkCards();
-    if (tabName === "print") renderPrintSheet();
+    if (targetTab === "walk") {
+      if (state.loggedInRestaurant) {
+        state.walkRestaurant = state.loggedInRestaurant;
+        state.walkPickedRestaurant = true;
+      }
+      renderWalkCards();
+    }
+    if (targetTab === "print") renderPrintSheet();
   }
 
   function syncCreateStage() {
@@ -272,10 +307,16 @@
     if (step3Panel) step3Panel.classList.toggle("hidden", !isEdit);
 
     if (!isEdit) {
+      const lockedRest = state.loggedInRestaurant || state.checklist.restaurant || "Le Garage El Gouna";
+      if (state.loggedInRestaurant) {
+        state.checklist.restaurant = state.loggedInRestaurant;
+        state.createPickedRestaurant = true;
+      }
       $("#createRestPickerPanel")?.classList.toggle("hidden", state.createPickedRestaurant);
       $("#createWorkspacePanel")?.classList.toggle("hidden", !state.createPickedRestaurant);
+      $("#btnCreateChangeRest")?.classList.toggle("hidden", Boolean(state.loggedInRestaurant));
       if ($("#createSelectedRestName")) {
-        $("#createSelectedRestName").textContent = state.checklist.restaurant || "Le Garage El Gouna";
+        $("#createSelectedRestName").textContent = lockedRest;
       }
       renderCreateRestaurantCards();
     }
@@ -305,7 +346,10 @@
     $$("[data-i18n-ph]").forEach((el) => {
       el.placeholder = t(el.getAttribute("data-i18n-ph"));
     });
-    hydratePresetTranslations(state.checklist);
+    if ($("#btnLogout")) {
+      $("#btnLogout").title = t("tipLogout");
+      $("#btnLogout").setAttribute("aria-label", t("tipLogout"));
+    }
     hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     syncCreateStage();
@@ -924,13 +968,101 @@
     });
   }
 
-  // ==================== RESTAURANT ACCESS (OPEN DEMO MODE) ====================
-  function isRestaurantUnlocked(_name) {
-    return true;
+  // ==================== RESTAURANT ACCESS (1 TABLET = 1 VENUE + PASSWORD) ====================
+  function isRestaurantUnlocked(name) {
+    if (!state.loggedInRestaurant) return false;
+    return name === state.loggedInRestaurant;
   }
 
-  function requireRestaurantAccess(_restaurant, onSuccess) {
-    onSuccess();
+  function openPinModal(restName) {
+    state.pendingLoginRestaurant = restName;
+    const rawMeta = RESTAURANT_META[restName];
+    const meta = state.lang === "ar" ? (META_AR[rawMeta] || "مطعم") : (rawMeta || "Restaurant");
+    if ($("#pinRestName")) $("#pinRestName").textContent = restName;
+    if ($("#pinRestMeta")) $("#pinRestMeta").textContent = meta;
+    if ($("#pinInput")) $("#pinInput").value = "";
+    $("#pinErrorMsg")?.classList.add("hidden");
+    $("#pinModal")?.classList.remove("hidden");
+    setTimeout(() => $("#pinInput")?.focus(), 40);
+  }
+
+  function closePinModal() {
+    state.pendingLoginRestaurant = "";
+    if ($("#pinInput")) $("#pinInput").value = "";
+    $("#pinErrorMsg")?.classList.add("hidden");
+    $("#pinModal")?.classList.add("hidden");
+  }
+
+  function submitPinModal() {
+    const rest = state.pendingLoginRestaurant;
+    if (!rest) return;
+    const entered = ($("#pinInput")?.value || "").trim();
+    const expected = RESTAURANT_PINS[rest] || "0000";
+    if (!entered || entered !== expected) {
+      const errEl = $("#pinErrorMsg");
+      if (errEl) {
+        errEl.textContent = t("msgWrongPin");
+        errEl.classList.remove("hidden");
+      }
+      showToast(t("msgWrongPin"), true);
+      if ($("#pinInput")) {
+        $("#pinInput").select();
+        $("#pinInput").focus();
+      }
+      return;
+    }
+
+    state.loggedInRestaurant = rest;
+    try {
+      localStorage.setItem(STORAGE_LOGGED_REST, rest);
+    } catch (_) {}
+
+    state.walkRestaurant = rest;
+    state.createPickedRestaurant = true;
+    state.createStage = "add";
+    state.createMode = null;
+    state.walkPickedRestaurant = true;
+    state.walkPickedStation = false;
+    state.walkStepIdx = 0;
+    state.checklist = {
+      id: "draft_" + Date.now().toString(36),
+      status: "draft",
+      restaurant: rest,
+      station: "Terrace",
+      shiftType: "Opening",
+      outputLang: state.lang,
+      preparedBy: "",
+      steps: [],
+    };
+    state.walk = { inspector: "", signatureDataUrl: "", items: {} };
+    if ($("#walkInspector")) $("#walkInspector").value = "";
+    if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
+    persistActive();
+    syncFormFromChecklist();
+    closePinModal();
+    showToast(t("msgUnlocked").replace("{rest}", rest));
+    switchTab("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function logoutRestaurant() {
+    state.loggedInRestaurant = "";
+    try {
+      localStorage.removeItem(STORAGE_LOGGED_REST);
+    } catch (_) {}
+    state.createPickedRestaurant = false;
+    state.createStage = "add";
+    state.createMode = null;
+    state.walkPickedRestaurant = false;
+    state.walkPickedStation = false;
+    state.walkStepIdx = 0;
+    state.walk = { inspector: "", signatureDataUrl: "", items: {} };
+    if ($("#walkInspector")) $("#walkInspector").value = "";
+    if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
+    clearSignatureCanvas();
+    persistActive();
+    switchTab("login");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function getVisiblePresets() {
@@ -1255,8 +1387,10 @@
   }
 
   function renderWalkStationCards() {
-    const rest = state.walkRestaurant;
+    const rest = state.loggedInRestaurant || state.walkRestaurant;
+    state.walkRestaurant = rest;
     $("#walkPickerRestName").textContent = rest;
+    $("#btnWalkChangeRest")?.classList.toggle("hidden", Boolean(state.loggedInRestaurant));
     const stations = getStationsForRestaurant(rest);
     const available = stations.filter((st) => !st.disabled);
     const doneCount = available.filter((st) => Boolean(getDoneTodayInfo(rest, st))).length;
@@ -1363,9 +1497,12 @@
       const p = state.presets.find((x) => x.id === val.slice(7));
       if (p) state.checklist = convertPresetToSimpleChecklist(p);
     }
+    state.walk.inspector = "";
     state.walk.items = {};
     state.walk.signatureDataUrl = "";
     state.walkStepIdx = 0;
+    if ($("#walkInspector")) $("#walkInspector").value = "";
+    if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
     clearSignatureCanvas();
     hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
@@ -1470,7 +1607,7 @@
   }
 
   function buildIssueMessage(s, w) {
-    const inspector = $("#walkInspector").value.trim() || state.checklist.preparedBy || "Manager";
+    const inspector = $("#walkInspector").value.trim() || state.checklist.preparedBy || "Staff";
     const tempLine = s.needsTemp && w.temp ? `\nTemp: ${w.temp}°C` : "";
     return (
       `${t("alertHeader")}\n` +
@@ -1885,7 +2022,7 @@
     const lines = [
       `📋 L&C Checklist Report`,
       `${c.restaurant} — ${c.station} (${c.shiftType})`,
-      `Manager: ${state.walk.inspector || c.preparedBy || "Manager"}`,
+      `Checked By: ${state.walk.inspector || c.preparedBy || "Staff"}`,
       `Date: ${new Date().toLocaleString()}`,
       `Result: OK ${okCount}/${total} · Issues: ${issues.length}`,
     ];
@@ -1994,16 +2131,6 @@
   // ==================== INIT ====================
   async function init() {
     try {
-      const savedAlerts = JSON.parse(localStorage.getItem(STORAGE_ALERTS) || "{}") || {};
-      if (savedAlerts.gmPhone) state.alerts.gmPhone = savedAlerts.gmPhone;
-      if (savedAlerts.ludmilaPhone) state.alerts.ludmilaPhone = savedAlerts.ludmilaPhone;
-    } catch (_) {}
-    try {
-      state.unlockedRestaurants = JSON.parse(localStorage.getItem(STORAGE_UNLOCKED) || "{}") || {};
-    } catch (_) {
-      state.unlockedRestaurants = {};
-    }
-    try {
       const todayPrefix = `${getTodayDateStr()}|`;
       const rawDone = JSON.parse(localStorage.getItem(STORAGE_DONE_TODAY) || "{}") || {};
       const prunedDone = {};
@@ -2014,8 +2141,6 @@
     } catch (_) {
       state.doneToday = {};
     }
-    if ($("#setGmPhone")) $("#setGmPhone").value = state.alerts.gmPhone || DEFAULT_CONTROLLER_PHONE;
-    if ($("#setLudmilaPhone")) $("#setLudmilaPhone").value = state.alerts.ludmilaPhone || DEFAULT_LUDMILA_PHONE;
 
     bindFormInputs();
     bindSignaturePad();
@@ -2044,22 +2169,58 @@
       state.savedChecklists = localSaved.filter((c) => c && Array.isArray(c.steps));
     }
 
+    const allRests = getAllRestaurants();
+    let savedRest = "";
+    try {
+      const rawRest = localStorage.getItem(STORAGE_LOGGED_REST) || "";
+      if (rawRest && allRests.includes(rawRest)) savedRest = rawRest;
+    } catch (_) {}
+
+    if (savedRest) {
+      state.loggedInRestaurant = savedRest;
+      state.walkRestaurant = savedRest;
+      state.checklist.restaurant = savedRest;
+      state.createPickedRestaurant = true;
+      state.walkPickedRestaurant = true;
+    } else {
+      state.loggedInRestaurant = "";
+      state.createPickedRestaurant = false;
+      state.walkPickedRestaurant = false;
+    }
+
     try {
       const active = JSON.parse(localStorage.getItem(STORAGE_ACTIVE) || "null");
       if (active && active.checklist && Array.isArray(active.checklist.steps)) {
-        state.checklist = active.checklist;
-        state.walk = Object.assign({ inspector: "", signatureDataUrl: "", items: {} }, active.walk || {});
-        if (state.checklist.restaurant) state.walkRestaurant = state.checklist.restaurant;
+        if (!savedRest || active.checklist.restaurant === savedRest) {
+          state.checklist = active.checklist;
+          state.walk = Object.assign({ inspector: "", signatureDataUrl: "", items: {} }, active.walk || {});
+          if (savedRest) state.walkRestaurant = savedRest;
+          else if (state.checklist.restaurant) state.walkRestaurant = state.checklist.restaurant;
+        }
       }
     } catch (_) {}
 
-    hydratePresetTranslations(state.checklist);
+    // Always start with an empty Checked By field unless a walk with checked items is actively resumed
+    if (!Object.keys(state.walk.items || {}).length) {
+      state.walk.inspector = "";
+    }
+
     hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     syncCreateStage();
 
-    // Home Hub Cards & Brand Home Link
-    $("#brandHomeLink")?.addEventListener("click", () => switchTab("home"));
+    // Home Hub Cards, Brand Home Link, Login/Logout
+    $("#brandHomeLink")?.addEventListener("click", () => switchTab(state.loggedInRestaurant ? "home" : "login"));
+    $("#btnLogout")?.addEventListener("click", logoutRestaurant);
+    $("#btnClosePin")?.addEventListener("click", closePinModal);
+    $("#btnCancelPin2")?.addEventListener("click", closePinModal);
+    $("#pinModal")?.addEventListener("click", (e) => {
+      if (e.target === $("#pinModal")) closePinModal();
+    });
+    $("#pinForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitPinModal();
+    });
     $("#btnPrintBackToStations")?.addEventListener("click", () => {
       state.walkPickedRestaurant = true;
       state.walkPickedStation = false;
@@ -2068,12 +2229,14 @@
     $("#homeCardCreate")?.addEventListener("click", () => {
       state.createStage = "add";
       state.createMode = null;
-      state.createPickedRestaurant = false;
+      state.createPickedRestaurant = Boolean(state.loggedInRestaurant);
+      if (state.loggedInRestaurant) state.checklist.restaurant = state.loggedInRestaurant;
       switchTab("create");
     });
     $("#homeCardWalk")?.addEventListener("click", () => {
-      state.walkPickedRestaurant = false;
+      state.walkPickedRestaurant = Boolean(state.loggedInRestaurant);
       state.walkPickedStation = false;
+      if (state.loggedInRestaurant) state.walkRestaurant = state.loggedInRestaurant;
       switchTab("walk");
     });
 
@@ -2222,14 +2385,21 @@
     $("#btnSaveDraft").addEventListener("click", () => saveChecklistWithStatus("draft"));
     $("#btnMarkReady").addEventListener("click", async () => {
       await saveChecklistWithStatus("ready");
-      state.walkRestaurant = state.checklist.restaurant;
+      state.walkRestaurant = state.loggedInRestaurant || state.checklist.restaurant;
       state.walkPickedRestaurant = true;
       state.walkPickedStation = true;
       state.walkStepIdx = 0;
+      state.walk.inspector = "";
+      state.walk.items = {};
+      state.walk.signatureDataUrl = "";
+      if ($("#walkInspector")) $("#walkInspector").value = "";
+      if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
+      clearSignatureCanvas();
+      persistActive();
       switchTab("walk");
     });
 
-    // Walk events (synced top + bottom manager name, signature, bottom Save -> Print/PDF view)
+    // Walk events (synced top + bottom Checked By name, signature, bottom Save -> Print/PDF view)
     const syncInspectorName = (val) => {
       state.walk.inspector = val;
       if ($("#walkInspector").value !== val) $("#walkInspector").value = val;
@@ -2243,8 +2413,11 @@
       persistActive();
     });
     $("#btnResetWalk").addEventListener("click", () => {
+      state.walk.inspector = "";
       state.walk.items = {};
       state.walkStepIdx = 0;
+      if ($("#walkInspector")) $("#walkInspector").value = "";
+      if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
       clearSignatureCanvas();
       persistActive();
       renderWalkCards();
@@ -2312,19 +2485,6 @@
       }
     });
 
-    // Alerts modal
-    $("#btnOpenAlerts").addEventListener("click", () => $("#alertsModal").classList.remove("hidden"));
-    $("#btnCloseAlerts").addEventListener("click", () => $("#alertsModal").classList.add("hidden"));
-    $("#btnSaveAlerts").addEventListener("click", () => {
-      state.alerts.gmPhone = $("#setGmPhone").value.trim() || DEFAULT_CONTROLLER_PHONE;
-      state.alerts.ludmilaPhone = $("#setLudmilaPhone").value.trim() || DEFAULT_LUDMILA_PHONE;
-      $("#setGmPhone").value = state.alerts.gmPhone;
-      $("#setLudmilaPhone").value = state.alerts.ludmilaPhone;
-      localStorage.setItem(STORAGE_ALERTS, JSON.stringify(state.alerts));
-      $("#alertsModal").classList.add("hidden");
-      showToast(t("msgAlertsSaved"));
-    });
-
     // PWA Install
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
@@ -2342,6 +2502,7 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    state.activeTab = state.loggedInRestaurant ? "home" : "login";
     applyLang();
   }
 
