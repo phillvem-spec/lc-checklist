@@ -169,6 +169,7 @@
     walk: {
       inspector: "",
       completedAt: "",
+      sent: false,
       signatureDataUrl: "",
       items: {}, // { [stepIdx]: { status: 'ok'|'issue'|'', temp: '', note: '', issuePhoto: '' } }
     },
@@ -1509,6 +1510,7 @@
     }
     state.walk.inspector = "";
     state.walk.completedAt = "";
+    state.walk.sent = false;
     state.walk.items = {};
     state.walk.signatureDataUrl = "";
     state.walkStepIdx = 0;
@@ -2032,6 +2034,7 @@
     if (waBtn) {
       waBtn.textContent = t(getReportSendConfig(c.restaurant).labelKey);
     }
+    $("#printSentPill")?.classList.toggle("hidden", !state.walk.sent);
     const { html, isAr } = buildPrintSheetHtml();
     const sheet = $("#printSheet");
     sheet.setAttribute("dir", isAr ? "rtl" : "ltr");
@@ -2134,7 +2137,7 @@
     const { html: inner } = buildPrintSheetHtml("en");
     if (!window.__cachedReportCss) {
       try {
-        window.__cachedReportCss = await (await fetch("./styles.css?v=41")).text();
+        window.__cachedReportCss = await (await fetch("./styles.css?v=42")).text();
       } catch (_) {
         window.__cachedReportCss = "";
       }
@@ -2268,11 +2271,13 @@
       e.preventDefault();
       submitPinModal();
     });
-    $("#btnPrintBackToStations")?.addEventListener("click", () => {
+    const goPrintBackToStations = () => {
       state.walkPickedRestaurant = true;
       state.walkPickedStation = false;
       switchTab("walk");
-    });
+    };
+    $("#btnPrintBackToStations")?.addEventListener("click", goPrintBackToStations);
+    $("#btnPrintBackBottom")?.addEventListener("click", goPrintBackToStations);
     $("#homeCardCreate")?.addEventListener("click", () => {
       state.createStage = "add";
       state.createMode = null;
@@ -2461,6 +2466,7 @@
     $("#btnResetWalk").addEventListener("click", () => {
       state.walk.inspector = "";
       state.walk.completedAt = "";
+      state.walk.sent = false;
       state.walk.items = {};
       state.walkStepIdx = 0;
       if ($("#walkInspector")) $("#walkInspector").value = "";
@@ -2469,6 +2475,67 @@
       persistActive();
       renderWalkCards();
     });
+
+    async function dispatchReportToControl(btn, restoreLabelKey) {
+      const inspectorName = (state.walk.inspector || "").trim();
+      if (!inspectorName) {
+        showToast(t("msgNeedSignatureOrName"), true);
+        $("#walkInspectorBottom")?.focus();
+        return false;
+      }
+      if (!isValidInspectorName(inspectorName)) {
+        showToast(t("msgInvalidInspectorName"), true);
+        $("#walkInspectorBottom")?.focus();
+        return false;
+      }
+      if (!state.walk.completedAt) state.walk.completedAt = new Date().toISOString();
+      const cfg = getReportSendConfig(state.checklist.restaurant);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = t("btnSendingReport");
+      }
+      try {
+        const reportHtml = await buildServerPrintHtml();
+        const c = state.checklist;
+        const filenameBase = `${c.restaurant}_${c.station}_${c.shiftType}_${getTodayDateStr()}`;
+        const res = await fetch(REPORT_DISPATCH_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Checklist-Key": REPORT_DISPATCH_KEY,
+          },
+          body: JSON.stringify({
+            restaurant: c.restaurant,
+            station: c.station,
+            shiftType: c.shiftType,
+            inspector: inspectorName,
+            completedAt: state.walk.completedAt,
+            summaryText: buildFullReportMessage(),
+            reportHtml,
+            filenameBase,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        state.walk.sent = true;
+        markChecklistDoneToday(state.checklist, inspectorName);
+        persistActive();
+        $("#printSentPill")?.classList.remove("hidden");
+        showToast(t(cfg.toastKey));
+        return true;
+      } catch (_) {
+        showToast(t("msgSendFailed"), true);
+        return false;
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = t(restoreLabelKey || cfg.labelKey);
+        }
+      }
+    }
+
     $("#btnSaveWalk").addEventListener("click", async () => {
       const inspectorName = (state.walk.inspector || "").trim();
       if (!inspectorName) {
@@ -2498,10 +2565,12 @@
         });
       } catch (_) {}
       persistActive();
-      $("#chkIncludeWalk").checked = true;
-      showToast(t("msgMarkedReady"));
-      switchTab("print");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const sentOk = await dispatchReportToControl($("#btnSaveWalk"), "btnSaveWalk");
+      if (sentOk) {
+        $("#chkIncludeWalk").checked = true;
+        switchTab("print");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     });
 
     // Print & Send Completed Report
@@ -2512,52 +2581,7 @@
     });
 
     $("#btnSendReportWa").addEventListener("click", async () => {
-      const btn = $("#btnSendReportWa");
-      const inspectorName = (state.walk.inspector || "").trim();
-      if (!inspectorName) {
-        showToast(t("msgNeedSignatureOrName"), true);
-        return;
-      }
-      if (!isValidInspectorName(inspectorName)) {
-        showToast(t("msgInvalidInspectorName"), true);
-        return;
-      }
-      const cfg = getReportSendConfig(state.checklist.restaurant);
-      btn.disabled = true;
-      btn.textContent = t("btnSendingReport");
-      try {
-        const reportHtml = await buildServerPrintHtml();
-        const c = state.checklist;
-        const filenameBase = `${c.restaurant}_${c.station}_${c.shiftType}_${getTodayDateStr()}`;
-        const res = await fetch(REPORT_DISPATCH_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Checklist-Key": REPORT_DISPATCH_KEY,
-          },
-          body: JSON.stringify({
-            restaurant: c.restaurant,
-            station: c.station,
-            shiftType: c.shiftType,
-            inspector: inspectorName,
-            completedAt: state.walk.completedAt || new Date().toISOString(),
-            summaryText: buildFullReportMessage(),
-            reportHtml,
-            filenameBase,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
-        markChecklistDoneToday(state.checklist, inspectorName);
-        showToast(t(cfg.toastKey));
-      } catch (_) {
-        showToast(t("msgSendFailed"), true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t(cfg.labelKey);
-      }
+      await dispatchReportToControl($("#btnSendReportWa"), "btnSendReportWa");
     });
 
     $("#btnShareReport")?.addEventListener("click", async () => {

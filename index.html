@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="L&C Checklist" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="stylesheet" href="./styles.css?v=41" />
+  <link rel="stylesheet" href="./styles.css?v=42" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -304,7 +304,7 @@
           </div>
           <div class="row-flex" style="justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border);">
             <button type="button" class="btn" id="btnResetWalk" data-i18n="btnResetWalk">Reset</button>
-            <button type="button" class="btn btn-ok btn-lg" id="btnSaveWalk" data-i18n="btnSaveWalk">Save & View Report →</button>
+            <button type="button" class="btn btn-ok btn-lg" id="btnSaveWalk" data-i18n="btnSaveWalk">Send it to control →</button>
           </div>
         </div>
       </div>
@@ -317,19 +317,26 @@
           <div class="row-flex">
             <button type="button" class="btn btn-sm" id="btnPrintBackToStations" data-i18n="btnBackToStations">← All Stations</button>
             <h2 class="panel-title" style="margin: 0;" data-i18n="printTitle">Print / Save as PDF</h2>
+            <span id="printSentPill" class="status-pill ready hidden" data-i18n="badgeSentControl">✓ Sent to control</span>
           </div>
           <div class="row-flex">
             <label class="checkbox-lbl">
               <input type="checkbox" id="chkIncludeWalk" checked />
               <span data-i18n="chkIncludeWalk">Show Tablet Walk Results & Issue Photos</span>
             </label>
-            <button type="button" class="btn btn-ok" id="btnSendReportWa" data-i18n="btnSendReportWa">Send to Controller</button>
             <button type="button" class="btn btn-primary" id="btnPrintPdf" data-i18n="btnPrintPdf">Print / Save PDF</button>
           </div>
         </div>
       </div>
 
       <div id="printSheet" class="print-sheet-wrapper"></div>
+
+      <div class="panel no-print" style="margin-top: 14px;">
+        <div class="row-flex" style="justify-content: space-between;">
+          <button type="button" class="btn" id="btnPrintBackBottom" data-i18n="btnBackToStations">← All Stations</button>
+          <button type="button" class="btn btn-ok btn-lg" id="btnSendReportWa" data-i18n="btnSendReportWa">Send it to control</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -365,7 +372,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./i18n.js?v=41"></script>
-  <script src="./app.js?v=41"></script>
+  <script src="./i18n.js?v=42"></script>
+  <script src="./app.js?v=42"></script>
 </body>
 </html>
