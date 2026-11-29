@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="L&C Checklist" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="stylesheet" href="./styles.css?v=32" />
+  <link rel="stylesheet" href="./styles.css?v=33" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -116,6 +116,7 @@
                   <option value="Bar">Bar</option>
                   <option value="Kitchen">Kitchen</option>
                   <option value="Cleaning">Cleaning (Housekeeping)</option>
+                  <option value="Laundry">Laundry</option>
                 </select>
               </div>
               <div class="field hidden">
@@ -331,9 +332,13 @@
         <h3 style="margin: 0;" data-i18n="alertsTitle">Controller Settings</h3>
         <button class="btn btn-sm" id="btnCloseAlerts" data-i18n="btnClose">Close</button>
       </div>
+      <div class="field" style="margin-bottom: 12px;">
+        <label data-i18n="lblGmPhone">Controller WhatsApp — Anna (BOHO & Saigon)</label>
+        <input type="text" id="setGmPhone" placeholder="491622336150" />
+      </div>
       <div class="field" style="margin-bottom: 14px;">
-        <label data-i18n="lblGmPhone">Controller WhatsApp Number (with country code)</label>
-        <input type="text" id="setGmPhone" placeholder="2010XXXXXXXX" />
+        <label data-i18n="lblLudmilaPhone">Ms Ludmila WhatsApp (Le Garage El Gouna & Cairo)</label>
+        <input type="text" id="setLudmilaPhone" placeholder="201273905425" />
       </div>
       <div class="row-flex" style="justify-content: flex-end;">
         <button class="btn btn-primary" id="btnSaveAlerts" data-i18n="btnSaveAlerts">Save</button>
@@ -348,7 +353,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="./i18n.js?v=32"></script>
-  <script src="./app.js?v=32"></script>
+  <script src="./i18n.js?v=33"></script>
+  <script src="./app.js?v=33"></script>
 </body>
 </html>

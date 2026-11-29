@@ -29,6 +29,9 @@
     "Saigon Restaurant & Bar",
   ];
 
+  const DEFAULT_CONTROLLER_PHONE = "491622336150"; // Anna (BOHO & Saigon)
+  const DEFAULT_LUDMILA_PHONE = "201273905425"; // Ms Ludmila (Le Garage El Gouna & Cairo)
+
   const STANDARD_SLOTS = [
     { station: "Terrace", shift: "Opening", label: "Terrace · Opening" },
     { station: "Terrace", shift: "Closing", label: "Terrace · Closing" },
@@ -39,7 +42,29 @@
     { station: "Kitchen", shift: "Opening", label: "Kitchen · Opening" },
     { station: "Kitchen", shift: "Closing", label: "Kitchen · Closing" },
     { station: "Cleaning", shift: "Daily", label: "Cleaning (Housekeeping)" },
+    { station: "Laundry", shift: "Daily", label: "Laundry" },
   ];
+
+  function isLeGarageRestaurant(restName) {
+    return /le\s*garage/i.test(restName || "");
+  }
+
+  function getWhatsAppRecipient(restName) {
+    if (isLeGarageRestaurant(restName)) {
+      return {
+        role: "ludmila",
+        name: "Ms Ludmila",
+        phone: (state.alerts.ludmilaPhone || DEFAULT_LUDMILA_PHONE).replace(/[^0-9]/g, ""),
+        labelKey: "btnSendReportLudmila",
+      };
+    }
+    return {
+      role: "controller",
+      name: "Anna",
+      phone: (state.alerts.gmPhone || DEFAULT_CONTROLLER_PHONE).replace(/[^0-9]/g, ""),
+      labelKey: "btnSendReportWa",
+    };
+  }
 
   const RESTAURANT_META = {
     "Le Garage El Gouna": "Abu Tig Marina · El Gouna",
@@ -60,7 +85,7 @@
     presets: [],
     hiddenPresets: [],
     savedChecklists: [],
-    alerts: { gmPhone: "", tgToken: "", tgChat: "" },
+    alerts: { gmPhone: DEFAULT_CONTROLLER_PHONE, ludmilaPhone: DEFAULT_LUDMILA_PHONE },
     unlockedRestaurants: {}, // { [restaurantName]: true }
     walkRestaurant: "Le Garage El Gouna",
     walkStepIdx: 0,
@@ -1120,6 +1145,7 @@
     if (s === "Bar") return "🍹";
     if (s === "Kitchen") return "🔥";
     if (s === "Cleaning") return "🧼";
+    if (s === "Laundry") return "🧺";
     return "📋";
   }
 
@@ -1650,6 +1676,10 @@
     const includeWalk = $("#chkIncludeWalk").checked;
     const isAr = c.outputLang === "ar";
     const lbl = window.I18N[isAr ? "ar" : "en"];
+    const waBtn = $("#btnSendReportWa");
+    if (waBtn) {
+      waBtn.textContent = t(getWhatsAppRecipient(c.restaurant).labelKey);
+    }
 
     const rowsHtml = c.steps
       .map((s, idx) => {
@@ -1870,7 +1900,9 @@
   // ==================== INIT ====================
   async function init() {
     try {
-      Object.assign(state.alerts, JSON.parse(localStorage.getItem(STORAGE_ALERTS) || "{}"));
+      const savedAlerts = JSON.parse(localStorage.getItem(STORAGE_ALERTS) || "{}") || {};
+      if (savedAlerts.gmPhone) state.alerts.gmPhone = savedAlerts.gmPhone;
+      if (savedAlerts.ludmilaPhone) state.alerts.ludmilaPhone = savedAlerts.ludmilaPhone;
     } catch (_) {}
     try {
       state.unlockedRestaurants = JSON.parse(localStorage.getItem(STORAGE_UNLOCKED) || "{}") || {};
@@ -1888,7 +1920,8 @@
     } catch (_) {
       state.doneToday = {};
     }
-    if ($("#setGmPhone")) $("#setGmPhone").value = state.alerts.gmPhone || "";
+    if ($("#setGmPhone")) $("#setGmPhone").value = state.alerts.gmPhone || DEFAULT_CONTROLLER_PHONE;
+    if ($("#setLudmilaPhone")) $("#setLudmilaPhone").value = state.alerts.ludmilaPhone || DEFAULT_LUDMILA_PHONE;
 
     bindFormInputs();
     bindSignaturePad();
@@ -2157,9 +2190,9 @@
     });
 
     $("#btnSendReportWa").addEventListener("click", () => {
+      const rec = getWhatsAppRecipient(state.checklist.restaurant);
       const msg = encodeURIComponent(buildFullReportMessage());
-      const phone = (state.alerts.gmPhone || "").replace(/[^0-9]/g, "");
-      window.open(phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
+      window.open(rec.phone ? `https://wa.me/${rec.phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
     });
 
     $("#btnShareReport")?.addEventListener("click", async () => {
@@ -2186,7 +2219,10 @@
     $("#btnOpenAlerts").addEventListener("click", () => $("#alertsModal").classList.remove("hidden"));
     $("#btnCloseAlerts").addEventListener("click", () => $("#alertsModal").classList.add("hidden"));
     $("#btnSaveAlerts").addEventListener("click", () => {
-      state.alerts.gmPhone = $("#setGmPhone").value.trim();
+      state.alerts.gmPhone = $("#setGmPhone").value.trim() || DEFAULT_CONTROLLER_PHONE;
+      state.alerts.ludmilaPhone = $("#setLudmilaPhone").value.trim() || DEFAULT_LUDMILA_PHONE;
+      $("#setGmPhone").value = state.alerts.gmPhone;
+      $("#setLudmilaPhone").value = state.alerts.ludmilaPhone;
       localStorage.setItem(STORAGE_ALERTS, JSON.stringify(state.alerts));
       $("#alertsModal").classList.add("hidden");
       showToast(t("msgAlertsSaved"));
