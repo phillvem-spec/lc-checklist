@@ -1902,15 +1902,11 @@
   }
 
   // ==================== A4 PRINT / PDF ====================
-  function renderPrintSheet() {
+  function buildPrintSheetHtml(forceLang = null) {
     const c = state.checklist;
-    const includeWalk = $("#chkIncludeWalk").checked;
-    const isAr = (c.sourcePresetId ? state.lang : c.outputLang) === "ar";
+    const includeWalk = $("#chkIncludeWalk")?.checked ?? true;
+    const isAr = forceLang ? forceLang === "ar" : (c.sourcePresetId ? state.lang : c.outputLang) === "ar";
     const lbl = window.I18N[isAr ? "ar" : "en"];
-    const waBtn = $("#btnSendReportWa");
-    if (waBtn) {
-      waBtn.textContent = t(getReportSendConfig(c.restaurant).labelKey);
-    }
 
     const rowsHtml = c.steps
       .map((s, idx) => {
@@ -1959,8 +1955,6 @@
       })
       .join("");
 
-    const sheet = $("#printSheet");
-    sheet.setAttribute("dir", isAr ? "rtl" : "ltr");
     const stLbl = stationLabelFor(c.station, isAr);
     const shLbl = shiftLabelFor(c.shiftType, isAr);
     const okCount = c.steps.filter((_, i) => state.walk.items[i]?.status === "ok").length;
@@ -1972,8 +1966,9 @@
         Boolean(state.walk.signatureDataUrl) ||
         Boolean(state.walk.completedAt));
     const checkDt = state.walk.completedAt ? new Date(state.walk.completedAt) : new Date();
-    const formattedDate = hasWalkData ? checkDt.toLocaleDateString() : "";
-    const formattedTime = hasWalkData ? checkDt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+    const locale = isAr ? undefined : "en-GB";
+    const formattedDate = hasWalkData ? checkDt.toLocaleDateString(locale) : "";
+    const formattedTime = hasWalkData ? checkDt.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: !isAr ? false : undefined }) : "";
     const staffStampHtml = hasWalkData
       ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
            <strong>${escapeHtml(state.walk.inspector || "")}</strong>
@@ -1981,14 +1976,14 @@
          </div>
          ${state.walk.signatureDataUrl ? `<img src="${state.walk.signatureDataUrl}" alt="Signature" style="max-height:38px;max-width:170px;object-fit:contain;display:block;margin-top:3px;" />` : ""}`
       : "";
-    sheet.innerHTML = `
+    const html = `
       <div class="a4-header">
         <div class="a4-header-top">
           <div>
             <div class="a4-eyebrow">${escapeHtml(c.restaurant)} — ${escapeHtml(stLbl)}</div>
             <h1 class="a4-title">${isAr ? `${escapeHtml(lbl.lblChecklistWord)} ${escapeHtml(stLbl)} (${escapeHtml(shLbl)})` : `${escapeHtml(stLbl)} ${escapeHtml(shLbl)} Checklist`}</h1>
           </div>
-          <div class="a4-pill">${escapeHtml(isAr ? shLbl : c.shiftType.toUpperCase())}</div>
+          <div class="a4-pill">${escapeHtml(isAr ? shLbl : (c.shiftType || "Daily").toUpperCase())}</div>
         </div>
         <div class="a4-meta-grid">
           <div><div class="a4-meta-lbl">${escapeHtml(lbl.printDate)}</div><div class="a4-meta-line">${escapeHtml(formattedDate)}</div></div>
@@ -2028,6 +2023,19 @@
         </tr>
       </table>
     `;
+    return { html, isAr };
+  }
+
+  function renderPrintSheet() {
+    const c = state.checklist;
+    const waBtn = $("#btnSendReportWa");
+    if (waBtn) {
+      waBtn.textContent = t(getReportSendConfig(c.restaurant).labelKey);
+    }
+    const { html, isAr } = buildPrintSheetHtml();
+    const sheet = $("#printSheet");
+    sheet.setAttribute("dir", isAr ? "rtl" : "ltr");
+    sheet.innerHTML = html;
   }
 
   function buildFullReportMessage() {
@@ -2038,14 +2046,15 @@
     c.steps.forEach((s, i) => {
       const w = state.walk.items[i];
       if (w?.status === "issue") {
-        issues.push(`- #${s.num} ${s.title}: ${w.note || "Not Done"}${s.needsTemp && w.temp ? ` (${w.temp}°C)` : ""}`);
+        issues.push(`- #${s.num} ${getStepTitle(s, "en")}: ${w.note || "Not Done"}${s.needsTemp && w.temp ? ` (${w.temp}°C)` : ""}`);
       }
     });
+    const checkDt = state.walk.completedAt ? new Date(state.walk.completedAt) : new Date();
     const lines = [
       `📋 L&C Checklist Report`,
-      `${c.restaurant} — ${c.station} (${c.shiftType})`,
+      `${c.restaurant} — ${normalizeStationName(c.station)} (${c.shiftType})`,
       `Checked By: ${state.walk.inspector || c.preparedBy || "Staff"}`,
-      `Date: ${new Date().toLocaleString()}`,
+      `Date: ${checkDt.toLocaleDateString("en-GB")} ${checkDt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false })}`,
       `Result: OK ${okCount}/${total} · Issues: ${issues.length}`,
     ];
     if (issues.length) {
@@ -2121,17 +2130,16 @@
   }
 
   async function buildServerPrintHtml() {
-    renderPrintSheet();
-    const isAr = (state.checklist.sourcePresetId ? state.lang : state.checklist.outputLang) === "ar";
+    // Always generate the dispatched A4 PDF report in English (even if completed on tablet in Arabic)
+    const { html: inner } = buildPrintSheetHtml("en");
     if (!window.__cachedReportCss) {
       try {
-        window.__cachedReportCss = await (await fetch("./styles.css?v=40")).text();
+        window.__cachedReportCss = await (await fetch("./styles.css?v=41")).text();
       } catch (_) {
         window.__cachedReportCss = "";
       }
     }
-    const inner = $("#printSheet")?.innerHTML || "";
-    return `<!DOCTYPE html><html lang="${isAr ? "ar" : "en"}" dir="${isAr ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><title>${escapeHtml(state.checklist.restaurant)} — ${escapeHtml(state.checklist.station)}</title><style>${window.__cachedReportCss}\nbody{background:#fff;margin:0;}.print-sheet-wrapper{border:none;box-shadow:none;margin:0;padding:0;max-width:none;}</style></head><body><div class="print-sheet-wrapper" dir="${isAr ? "rtl" : "ltr"}">${inner}</div></body></html>`;
+    return `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8" /><title>${escapeHtml(state.checklist.restaurant)} — ${escapeHtml(normalizeStationName(state.checklist.station))}</title><style>${window.__cachedReportCss}\nbody{background:#fff;margin:0;}.print-sheet-wrapper{border:none;box-shadow:none;margin:0;padding:0;max-width:none;}</style></head><body><div class="print-sheet-wrapper" dir="ltr">${inner}</div></body></html>`;
   }
 
   async function buildStandaloneHtmlBlob() {
