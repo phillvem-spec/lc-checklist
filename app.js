@@ -73,6 +73,68 @@
     "Saigon Restaurant & Bar": "Abu Tig Marina · El Gouna",
   };
 
+  const STATION_AR = {
+    "Terrace": "التراس",
+    "Restaurant Inside": "الصالة جوه",
+    "Bar": "البار",
+    "Kitchen": "المطبخ",
+    "Cleaning": "النظافة",
+    "Housekeeping": "النظافة",
+    "Laundry": "الغسيل (اللوندري)",
+  };
+
+  const SHIFT_AR = {
+    "Opening": "الفتح",
+    "Closing": "القفل",
+    "Daily": "يومي",
+  };
+
+  const META_AR = {
+    "Abu Tig Marina · El Gouna": "أبو تيج مارينا · الجونة",
+    "New Cairo": "القاهرة الجديدة",
+  };
+
+  function stationLabelFor(st, isAr = state.lang === "ar") {
+    const norm = normalizeStationName(st);
+    return isAr ? (STATION_AR[norm] || STATION_AR[st] || norm) : norm;
+  }
+
+  function shiftLabelFor(sh, isAr = state.lang === "ar") {
+    const val = sh || "Daily";
+    return isAr ? (SHIFT_AR[val] || val) : val;
+  }
+
+  function slotLabel(slot, isAr = state.lang === "ar") {
+    return isAr ? `${stationLabelFor(slot.station, true)} · ${shiftLabelFor(slot.shift, true)}` : slot.label;
+  }
+
+  function getStepTitle(s, lang = state.lang) {
+    return lang === "ar" ? (s?.titleAr || s?.title || "") : (s?.title || "");
+  }
+
+  function getStepRule(s, lang = state.lang) {
+    return lang === "ar" ? (s?.ruleAr || s?.rule || "") : (s?.rule || "");
+  }
+
+  function hydratePresetTranslations(c) {
+    if (!c || !c.sourcePresetId || !Array.isArray(c.steps) || !state.presets.length) return;
+    const p = state.presets.find((x) => x.id === c.sourcePresetId);
+    if (!p) return;
+    const presetItems = (p.rows || []).filter((r) => r.type === "item");
+    c.steps.forEach((s, idx) => {
+      const match = presetItems.find((r) => r.num === s.num) || presetItems[idx];
+      if (!match) return;
+      if (match.titleAr && !s.titleAr) s.titleAr = match.titleAr;
+      if (!s.ruleAr && Array.isArray(match.tasks)) {
+        const ruleAr = match.tasks
+          .map((tk) => (tk.bodyAr || [tk.lead, tk.body].filter(Boolean).join(" ")).trim())
+          .filter(Boolean)
+          .join("\n");
+        if (ruleAr) s.ruleAr = ruleAr;
+      }
+    });
+  }
+
   const state = {
     lang: localStorage.getItem(STORAGE_LANG) || "en",
     activeTab: "home",
@@ -159,8 +221,9 @@
     container.innerHTML = list
       .map((name) => {
         const cnt = countChecklistsForRestaurant(name);
-        const meta = RESTAURANT_META[name] || (state.lang === "ar" ? "مطعم" : "Restaurant");
-        const countLbl = state.lang === "ar" ? `${cnt} قوائم` : `${cnt} checklists`;
+        const rawMeta = RESTAURANT_META[name];
+        const meta = state.lang === "ar" ? (META_AR[rawMeta] || "مطعم") : (rawMeta || "Restaurant");
+        const countLbl = `${cnt} ${t("lblChecklistsCount")}`;
         return `
           <button type="button" class="rest-card ${name === activeName ? "selected" : ""}" data-pick-rest="${escapeHtml(name)}">
             <div>
@@ -180,7 +243,8 @@
     renderRestaurantCardsGrid("#createRestaurantCards", state.createPickedRestaurant ? state.checklist.restaurant : "", (name) => {
       state.checklist.restaurant = name;
       state.createPickedRestaurant = true;
-      syncFormFromChecklist();
+      hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
       syncCreateStage();
       persistActive();
     });
@@ -241,6 +305,8 @@
     $$("[data-i18n-ph]").forEach((el) => {
       el.placeholder = t(el.getAttribute("data-i18n-ph"));
     });
+    hydratePresetTranslations(state.checklist);
+    hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     syncCreateStage();
     renderQueue();
@@ -284,7 +350,7 @@
     sel.innerHTML = missing
       .map(
         (s) =>
-          `<option value="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">+ ${escapeHtml(s.label)} ${escapeHtml(t("optMissingSuffix"))}</option>`
+          `<option value="${escapeHtml(s.station)}|${escapeHtml(s.shift)}">+ ${escapeHtml(slotLabel(s))} ${escapeHtml(t("optMissingSuffix"))}</option>`
       )
       .join("");
 
@@ -338,7 +404,8 @@
       if (st && sh) {
         state.checklist.station = st;
         state.checklist.shiftType = sh;
-        syncFormFromChecklist();
+        hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
         persistActive();
       }
     });
@@ -350,7 +417,8 @@
 
     $("#selShift").addEventListener("change", () => {
       state.checklist.shiftType = $("#selShift").value;
-      syncFormFromChecklist();
+      hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
       persistActive();
     });
 
@@ -709,6 +777,8 @@
     renumberSteps();
     $("#bulkListInput").value = "";
     renderBulkPreview();
+    hydratePresetTranslations(state.checklist);
+    hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     syncCreateStage();
     persistActive();
@@ -750,6 +820,8 @@
     state.queuePhotos = [];
     $("#rawInstructions").value = "";
     renderQueue();
+    hydratePresetTranslations(state.checklist);
+    hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     syncCreateStage();
     persistActive();
@@ -898,6 +970,8 @@
       state.walkStepIdx = 0;
       state.createStage = "add";
     }
+    hydratePresetTranslations(state.checklist);
+    hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     syncCreateStage();
     renderSavedDropdowns();
@@ -933,7 +1007,7 @@
             <div class="existing-item-btn" style="cursor:default;background:#fff5f5;border-color:#fecaca;">
               <span>
                 <span class="status-pill missing" style="margin-inline-end:6px;">${escapeHtml(t("badgeMissing"))}</span>
-                <strong>${escapeHtml(slot.label)}</strong>
+                <strong>${escapeHtml(slotLabel(slot))}</strong>
               </span>
               <button type="button" class="btn btn-sm btn-dark" data-create-slot-st="${escapeHtml(slot.station)}" data-create-slot-sh="${escapeHtml(slot.shift)}">${escapeHtml(t("btnCreateSlot"))}</button>
             </div>
@@ -950,7 +1024,7 @@
             <button type="button" class="existing-item-btn" data-open-saved="${escapeHtml(c.id)}">
               <span>
                 <span class="status-pill ${isReady ? "ready" : "draft"}" style="margin-inline-end:6px;">${escapeHtml(badge)}</span>
-                <strong>${escapeHtml(slot.label)}</strong> (${c.steps.length})
+                <strong>${escapeHtml(slotLabel(slot))}</strong> (${c.steps.length})
               </span>
               <span style="color:var(--accent);font-weight:800;">→</span>
             </button>
@@ -963,7 +1037,7 @@
           <div class="existing-row">
             <button type="button" class="existing-item-btn" data-open-preset="${escapeHtml(p.id)}">
               <span>
-                <strong>${escapeHtml(slot.label)}</strong> (${p.itemCount})
+                <strong>${escapeHtml(slotLabel(slot))}</strong> (${p.itemCount})
               </span>
               <span style="color:var(--accent);font-weight:800;">→</span>
             </button>
@@ -984,7 +1058,7 @@
             <button type="button" class="existing-item-btn" data-open-saved="${escapeHtml(c.id)}">
               <span>
                 <span class="status-pill ${isReady ? "ready" : "draft"}" style="margin-inline-end:6px;">${escapeHtml(badge)}</span>
-                <strong>${escapeHtml(c.station)}</strong> · ${escapeHtml(c.shiftType)} (${c.steps.length})
+                <strong>${escapeHtml(stationLabelFor(c.station))}</strong> · ${escapeHtml(shiftLabelFor(c.shiftType))} (${c.steps.length})
               </span>
               <span style="color:var(--accent);font-weight:800;">→</span>
             </button>
@@ -1006,7 +1080,8 @@
         state.walk.items = {};
         state.walk.signatureDataUrl = "";
         state.createMode = "create";
-        syncFormFromChecklist();
+        hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
         syncCreateStage();
         persistActive();
       });
@@ -1022,7 +1097,8 @@
         state.walk.signatureDataUrl = "";
         state.walkStepIdx = 0;
         state.createStage = "edit";
-        syncFormFromChecklist();
+        hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
         syncCreateStage();
         renderSavedDropdowns();
         persistActive();
@@ -1040,7 +1116,8 @@
         state.walk.signatureDataUrl = "";
         state.walkStepIdx = 0;
         state.createStage = "edit";
-        syncFormFromChecklist();
+        hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
         syncCreateStage();
         renderSavedDropdowns();
         persistActive();
@@ -1206,9 +1283,9 @@
           <button type="button" class="${cls}" data-pick-station="${escapeHtml(st.key)}" ${st.disabled ? "disabled" : ""}>
             <div class="station-card-top">
               <span class="station-card-icon">${getStationIcon(displayStation)}</span>
-              <span class="station-shift-pill ${shiftCls}">${escapeHtml(st.shift || "Daily")}</span>
+              <span class="station-shift-pill ${shiftCls}">${escapeHtml(shiftLabelFor(st.shift || "Daily"))}</span>
             </div>
-            <div class="station-card-title">${escapeHtml(displayStation)}</div>
+            <div class="station-card-title">${escapeHtml(stationLabelFor(displayStation))}</div>
             ${doneMetaHtml}
             <div class="station-card-bottom">
               <span class="station-card-count">${st.disabled ? "—" : `${st.count} ${escapeHtml(t("lblItemsShort"))}`}</span>
@@ -1290,6 +1367,7 @@
     state.walk.signatureDataUrl = "";
     state.walkStepIdx = 0;
     clearSignatureCanvas();
+    hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     persistActive();
     if (shouldRender) {
@@ -1319,6 +1397,7 @@
       });
     } catch (_) {}
 
+    hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     persistActive();
     renderSavedDropdowns();
@@ -1348,10 +1427,16 @@
         .map((tk) => [tk.lead, tk.body].filter(Boolean).join(" ").trim())
         .filter(Boolean)
         .join("\n");
+      const ruleArText = (r.tasks || [])
+        .map((tk) => (tk.bodyAr || [tk.lead, tk.body].filter(Boolean).join(" ")).trim())
+        .filter(Boolean)
+        .join("\n");
       steps.push({
         num: r.num || String(steps.length + 1).padStart(2, "0"),
         title: r.title || "Station",
+        titleAr: r.titleAr || r.title || "Station",
         rule: ruleText,
+        ruleAr: ruleArText || ruleText,
         photoUrl: r.photoUrl || "",
         needsTemp: r.logType === "TEMP",
       });
@@ -1428,8 +1513,8 @@
     if (!isRestaurantUnlocked(state.walkRestaurant)) return;
 
     const total = state.checklist.steps.length;
-    $("#walkTitleDisplay").textContent = `${state.checklist.restaurant} — ${state.checklist.station} (${state.checklist.shiftType})`;
-    $("#walkMetaDisplay").textContent = `${total} stations`;
+    $("#walkTitleDisplay").textContent = `${state.checklist.restaurant} — ${stationLabelFor(state.checklist.station)} (${shiftLabelFor(state.checklist.shiftType)})`;
+    $("#walkMetaDisplay").textContent = `${total} ${t("lblStationsCount")}`;
     $("#walkInspector").value = state.walk.inspector || "";
     $("#walkInspectorBottom").value = state.walk.inspector || "";
     restoreSignatureCanvas();
@@ -1541,11 +1626,11 @@
       progressHtml +
       `<div class="walk-focus-card ${cardCls}">
         <div class="walk-focus-eyebrow">${escapeHtml(t("correctStandard"))}</div>
-        <div class="walk-focus-title">${escapeHtml(s.num)} · ${escapeHtml(s.title)}</div>
+        <div class="walk-focus-title">${escapeHtml(s.num)} · ${escapeHtml(getStepTitle(s))}</div>
         <div class="walk-focus-photo" data-zoom="${escapeHtml(s.photoUrl)}">
-          ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : `<span style="color:#64748b;font-size:13px;">No Photo</span>`}
+          ${s.photoUrl ? `<img src="${s.photoUrl}" alt="" />` : `<span style="color:#64748b;font-size:13px;">${escapeHtml(t("lblNoPhoto"))}</span>`}
         </div>
-        ${renderRuleListHtml(s.rule, "walk-rule-list")}
+        ${renderRuleListHtml(getStepRule(s), "walk-rule-list")}
         ${tempHtml}
         ${actionButtonsHtml}
         ${drawerHtml}
@@ -1674,7 +1759,7 @@
   function renderPrintSheet() {
     const c = state.checklist;
     const includeWalk = $("#chkIncludeWalk").checked;
-    const isAr = c.outputLang === "ar";
+    const isAr = (c.sourcePresetId ? state.lang : c.outputLang) === "ar";
     const lbl = window.I18N[isAr ? "ar" : "en"];
     const waBtn = $("#btnSendReportWa");
     if (waBtn) {
@@ -1689,16 +1774,16 @@
         if (includeWalk && w.status) {
           if (w.status === "ok") {
             boxCls += " ok";
-            boxText = s.needsTemp && w.temp ? `${w.temp}°C ✓` : "OK ✓";
+            boxText = s.needsTemp && w.temp ? `${w.temp}°C ✓` : lbl.badgeOkWord;
           } else if (w.status === "issue") {
             boxCls += " issue";
-            boxText = s.needsTemp && w.temp ? `${w.temp}°C ✕` : "NOT DONE ✕";
+            boxText = s.needsTemp && w.temp ? `${w.temp}°C ✕` : lbl.badgeNotDoneWord;
           }
         }
         const issueNote =
           includeWalk && w.status === "issue"
             ? `<div class="a4-issue-box">
-                <div class="a4-issue-badge">NOT DONE ✕</div>
+                <div class="a4-issue-badge">${escapeHtml(lbl.badgeNotDoneWord)}</div>
                 ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="a4-issue-photo" alt="Issue Photo" />` : ""}
               </div>`
             : "";
@@ -1708,7 +1793,7 @@
             <td style="width:22%;">
               <div style="display:flex;align-items:flex-start;gap:5px;">
                 <span style="background:#e2e8f0;padding:1px 5px;border-radius:3px;font-weight:800;font-size:7.6px;">${escapeHtml(s.num)}</span>
-                <strong style="font-size:8.6px;line-height:1.25;">${escapeHtml(s.title)}</strong>
+                <strong style="font-size:8.6px;line-height:1.25;">${escapeHtml(getStepTitle(s, isAr ? "ar" : "en"))}</strong>
               </div>
             </td>
             <td style="width:21%;">
@@ -1717,7 +1802,7 @@
               </div>
             </td>
             <td style="width:44%;" class="a4-rules-cell">
-              ${renderRuleListHtml(s.rule, "a4-rule-list")}
+              ${renderRuleListHtml(getStepRule(s, isAr ? "ar" : "en"), "a4-rule-list")}
               ${issueNote}
             </td>
             <td style="width:13%;text-align:center;vertical-align:middle;">
@@ -1730,14 +1815,18 @@
 
     const sheet = $("#printSheet");
     sheet.setAttribute("dir", isAr ? "rtl" : "ltr");
+    const stLbl = stationLabelFor(c.station, isAr);
+    const shLbl = shiftLabelFor(c.shiftType, isAr);
+    const okCount = c.steps.filter((_, i) => state.walk.items[i]?.status === "ok").length;
+    const issCount = c.steps.filter((_, i) => state.walk.items[i]?.status === "issue").length;
     sheet.innerHTML = `
       <div class="a4-header">
         <div class="a4-header-top">
           <div>
-            <div class="a4-eyebrow">${escapeHtml(c.restaurant)} — ${escapeHtml(c.station)}</div>
-            <h1 class="a4-title">${escapeHtml(c.station)} ${escapeHtml(c.shiftType)} Checklist</h1>
+            <div class="a4-eyebrow">${escapeHtml(c.restaurant)} — ${escapeHtml(stLbl)}</div>
+            <h1 class="a4-title">${isAr ? `${escapeHtml(lbl.lblChecklistWord)} ${escapeHtml(stLbl)} (${escapeHtml(shLbl)})` : `${escapeHtml(stLbl)} ${escapeHtml(shLbl)} Checklist`}</h1>
           </div>
-          <div class="a4-pill">${escapeHtml(c.shiftType.toUpperCase())}</div>
+          <div class="a4-pill">${escapeHtml(isAr ? shLbl : c.shiftType.toUpperCase())}</div>
         </div>
         <div class="a4-meta-grid">
           <div><div class="a4-meta-lbl">${escapeHtml(lbl.printDate)}</div><div class="a4-meta-line">${includeWalk && Object.keys(state.walk.items).length ? new Date().toLocaleDateString() : ""}</div></div>
@@ -1763,7 +1852,12 @@
       <table class="a4-signoff">
         <tr><td class="lbl">${escapeHtml(lbl.printSignNotes)}</td><td colspan="3" style="height:24px;">${
           includeWalk
-            ? `OK: ${c.steps.filter((_, i) => state.walk.items[i]?.status === "ok").length} / ${c.steps.length} · ${lbl.statIssues}: ${c.steps.filter((_, i) => state.walk.items[i]?.status === "issue").length}`
+            ? escapeHtml(
+                lbl.lblSummaryLine
+                  .replace("{ok}", String(okCount))
+                  .replace("{total}", String(c.steps.length))
+                  .replace("{issues}", String(issCount))
+              )
             : ""
         }</td></tr>
         <tr>
@@ -1959,6 +2053,8 @@
       }
     } catch (_) {}
 
+    hydratePresetTranslations(state.checklist);
+    hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     syncCreateStage();
 
@@ -2026,7 +2122,8 @@
         if (!validShifts.includes(state.checklist.shiftType)) state.checklist.shiftType = validShifts[0];
       }
       state.createMode = "create";
-      syncFormFromChecklist();
+      hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
       syncCreateStage();
       persistActive();
     });

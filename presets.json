@@ -26,14 +26,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Water potted fern & remove dry leaves"
+            "body": "Water potted fern & remove dry leaves",
+            "bodyAr": "اسقي الزرعة وشيل الورق الناشف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe wood sill & sweep door corners"
+            "body": "Wipe wood sill & sweep door corners",
+            "bodyAr": "امسح العتبة الخشب واكنس أركان الباب"
           }
-        ]
+        ],
+        "titleAr": "الزرعة عند الباب والعتبة الخشب"
       },
       {
         "type": "item",
@@ -48,14 +51,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check gas cylinder level & swap if empty"
+            "body": "Check gas cylinder level & swap if empty",
+            "bodyAr": "شيك على مستوى الغاز في الأنبوبة وبدّلها لو فاضية"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe glass chimney, dust lava rocks & test igniter"
+            "body": "Wipe glass chimney, dust lava rocks & test igniter",
+            "bodyAr": "امسح الإزاز ونضّف الحجارة وجرّب الإشعال"
           }
-        ]
+        ],
+        "titleAr": "دفايات التراس — شيك على أنبوبة الغاز"
       },
       {
         "type": "item",
@@ -70,14 +76,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Dust black PRIFIX wall fan cages & blades"
+            "body": "Dust black PRIFIX wall fan cages & blades",
+            "bodyAr": "امسح شبك وريش مراوح التراس من التراب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Test fan power & oscillation across terrace"
+            "body": "Test fan power & oscillation across terrace",
+            "bodyAr": "جرّب تشغيل المراوح وتوزيع الهواء في التراس"
           }
-        ]
+        ],
+        "titleAr": "مراوح الحائط PRIFIX في التراس"
       },
       {
         "type": "item",
@@ -92,14 +101,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Open umbrellas, lock pins & keep path clear"
+            "body": "Open umbrellas, lock pins & keep path clear",
+            "bodyAr": "افتح الشمسيات وثبّتها كويس وخلي الممر فاضي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep terrace floor & curbs clean"
+            "body": "Sweep terrace floor & curbs clean",
+            "bodyAr": "اكنس أرضية التراس والرصيف كويس"
           }
-        ]
+        ],
+        "titleAr": "شمسيات التراس والممشى"
       },
       {
         "type": "item",
@@ -114,14 +126,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Turn on pergola lights & align chairs"
+            "body": "Turn on pergola lights & align chairs",
+            "bodyAr": "ولّع أنوار البرجولا ورصّ الكراسي تحت الترابيزات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Remove any trash or cleaning gear from terrace"
+            "body": "Remove any trash or cleaning gear from terrace",
+            "bodyAr": "شيل أي زبالة أو أدوات تنظيف من التراس"
           }
-        ]
+        ],
+        "titleAr": "تراس البرجولا والإضاءة الخارجية"
       },
       {
         "type": "item",
@@ -136,14 +151,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep side courtyard & wipe white heaters"
+            "body": "Sweep side courtyard & wipe white heaters",
+            "bodyAr": "اكنس أرضية الجنب وامسح الدفايات البيضا"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Set placemats, candle glasses & flower vases"
+            "body": "Set placemats, candle glasses & flower vases",
+            "bodyAr": "رصّ المفارش والشموع وفازات الورد على كل ترابيزة"
           }
-        ]
+        ],
+        "titleAr": "تراس الجنب والقرش"
       },
       {
         "type": "item",
@@ -158,14 +176,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe marble tables, check cushions & sweep pavers"
+            "body": "Wipe marble tables, check cushions & sweep pavers",
+            "bodyAr": "امسح الترابيزات الرخام وشيك على الكوشنز والأرض"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Set placemats, vase, ashtray & clean menus"
+            "body": "Set placemats, vase, ashtray & clean menus",
+            "bodyAr": "رصّ المفارش والفازة والطفاية والمنيوهات النضيفة"
           }
-        ]
+        ],
+        "titleAr": "ترابيزات المارينا — واجهة البحر"
       },
       {
         "type": "item",
@@ -180,14 +201,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Align all marina tables, chairs & umbrellas"
+            "body": "Align all marina tables, chairs & umbrellas",
+            "bodyAr": "اظبط صف الترابيزات والكراسي والشمسيات على خط واحد"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check outdoor menu, lights, music & Wi-Fi ready"
+            "body": "Check outdoor menu, lights, music & Wi-Fi ready",
+            "bodyAr": "تأكد إن المنيو، النور، المزيكا والواي فاي شغالين"
           }
-        ]
+        ],
+        "titleAr": "صف المارينا بالكامل — التشييك النهائي"
       }
     ]
   },
@@ -218,19 +242,23 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Clear menus, glasses & candles; wipe marble tables"
+            "body": "Clear menus, glasses & candles; wipe marble tables",
+            "bodyAr": "لمّ المنيوهات والكوبايات والشموع وامسح الترابيزات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Tuck chairs, sweep floor & close umbrellas"
+            "body": "Tuck chairs, sweep floor & close umbrellas",
+            "bodyAr": "دخّل الكراسي، اكنس الأرض واقفل الشمسيات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Turn OFF terrace fans, lights & patio heaters"
+            "body": "Turn OFF terrace fans, lights & patio heaters",
+            "bodyAr": "طفي مراوح التراس، الأنوار ودفايات الغاز"
           }
-        ]
+        ],
+        "titleAr": "ترويق وتقفيل تراس البرجولا والمارينا"
       },
       {
         "type": "item",
@@ -245,19 +273,23 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Bring QR menus, coasters, candles & mats inside"
+            "body": "Bring QR menus, coasters, candles & mats inside",
+            "bodyAr": "دخّل منيوهات الـ QR، الكوسترات، الشموع والمفارش جوه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Pack outdoor pillows in clear plastic bags inside"
+            "body": "Pack outdoor pillows in clear plastic bags inside",
+            "bodyAr": "حط كوشنز التراس جوه أكياس بلاستيك شفاف في الداخل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Bring standing fans indoors & coil cords neatly"
+            "body": "Bring standing fans indoors & coil cords neatly",
+            "bodyAr": "دخّل المراوح الاستاند جوه ولمّ السلك كويس"
           }
-        ]
+        ],
+        "titleAr": "تخزين الديكور والمنيوهات والكوشنز جوه"
       }
     ]
   },
@@ -288,14 +320,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Turn ON indoor AC units (20°C–22°C)"
+            "body": "Turn ON indoor AC units (20°C–22°C)",
+            "bodyAr": "شغّل التكييفات جوه على درجة 20°C–22°C"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check clean grille, no water leaks & fresh air"
+            "body": "Check clean grille, no water leaks & fresh air",
+            "bodyAr": "اتأكد مفيش تنقيط ميه والريحة نضيفة"
           }
-        ]
+        ],
+        "titleAr": "تكييفات الصالة (درجة 20°C)"
       },
       {
         "type": "item",
@@ -310,14 +345,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Turn ON pendant lights, neon sign & ceiling fans"
+            "body": "Turn ON pendant lights, neon sign & ceiling fans",
+            "bodyAr": "ولّع النجف والنيون وشغّل مراوح السقف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check ceiling beams, fan blades & lamps dust-free"
+            "body": "Check ceiling beams, fan blades & lamps dust-free",
+            "bodyAr": "تأكد إن الكمرات والريش والنجف مفيهاش تراب"
           }
-        ]
+        ],
+        "titleAr": "السقف الخشب والنجف الخوص والمراوح"
       },
       {
         "type": "item",
@@ -332,14 +370,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Water hanging plant & straighten macramé wall"
+            "body": "Water hanging plant & straighten macramé wall",
+            "bodyAr": "اسقي الزرعة بالراحة واعدل حبال المكرمية"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe white arch woodwork & wall corners clean"
+            "body": "Wipe white arch woodwork & wall corners clean",
+            "bodyAr": "امسح خشب القوس الأبيض والأركان من التراب"
           }
-        ]
+        ],
+        "titleAr": "حائط المكرمية والزرعة المتعلقة"
       },
       {
         "type": "item",
@@ -354,14 +395,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Clean entrance glass both sides, handle & PUSH plate"
+            "body": "Clean entrance glass both sides, handle & PUSH plate",
+            "bodyAr": "لمّع إزاز الباب من بره وجوه والمقبض"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check welcome stand & outdoor menu clean"
+            "body": "Check welcome stand & outdoor menu clean",
+            "bodyAr": "تأكد إن استاند الترحيب والمنيو بره نضاف"
           }
-        ]
+        ],
+        "titleAr": "باب الدخول الأزرق — الإزاز اللي فوق"
       },
       {
         "type": "item",
@@ -376,14 +420,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Spray & wipe terrace glass doors & windows clean"
+            "body": "Spray & wipe terrace glass doors & windows clean",
+            "bodyAr": "رش ملمّع إزاز وامسح بيبان وشبابيك التراس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Unlock door bolts & wipe wood threshold"
+            "body": "Unlock door bolts & wipe wood threshold",
+            "bodyAr": "افتح الترباس وامسح العتبة الخشب كويس"
           }
-        ]
+        ],
+        "titleAr": "أبواب التراس الإزاز — تلميع بالسبراي"
       },
       {
         "type": "item",
@@ -398,14 +445,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe turquoise wood door panels & brass handles"
+            "body": "Wipe turquoise wood door panels & brass handles",
+            "bodyAr": "امسح الخشب التركواز والأركان والمقابض النحاس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Use separate clean cloth (never restroom/kitchen)"
+            "body": "Use separate clean cloth (never restroom/kitchen)",
+            "bodyAr": "استخدم فوطة مخصصة (غير فوطة الحمام أو المطبخ)"
           }
-        ]
+        ],
+        "titleAr": "خشب الباب ومقابض النحاس"
       },
       {
         "type": "item",
@@ -420,14 +470,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe tables & chairs; fluff cushions evenly"
+            "body": "Wipe tables & chairs; fluff cushions evenly",
+            "bodyAr": "امسح الترابيزات والكراسي واعدل الكوشنز"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Set clean menus, round placemats & candles"
+            "body": "Set clean menus, round placemats & candles",
+            "bodyAr": "رصّ المنيوهات النضيفة والمفارش والشموع"
           }
-        ]
+        ],
+        "titleAr": "الصالة جوه — الكنب والترابيزات"
       },
       {
         "type": "group",
@@ -446,14 +499,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep & mop kids room floor until completely dry"
+            "body": "Sweep & mop kids room floor until completely dry",
+            "bodyAr": "اكنس وامسح أرضية غرفة الأطفال ونشّفها تماماً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize low furniture; store mop/bucket in back"
+            "body": "Sanitize low furniture; store mop/bucket in back",
+            "bodyAr": "عقّم الألعاب الواطية ورجّع المساحة والجردل جوه"
           }
-        ]
+        ],
+        "titleAr": "غرفة ألعاب الأطفال — مسح الأرض"
       },
       {
         "type": "item",
@@ -468,14 +524,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Arrange bears, play kitchen, train & toys neatly"
+            "body": "Arrange bears, play kitchen, train & toys neatly",
+            "bodyAr": "رتّب الدباديب والمطبخ الخشب والقطر والألعاب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Park toy car clear of doorway & check shutters"
+            "body": "Park toy car clear of doorway & check shutters",
+            "bodyAr": "اركن العربية اللعبة بعيد عن الباب واقفل الشيش كويس"
           }
-        ]
+        ],
+        "titleAr": "غرفة ألعاب الأطفال — ترتيب الألعاب"
       }
     ]
   },
@@ -506,14 +565,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Clear, wipe & stack cutlery and sugar trays inside"
+            "body": "Clear, wipe & stack cutlery and sugar trays inside",
+            "bodyAr": "لمّ واغسل صواني الشوك والسكر ودخّلها جوه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Gather linen napkins, wipe caddies & prep counter"
+            "body": "Gather linen napkins, wipe caddies & prep counter",
+            "bodyAr": "لمّ الفوط في الباسكت وامسح الباس والترابيزة الرخام"
           }
-        ]
+        ],
+        "titleAr": "تخزين صواني الشوك والسكاكين والمفارش"
       },
       {
         "type": "item",
@@ -528,14 +590,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Align banquettes & chairs; sweep & mop hall dry"
+            "body": "Align banquettes & chairs; sweep & mop hall dry",
+            "bodyAr": "اظبط الكنب والكراسي واكنس وامسح الصالة ونشّفها"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Store clean menus; switch OFF AC, fans & lights"
+            "body": "Store clean menus; switch OFF AC, fans & lights",
+            "bodyAr": "شيل المنيوهات وطفي التكييف والمراوح والأنوار"
           }
-        ]
+        ],
+        "titleAr": "ترويق الصالة والكنس والطفي"
       },
       {
         "type": "item",
@@ -550,14 +615,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Put all toys back on shelves & park ride-on car"
+            "body": "Put all toys back on shelves & park ride-on car",
+            "bodyAr": "رجّع كل الألعاب على الرفوف واركن العربية اللعبة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Close & bolt window shutters and patio doors"
+            "body": "Close & bolt window shutters and patio doors",
+            "bodyAr": "اقفل شيش الشبابيك وأبواب التراس بالترباس"
           }
-        ]
+        ],
+        "titleAr": "تقفيل غرفة الأطفال والأبواب"
       },
       {
         "type": "item",
@@ -572,14 +640,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize toilets & sinks; mop floor dry; empty bin"
+            "body": "Sanitize toilets & sinks; mop floor dry; empty bin",
+            "bodyAr": "عقّم التواليت والأحواض ونشّف الأرض وفضّي الباسكت"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Restock rolls & soap; check no leaks & lock doors"
+            "body": "Restock rolls & soap; check no leaks & lock doors",
+            "bodyAr": "زوّد ورق التواليت والصابون وتأكد مفيش تسريب"
           }
-        ]
+        ],
+        "titleAr": "تنظيف وتقفيل الحمامات"
       },
       {
         "type": "item",
@@ -594,14 +665,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe entrance door glass & brass handles clean"
+            "body": "Wipe entrance door glass & brass handles clean",
+            "bodyAr": "امسح البصمات من إزاز الباب والمقابض النحاس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep front threshold & lock all exterior doors"
+            "body": "Sweep front threshold & lock all exterior doors",
+            "bodyAr": "اكنس قدام الباب واقفل كل الأبواب الخارجية بالمفتاح"
           }
-        ]
+        ],
+        "titleAr": "إزاز المدخل والأبواب والأقفال"
       },
       {
         "type": "item",
@@ -616,14 +690,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Count cash & close cash shift in Poster POS"
+            "body": "Count cash & close cash shift in Poster POS",
+            "bodyAr": "عدّ الفلوس واقفل شيفت الكاشير على سيستم Poster"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Plug in 3 card machines, 6 tablets, phone & 4 lamps"
+            "body": "Plug in 3 card machines, 6 tablets, phone & 4 lamps",
+            "bodyAr": "وصل الـ 3 مكنات بنك، الـ 6 تابلتات، الموبايل و4 لمبات في الشاحن"
           }
-        ]
+        ],
+        "titleAr": "تقفيل شيفت الكاشير وشحن الأجهزة"
       },
       {
         "type": "item",
@@ -638,14 +715,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Rinse & store labeled mops/chemicals in utility zone"
+            "body": "Rinse & store labeled mops/chemicals in utility zone",
+            "bodyAr": "اشطف واحفظ المساحات والكيماويات بأسمائها في المخزن"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Tie trash bags & leave waste area clean"
+            "body": "Tie trash bags & leave waste area clean",
+            "bodyAr": "اربط أكياس الزبالة وخلي مكان الزبالة نضيف"
           }
-        ]
+        ],
+        "titleAr": "المخزن الخلفي والكيماويات والزبالة"
       }
     ]
   },
@@ -676,14 +756,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check Orange Wi-Fi quota & balance (01278396472)"
+            "body": "Check Orange Wi-Fi quota & balance (01278396472)",
+            "bodyAr": "شيك على الميجابايت والرصيد في تطبيق Orange (01278396472)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Test Wi-Fi signal inside, at bar & on terrace"
+            "body": "Test Wi-Fi signal inside, at bar & on terrace",
+            "bodyAr": "تأكد إن إشارة الواي فاي قوية جوه وفي البار والتراس"
           }
-        ]
+        ],
+        "titleAr": "شيك على رصيد ونت أورنج (الواي فاي)"
       },
       {
         "type": "item",
@@ -698,14 +781,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Count opening cash & open cash shift in Poster POS"
+            "body": "Count opening cash & open cash shift in Poster POS",
+            "bodyAr": "عدّ العهدة وافتح شيفت الكاش على Poster POS"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check cash drawer opens & main tablet stays plugged"
+            "body": "Check cash drawer opens & main tablet stays plugged",
+            "bodyAr": "تأكد إن درج الكاش شغال والتابلت متوصل بالشاحن"
           }
-        ]
+        ],
+        "titleAr": "فتح سيستم الكاشير وشيفت الكاش"
       },
       {
         "type": "item",
@@ -720,14 +806,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check 3 Banque Misr terminals ≥80% charged & paper"
+            "body": "Check 3 Banque Misr terminals ≥80% charged & paper",
+            "bodyAr": "اتأكد إن الـ 3 مكنات بنك شحنهم ≥80% وفيهم ورق بون"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm terminals connect to Wi-Fi cleanly"
+            "body": "Confirm terminals connect to Wi-Fi cleanly",
+            "bodyAr": "تأكد إن المكن واصل بالواي فاي وشغال تمام"
           }
-        ]
+        ],
+        "titleAr": "مكن البنك (Banque Misr) والتابلتات"
       },
       {
         "type": "item",
@@ -742,14 +831,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check all 6 waiter tablets & phone charged & clean"
+            "body": "Check all 6 waiter tablets & phone charged & clean",
+            "bodyAr": "شيك على شحن ونظافة الـ 6 تابلتات والموبايل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm Poster app works smoothly for orders"
+            "body": "Confirm Poster app works smoothly for orders",
+            "bodyAr": "تأكد إن تطبيق Poster شغال كويس للأوردرات"
           }
-        ]
+        ],
+        "titleAr": "تابلتات الويتر وتليفون الأوردرات"
       },
       {
         "type": "item",
@@ -764,14 +856,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Turn ON audio amplifier (SP1–SP5) in cabinet"
+            "body": "Turn ON audio amplifier (SP1–SP5) in cabinet",
+            "bodyAr": "شغّل جهاز الصوت الأمبلفاير (SP1–SP5) جوه الدولاب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check Wi-Fi router green lights & tidy cables"
+            "body": "Check Wi-Fi router green lights & tidy cables",
+            "bodyAr": "تأكد إن لمبات الراوتر خضرا والأسلاك مترتبة"
           }
-        ]
+        ],
+        "titleAr": "تشغيل جهاز الصوت والراوتر في الدولاب"
       },
       {
         "type": "item",
@@ -786,14 +881,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Open Spotify tablet (≥80%) & play 'Beach Chill'"
+            "body": "Open Spotify tablet (≥80%) & play 'Beach Chill'",
+            "bodyAr": "افتح تابلت Spotify (≥80%) وشغّل 'Beach Chill'"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check nice music volume inside & on terrace"
+            "body": "Check nice music volume inside & on terrace",
+            "bodyAr": "لف جوه وفي التراس اتأكد إن صوت المزيكا مظبوط"
           }
-        ]
+        ],
+        "titleAr": "تشغيل المزيكا — بلاي ليست Beach Chill"
       },
       {
         "type": "group",
@@ -812,14 +910,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check 4 brass table lamps 100% charged & working"
+            "body": "Check 4 brass table lamps 100% charged & working",
+            "bodyAr": "تأكد إن الـ 4 لمبات النحاس مشحونين 100% وشغالين"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe Red Bull fridge glass; stock & check 0°C–4°C"
+            "body": "Wipe Red Bull fridge glass; stock & check 0°C–4°C",
+            "bodyAr": "لمّع إزاز ثلاجة ريد بول ورصّها وشيك على تبريد 0°C–4°C"
           }
-        ]
+        ],
+        "titleAr": "شحن أباجورات الترابيزات وثلاجة ريد بول"
       },
       {
         "type": "item",
@@ -834,14 +935,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Line up wines, beer & sodas neatly (FIFO)"
+            "body": "Line up wines, beer & sodas neatly (FIFO)",
+            "bodyAr": "رصّ أزايز النبيذ والبيرة والكانز بوشها لقدام (FIFO)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe shelves dust-free & keep chemicals away"
+            "body": "Wipe shelves dust-free & keep chemicals away",
+            "bodyAr": "امسح الرفوف من التراب وابعد أي كيماويات عن المشروبات"
           }
-        ]
+        ],
+        "titleAr": "دولاب النبيذ والبيرة والمشروبات"
       },
       {
         "type": "item",
@@ -856,14 +960,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check expiry dates on Alpro, Lamar milk & juices"
+            "body": "Check expiry dates on Alpro, Lamar milk & juices",
+            "bodyAr": "شيك على تاريخ الصلاحية لعلب Alpro ولبن لمار والعصائر"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Restock Puvana water, paper cups, lids & carriers"
+            "body": "Restock Puvana water, paper cups, lids & carriers",
+            "bodyAr": "زوّد ميه Puvana وكوبايات التيك أواي والغطيان"
           }
-        ]
+        ],
+        "titleAr": "لبن الباريستا Alpro والميه والكوبايات"
       },
       {
         "type": "group",
@@ -882,14 +989,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Polish bar glasses, Reserved signs & candle holders"
+            "body": "Polish bar glasses, Reserved signs & candle holders",
+            "bodyAr": "لمّع الكوبايات كويس واظبط يافطة Reserved والشموع"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep labeled spray sanitizer separate from dishes"
+            "body": "Keep labeled spray sanitizer separate from dishes",
+            "bodyAr": "خلّي بخاخ المعقم بالاستيكر بعيد عن أطباق الضيوف"
           }
-        ]
+        ],
+        "titleAr": "رفوف خدمة البار والكوبايات"
       },
       {
         "type": "item",
@@ -904,14 +1014,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe glass oil & vinegar bottles clean"
+            "body": "Wipe glass oil & vinegar bottles clean",
+            "bodyAr": "امسح أزايز الزيت والخل الإزاز من أي نقط أو بصمات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Refill oil & vinegar and close corks tight"
+            "body": "Refill oil & vinegar and close corks tight",
+            "bodyAr": "زوّد الزيت والخل واقفل الغطيان الفلّين كويس"
           }
-        ]
+        ],
+        "titleAr": "تنظيف طقم الزيت والخل"
       },
       {
         "type": "item",
@@ -926,14 +1039,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Polish gold caps & glass on salt/pepper mills"
+            "body": "Polish gold caps & glass on salt/pepper mills",
+            "bodyAr": "لمّع الغطيان الدهبي والإزاز بتاع مطاحن الملح والفلفل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep mills ≥3/4 full & lined up in wooden tray"
+            "body": "Keep mills ≥3/4 full & lined up in wooden tray",
+            "bodyAr": "تأكد إنها مليانة على الأقل 3/4 ومترتبة في الصينية"
           }
-        ]
+        ],
+        "titleAr": "تنظيف طقم الملح والفلفل"
       },
       {
         "type": "item",
@@ -948,14 +1064,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Fold clean white cloth napkins with gold rings"
+            "body": "Fold clean white cloth napkins with gold rings",
+            "bodyAr": "لف الفوط القماش البيضا النضيفة وحط الحلقان الدهبي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Stack folded napkins neatly in woven basket"
+            "body": "Stack folded napkins neatly in woven basket",
+            "bodyAr": "رصّ الفوط الملفوفة بنظام جوه الباسكت الخوص"
           }
-        ]
+        ],
+        "titleAr": "لف فوط القماش بالحلقان الدهبي"
       },
       {
         "type": "item",
@@ -970,14 +1089,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe glass napkin cups clean inside & out"
+            "body": "Wipe glass napkin cups clean inside & out",
+            "bodyAr": "امسح كوبايات المناديل الإزاز من جوه وبره"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Fill cups neatly with folded paper napkins"
+            "body": "Fill cups neatly with folded paper napkins",
+            "bodyAr": "رصّ مناديل الورق الملفوفة بشكل متساوي في الكوبايات"
           }
-        ]
+        ],
+        "titleAr": "طقم كوبايات مناديل الورق"
       },
       {
         "type": "item",
@@ -992,14 +1114,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Polish gold forks, knives, spoons & tongs spotless"
+            "body": "Polish gold forks, knives, spoons & tongs spotless",
+            "bodyAr": "لمّع الشوك والسكاكين والمعالق والماسك الدهبي من بقع الميه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sort cutlery by type in trays + sugar packets"
+            "body": "Sort cutlery by type in trays + sugar packets",
+            "bodyAr": "رتّبهم حسب النوع في الصواني الرمادي مع السكر"
           }
-        ]
+        ],
+        "titleAr": "تلميع وترتيب صواني الشوك والسكاكين الدهبي"
       },
       {
         "type": "item",
@@ -1014,14 +1139,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check side plates spotless & refill wet wipes"
+            "body": "Check side plates spotless & refill wet wipes",
+            "bodyAr": "تأكد إن أطباق الجنب نضيفة ومفيهاش كسر وزوّد المناديل المبللة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check Euccoi printer ON, online & loaded with paper"
+            "body": "Check Euccoi printer ON, online & loaded with paper",
+            "bodyAr": "تأكد إن برينتر Euccoi شغال وواصل بالسيستم وفيه ورق"
           }
-        ]
+        ],
+        "titleAr": "كونتر السايدبورد وبرينتر الأوردرات والأطباق"
       }
     ]
   },
@@ -1052,14 +1180,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Turn OFF & unplug fruit dryer safely"
+            "body": "Turn OFF & unplug fruit dryer safely",
+            "bodyAr": "اقفل مفاتيح مجفف الفاكهة وافصل الفيشة بأمان"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Pack dried citrus in airtight jars & wipe machine"
+            "body": "Pack dried citrus in airtight jars & wipe machine",
+            "bodyAr": "عبّي شرايح الليمون/البرتقال في برطمانات مقفولة وامسح الجهاز"
           }
-        ]
+        ],
+        "titleAr": "ماكينة تجفيف الفاكهة — طفي وفصل"
       },
       {
         "type": "item",
@@ -1074,14 +1205,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Backflush espresso machine, purge wands & turn OFF"
+            "body": "Backflush espresso machine, purge wands & turn OFF",
+            "bodyAr": "اعمل Backflush للإسبريسو، نضّف ستيمر اللبن واطفي الكهربا"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wash & dry blenders, juicer, portafilters & drip tray"
+            "body": "Wash & dry blenders, juicer, portafilters & drip tray",
+            "bodyAr": "اغسل ونشّف الخلاطات والعصارة والبورتافلتر والصينية"
           }
-        ]
+        ],
+        "titleAr": "ماكينة الإسبريسو والمطحنة والخلاطات"
       },
       {
         "type": "item",
@@ -1096,14 +1230,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Drape blue cover over cool dry espresso & blenders"
+            "body": "Drape blue cover over cool dry espresso & blenders",
+            "bodyAr": "غطي ماكينة الإسبريسو والمطحنة والخلاطات بالمشمع الأزرق بعد ما يبردوا"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Tuck cover edges flat around stainless counter"
+            "body": "Tuck cover edges flat around stainless counter",
+            "bodyAr": "تني الحروف كويس على الكونتر عشان التراب والحشرات"
           }
-        ]
+        ],
+        "titleAr": "تغطية ركن القهوة والخلاطات"
       },
       {
         "type": "item",
@@ -1118,14 +1255,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Fit wooden shield board tightly over bar pass"
+            "body": "Fit wooden shield board tightly over bar pass",
+            "bodyAr": "ركّب اللوح الخشب بإحكام على فتحة خدمة البار"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe counter dry & clear all cloths or bottles"
+            "body": "Wipe counter dry & clear all cloths or bottles",
+            "bodyAr": "نشّف الكونتر الاستانلس وشيل أي فوط أو أزايز"
           }
-        ]
+        ],
+        "titleAr": "تغطية فتحة البار بلوح الخشب"
       },
       {
         "type": "group",
@@ -1144,14 +1284,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wash black bar mats & stack neatly to air-dry"
+            "body": "Wash black bar mats & stack neatly to air-dry",
+            "bodyAr": "اغسل مفارش البار السودا من السيروب ورصّها تنشف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Scrub bar sink, strainer & wipe counter dry"
+            "body": "Scrub bar sink, strainer & wipe counter dry",
+            "bodyAr": "ادعك حوض البار والمصفاية ونشّف الكونتر كويس"
           }
-        ]
+        ],
+        "titleAr": "حوض البار الرئيسي ومفارش المطاط"
       },
       {
         "type": "item",
@@ -1166,14 +1309,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Hang clean glasses upside down; seal coffee & tea"
+            "body": "Hang clean glasses upside down; seal coffee & tea",
+            "bodyAr": "اقلب كوبايات النبيذ والدوارق النضيفة واقفل أكياس البن والشاي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Clean backbar sink & shut Red Bull chiller tight"
+            "body": "Clean backbar sink & shut Red Bull chiller tight",
+            "bodyAr": "نضّف الحوض الخلفي واتأكد إن باب ثلاجة ريد بول مقفول كويس"
           }
-        ]
+        ],
+        "titleAr": "حوض التحضير الخلفي والكوبايات"
       },
       {
         "type": "item",
@@ -1188,14 +1334,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Restock water, beer & sodas (FIFO); wipe seals"
+            "body": "Restock water, beer & sodas (FIFO); wipe seals",
+            "bodyAr": "زوّد الميه والبيرة والكانز (FIFO) وامسح كاوتش الباب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check chiller holds 0°C–4°C & door shuts tight"
+            "body": "Check chiller holds 0°C–4°C & door shuts tight",
+            "bodyAr": "تأكد إن درجة الحرارة 0°C–4°C والباب مقفول محكم"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة المشروبات تحت الكونتر"
       },
       {
         "type": "item",
@@ -1210,14 +1359,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Clear floor drain; scrub & squeegee bar tiles dry"
+            "body": "Clear floor drain; scrub & squeegee bar tiles dry",
+            "bodyAr": "شيل البواقي من صفاية الأرض، ادعك البلاط واسحب الميه بالمساحة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Empty trash with fresh liner & check fridge doors"
+            "body": "Empty trash with fresh liner & check fridge doors",
+            "bodyAr": "فضّي باسكت البار وحط كيس نضيف وشيك على أبواب الثلاجات"
           }
-        ]
+        ],
+        "titleAr": "أرضية البار وصفاية الصرف (الجريلية)"
       },
       {
         "type": "item",
@@ -1232,14 +1384,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Turn OFF ceiling fan, bar lights & neon sign"
+            "body": "Turn OFF ceiling fan, bar lights & neon sign",
+            "bodyAr": "اطفي مروحة السقف، أنوار البار والليد ويافطة النيون"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Leave only chillers ON; check taps & tools off"
+            "body": "Leave only chillers ON; check taps & tools off",
+            "bodyAr": "سيب الثلاجات بس شغالة واتأكد مفيش حنفية مفتوحة"
           }
-        ]
+        ],
+        "titleAr": "طفي مروحة البار والأنوار والنيون"
       }
     ]
   },
@@ -1270,14 +1425,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize twin sinks, counter & check no water leaks"
+            "body": "Sanitize twin sinks, counter & check no water leaks",
+            "bodyAr": "عقّم الحوضين والرخامة وتأكد مفيش تسريب ميه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Polish mirrors & stock soap, paper towels & candle"
+            "body": "Polish mirrors & stock soap, paper towels & candle",
+            "bodyAr": "لمّع المرايات وزوّد الصابون والمناديل والشمعة"
           }
-        ]
+        ],
+        "titleAr": "رخامة وأحواض الحمام والصابون"
       },
       {
         "type": "item",
@@ -1292,14 +1450,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check all restroom & mirror lights work cleanly"
+            "body": "Check all restroom & mirror lights work cleanly",
+            "bodyAr": "تأكد إن كل أنوار الحمام وليد المرايات شغالين"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm fresh scent, clean mirrors & dry floor"
+            "body": "Confirm fresh scent, clean mirrors & dry floor",
+            "bodyAr": "تأكد إن الريحة حلوة، المرايات بتلمع والأرض ناشفة"
           }
-        ]
+        ],
+        "titleAr": "مرايات مدخل الحمام وإضاءته"
       },
       {
         "type": "item",
@@ -1314,14 +1475,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Sanitize toilet & flush plate; check lock & no leaks"
+            "body": "Sanitize toilet & flush plate; check lock & no leaks",
+            "bodyAr": "عقّم التواليت والشداد وشيك على القفل وعدم وجود تسريب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Stock toilet rolls, empty bin & update 2-hr log"
+            "body": "Stock toilet rolls, empty bin & update 2-hr log",
+            "bodyAr": "زوّد بكر المناديل، فضّي الباسكت واكتب في جدول المتابعة"
           }
-        ]
+        ],
+        "titleAr": "حمام الضيوف ١ — تعقيم وتشيك كل ساعتين"
       },
       {
         "type": "item",
@@ -1336,14 +1500,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep porcelain & tiles spotless; floor completely dry"
+            "body": "Keep porcelain & tiles spotless; floor completely dry",
+            "bodyAr": "خلّي التواليت والسيراميك بيلمعوا والأرض ناشفة تماماً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Stack 3 spare rolls, check lock & note low stock"
+            "body": "Stack 3 spare rolls, check lock & note low stock",
+            "bodyAr": "حط 3 بكر مناديل احتياطي وشيك على القفل وسجّل لو ناقص حاجة"
           }
-        ]
+        ],
+        "titleAr": "حمام الضيوف ٢ — نظافة وإمدادات"
       }
     ]
   },
@@ -1374,14 +1541,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe all outdoor wood tables clean of morning dust"
+            "body": "Wipe all outdoor wood tables clean of morning dust",
+            "bodyAr": "امسح كل الترابيزات الخشب بره من تراب الصبح"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Brush off bench cushions & straighten pillows"
+            "body": "Brush off bench cushions & straighten pillows",
+            "bodyAr": "نفض كوشنز الكنب واعدل المخدات بانتظام"
           }
-        ]
+        ],
+        "titleAr": "ترابيزات وكنب التراس بره"
       },
       {
         "type": "item",
@@ -1396,14 +1566,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe chair armrests, grey seats & metal frames"
+            "body": "Wipe chair armrests, grey seats & metal frames",
+            "bodyAr": "امسح مساند الكراسي والفرش الرمادي والحديد"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align chairs evenly with clear guest walkways"
+            "body": "Align chairs evenly with clear guest walkways",
+            "bodyAr": "رصّ الكراسي مظبوط مع ترك ممرات فاضية للضيوف"
           }
-        ]
+        ],
+        "titleAr": "كراسي التراس والممرات"
       },
       {
         "type": "item",
@@ -1418,14 +1591,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe standing patio heaters completely dust-free"
+            "body": "Wipe standing patio heaters completely dust-free",
+            "bodyAr": "امسح جسم وشبك الدفايات من أي تراب خالص"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check heater gas levels & open umbrellas as needed"
+            "body": "Check heater gas levels & open umbrellas as needed",
+            "bodyAr": "شيك على الغاز في الأنابيب وافتح الشمسيات حسب الجو"
           }
-        ]
+        ],
+        "titleAr": "دفايات الغاز بره — إزالة التراب"
       }
     ]
   },
@@ -1456,14 +1632,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe wood tables, brush banquettes & tuck chairs"
+            "body": "Wipe wood tables, brush banquettes & tuck chairs",
+            "bodyAr": "امسح الترابيزات الخشب، نفض الكنب ودخّل الكراسي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep walkway clear & close background umbrellas"
+            "body": "Keep walkway clear & close background umbrellas",
+            "bodyAr": "خلّي الممر فاضي واقفل الشمسيات اللي ورا"
           }
-        ]
+        ],
+        "titleAr": "ترويق التراس والكنب"
       },
       {
         "type": "item",
@@ -1478,14 +1657,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe front entrance outdoor tables & chairs clean"
+            "body": "Wipe front entrance outdoor tables & chairs clean",
+            "bodyAr": "امسح الترابيزات والكراسي قدام مدخل المطعم"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep & damp-mop stone tiles and entrance sill"
+            "body": "Sweep & damp-mop stone tiles and entrance sill",
+            "bodyAr": "اكنس وامسح البلاط الحجري وعتبة الباب"
           }
-        ]
+        ],
+        "titleAr": "المدخل والواجهة والتراس الأمامي"
       },
       {
         "type": "item",
@@ -1500,14 +1682,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Clear & wipe perimeter tables; align chairs"
+            "body": "Clear & wipe perimeter tables; align chairs",
+            "bodyAr": "شيل وروق الترابيزات ورصّ الكراسي بانتظام"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Close umbrellas, turn OFF gas heaters & close valves"
+            "body": "Close umbrellas, turn OFF gas heaters & close valves",
+            "bodyAr": "اقفل الشمسيات، طفي دفايات الغاز واقفل المحابس"
           }
-        ]
+        ],
+        "titleAr": "حدود التراس والدفايات والشمسيات"
       }
     ]
   },
@@ -1538,14 +1723,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wash black stone bar counter with soap & rinse"
+            "body": "Wash black stone bar counter with soap & rinse",
+            "bodyAr": "اغسل كونتر البار الحجر الأسود بالصابون واشطفه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Buff counter dry with microfiber (zero streaks)"
+            "body": "Buff counter dry with microfiber (zero streaks)",
+            "bodyAr": "لمّع الكونتر بفوطة مايكروفايبر ناشفة بدون خطوط"
           }
-        ]
+        ],
+        "titleAr": "كونتر البار — غسيل بالصابون وتلميع"
       },
       {
         "type": "item",
@@ -1560,14 +1748,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe both sides of all blue leather placemats"
+            "body": "Wipe both sides of all blue leather placemats",
+            "bodyAr": "امسح وش وضهر كل المفارش الجلد الزرقا من أي بقع"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Center placemats neatly in front of bar stools"
+            "body": "Center placemats neatly in front of bar stools",
+            "bodyAr": "رصّ كل مفرش في النص قدام كل كرسي بار"
           }
-        ]
+        ],
+        "titleAr": "المفارش الجلد الزرقا على البار"
       },
       {
         "type": "item",
@@ -1582,14 +1773,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Shake & wipe woven bamboo mats clean"
+            "body": "Shake & wipe woven bamboo mats clean",
+            "bodyAr": "نفض وامسح مفارش البامبو الخوص قبل الفرش"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Replace any frayed or stained mats before service"
+            "body": "Replace any frayed or stained mats before service",
+            "bodyAr": "بدّل أي مفرش مقطوع أو مبقع فوراً"
           }
-        ]
+        ],
+        "titleAr": "المفارش البامبو الخوص"
       },
       {
         "type": "item",
@@ -1604,14 +1798,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize all indoor wood tables thoroughly"
+            "body": "Sanitize all indoor wood tables thoroughly",
+            "bodyAr": "عقّم وامسح كل الترابيزات الخشب جوه كويس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Center candles, vases & napkin/cutlery caddies"
+            "body": "Center candles, vases & napkin/cutlery caddies",
+            "bodyAr": "حط الشموع والفازات وعلب المناديل والشوك في النص"
           }
-        ]
+        ],
+        "titleAr": "ترابيزات الصالة جوه والديكور"
       },
       {
         "type": "item",
@@ -1626,14 +1823,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe dining chairs & wooden bar stools dust-free"
+            "body": "Wipe dining chairs & wooden bar stools dust-free",
+            "bodyAr": "امسح كل الكراسي وكراسي البار الخشب من التراب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align chairs & stools evenly around tables & bar"
+            "body": "Align chairs & stools evenly around tables & bar",
+            "bodyAr": "رصّ الكراسي مظبوط حوالين الترابيزات والبار"
           }
-        ]
+        ],
+        "titleAr": "كراسي الصالة وكراسي البار"
       },
       {
         "type": "item",
@@ -1648,14 +1848,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Dust hanging pendant shades, cages & rods"
+            "body": "Dust hanging pendant shades, cages & rods",
+            "bodyAr": "نفض التراب من كشافات النجف المتعلقة والحوامل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check all bulbs work & wipe any dust off tables"
+            "body": "Check all bulbs work & wipe any dust off tables",
+            "bodyAr": "شيك إن كل اللمبات منورة وامسح أي تراب على الترابيزات"
           }
-        ]
+        ],
+        "titleAr": "النجف المتعلق والكشافات"
       },
       {
         "type": "item",
@@ -1670,14 +1873,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Brush sofa crevices, wipe benches & black marble"
+            "body": "Brush sofa crevices, wipe benches & black marble",
+            "bodyAr": "نفض زوايا الكنب وامسح الجلد والرخامة السودا"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Fluff accent pillows & check window glass clean"
+            "body": "Fluff accent pillows & check window glass clean",
+            "bodyAr": "اعدل المخدات ولمّع إزاز الشبابيك"
           }
-        ]
+        ],
+        "titleAr": "كنب الشباك والرخامة السودا"
       },
       {
         "type": "item",
@@ -1692,14 +1898,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe playhouse shelves, mesh wall & baseboards"
+            "body": "Wipe playhouse shelves, mesh wall & baseboards",
+            "bodyAr": "امسح رفوف البيت الخشب والشبك والوزر كويس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Vacuum play mat & check no sharp/loose hazards"
+            "body": "Vacuum play mat & check no sharp/loose hazards",
+            "bodyAr": "اشفط سجاد الأطفال وتأكد مفيش حاجة حادة أو مكسورة"
           }
-        ]
+        ],
+        "titleAr": "منطقة الأطفال والبيت الخشب"
       },
       {
         "type": "item",
@@ -1714,14 +1923,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Dust blue wall bike: fender, tire, spokes & lamp"
+            "body": "Dust blue wall bike: fender, tire, spokes & lamp",
+            "bodyAr": "امسح العجلة الزرقا: الرفرف، الكاوتش، السلوك والكشاف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check bike wall mount tight & grid clean"
+            "body": "Check bike wall mount tight & grid clean",
+            "bodyAr": "اتأكد إن تثبيت العجلة في الحيط جامد ونضيف"
           }
-        ]
+        ],
+        "titleAr": "منطقة الأطفال — العجلة الديكور على الحيط"
       },
       {
         "type": "item",
@@ -1736,14 +1948,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Sanitize trucks, dinosaurs, play kitchen & toys"
+            "body": "Sanitize trucks, dinosaurs, play kitchen & toys",
+            "bodyAr": "عقّم العربيات والديناصورات ومطبخ الأطفال والألعاب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Arrange all toys neatly on shelves & play mat"
+            "body": "Arrange all toys neatly on shelves & play mat",
+            "bodyAr": "رصّ كل الألعاب بنظام على الرفوف والسجادة"
           }
-        ]
+        ],
+        "titleAr": "ألعاب الأطفال — تعقيم وترتيب"
       }
     ]
   },
@@ -1774,14 +1989,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe wood tables, chairs, leather booths & pillows"
+            "body": "Wipe wood tables, chairs, leather booths & pillows",
+            "bodyAr": "امسح الترابيزات والكراسي والكنب الجلد والمخدات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align all dining chairs neatly for morning shift"
+            "body": "Align all dining chairs neatly for morning shift",
+            "bodyAr": "رصّ الكراسي مظبوط عشان شيفت الصبح"
           }
-        ]
+        ],
+        "titleAr": "ترابيزات الصالة والكراسي والكنب"
       },
       {
         "type": "item",
@@ -1796,14 +2014,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Soap-wash black granite pass counter & wipe dry"
+            "body": "Soap-wash black granite pass counter & wipe dry",
+            "bodyAr": "اغسل كونتر الجرانيت الأسود بالصابون ونشّفه كويس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Organize menu boxes, napkins & black plates above"
+            "body": "Organize menu boxes, napkins & black plates above",
+            "bodyAr": "رتّب علب المنيو والمناديل والأطباق السودا فوق"
           }
-        ]
+        ],
+        "titleAr": "كونتر البيك أب والرف اللي فوقه"
       },
       {
         "type": "item",
@@ -1818,14 +2039,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Empty, wash & sanitize gray cutlery trays"
+            "body": "Empty, wash & sanitize gray cutlery trays",
+            "bodyAr": "فضّي واغسل وعقّم صواني الشوك الرمادي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Polish silverware & restock napkins and menus"
+            "body": "Polish silverware & restock napkins and menus",
+            "bodyAr": "لمّع الشوك والسكاكين وزوّد المناديل والمنيوهات"
           }
-        ]
+        ],
+        "titleAr": "علب الشوك والسكاكين والمناديل والمنيوهات"
       },
       {
         "type": "item",
@@ -1840,14 +2064,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe salt & pepper grinders free of fingerprints"
+            "body": "Wipe salt & pepper grinders free of fingerprints",
+            "bodyAr": "امسح مطاحن الملح والفلفل بفوطة نضيفة من البصمات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Refill mills & group neatly on service counter"
+            "body": "Refill mills & group neatly on service counter",
+            "bodyAr": "املأهم ورصّهم بنظام على كونتر الخدمة"
           }
-        ]
+        ],
+        "titleAr": "مطاحن الملح والفلفل"
       },
       {
         "type": "item",
@@ -1862,14 +2089,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Refill ketchup & BBQ squeeze bottles with funnel"
+            "body": "Refill ketchup & BBQ squeeze bottles with funnel",
+            "bodyAr": "املأ أزايز الكاتشب والباربكيو باستخدام قمع نضيف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe bottle sides & necks clean before capping"
+            "body": "Wipe bottle sides & necks clean before capping",
+            "bodyAr": "امسح الأزايز من بره ومن عند الرقبة قبل الغطاء"
           }
-        ]
+        ],
+        "titleAr": "أزايز الكاتشب والباربكيو — التعبئة"
       },
       {
         "type": "item",
@@ -1884,14 +2114,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wash & sanitize all bottle nozzles & caps in sink"
+            "body": "Wash & sanitize all bottle nozzles & caps in sink",
+            "bodyAr": "فك واغسل وعقّم كل غطيان وبوز الأزايز في الحوض"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Dry nozzles well & stage bottles on bar mat"
+            "body": "Dry nozzles well & stage bottles on bar mat",
+            "bodyAr": "نشّف الغطيان كويس ورصّ الأزايز على مفرش البار"
           }
-        ]
+        ],
+        "titleAr": "أزايز الكاتشب والباربكيو — غسيل الغطيان"
       },
       {
         "type": "item",
@@ -1906,14 +2139,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Unclip black rubber curtain from tuk-tuk for wash"
+            "body": "Unclip black rubber curtain from tuk-tuk for wash",
+            "bodyAr": "فك الستارة المطاط السودا بتاعة التوكتوك للغسيل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe tuk-tuk interior, shelf, body, glass & lights"
+            "body": "Wipe tuk-tuk interior, shelf, body, glass & lights",
+            "bodyAr": "امسح التوكتوك من جوه، الرف، الصاج، الإزاز والفوانيس"
           }
-        ]
+        ],
+        "titleAr": "التوكتوك الديكور — فك الستارة"
       },
       {
         "type": "item",
@@ -1928,14 +2164,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wash rubber curtain strips with soap & warm water"
+            "body": "Wash rubber curtain strips with soap & warm water",
+            "bodyAr": "ادعك شرايح الستارة المطاط بالصابون والميه الدافية"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Rinse off soap & dry strips completely"
+            "body": "Rinse off soap & dry strips completely",
+            "bodyAr": "اشطف الصابون ونشّف الشرايح تماماً"
           }
-        ]
+        ],
+        "titleAr": "ستارة التوكتوك السودا — غسيل وتنشيف"
       },
       {
         "type": "item",
@@ -1950,14 +2189,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Re-hang clean dry black curtain strips evenly"
+            "body": "Re-hang clean dry black curtain strips evenly",
+            "bodyAr": "علّق شرايح الستارة النضيفة الناشفة مظبوط مكانها"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe carbon frame & check straight alignment"
+            "body": "Wipe carbon frame & check straight alignment",
+            "bodyAr": "امسح الفريم الكاربون واظبط استقامة الستارة"
           }
-        ]
+        ],
+        "titleAr": "ستارة التوكتوك السودا — التركيب تاني"
       },
       {
         "type": "item",
@@ -1972,14 +2214,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Sweep & mop floor dry; align bar stools neatly"
+            "body": "Sweep & mop floor dry; align bar stools neatly",
+            "bodyAr": "اكنس وامسح الأرضية ونشّفها ورصّ كراسي البار"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Settle POS, close fridges, lights OFF & lock doors"
+            "body": "Settle POS, close fridges, lights OFF & lock doors",
+            "bodyAr": "قفل POS، اقفل الثلاجات، طفي الأنوار واقفل البيبان"
           }
-        ]
+        ],
+        "titleAr": "آخر تشييك — الأرض والكراسي والقفل"
       }
     ]
   },
@@ -2010,14 +2255,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check cooler holds 2°C–5°C & restock Coca-Cola (FIFO)"
+            "body": "Check cooler holds 2°C–5°C & restock Coca-Cola (FIFO)",
+            "bodyAr": "تأكد إن الثلاجة 2°C–5°C ورصّ الكوكاكولا بنظام FIFO"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check fresh milk, juices, chilled mugs & citrus dates"
+            "body": "Check fresh milk, juices, chilled mugs & citrus dates",
+            "bodyAr": "شيك على تاريخ اللبن والعصائر والكوبايات المثلجة والليمون"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة 1 — الكوكاكولا والألبان والليمون"
       },
       {
         "type": "item",
@@ -2032,14 +2280,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Restock Red Bull, sodas, Dasani & top wine glasses"
+            "body": "Restock Red Bull, sodas, Dasani & top wine glasses",
+            "bodyAr": "زوّد ريد بول والكانز والميه وكاسات النبيذ فوق"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe shelves/door & check wine and mixer dates"
+            "body": "Wipe shelves/door & check wine and mixer dates",
+            "bodyAr": "امسح الرفوف والباب وشيك على تواريخ النبيذ والمشروبات"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة 2 — المكسرات والكاسات والتواريخ"
       },
       {
         "type": "group",
@@ -2058,14 +2309,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Stage clean rocks/highball glasses, straws & napkins"
+            "body": "Stage clean rocks/highball glasses, straws & napkins",
+            "bodyAr": "جهّز كوبايات الروكس والهاي بول بالشاليموه والمناديل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check sliced citrus tray & dried oranges buckets"
+            "body": "Check sliced citrus tray & dried oranges buckets",
+            "bodyAr": "شيك على علبة الليمون المقطع وجرادل البرتقال المجفف"
           }
-        ]
+        ],
+        "titleAr": "تحضير البار وميزان بلاس"
       },
       {
         "type": "item",
@@ -2080,14 +2334,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wash & slice fresh lemons/oranges into garnish box"
+            "body": "Wash & slice fresh lemons/oranges into garnish box",
+            "bodyAr": "اغسل وقطّع الليمون والبرتقال في علبة التزيين قبل الفتح"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sort fresh mint stems cleanly in chilled water"
+            "body": "Sort fresh mint stems cleanly in chilled water",
+            "bodyAr": "نقّي النعناع الفريش وحطه واقف في ميه ساقعة"
           }
-        ]
+        ],
+        "titleAr": "تحضير النعناع الفريش والليمون والبرتقال"
       },
       {
         "type": "item",
@@ -2102,14 +2359,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wash & dry glass jars; fill dried oranges & seal"
+            "body": "Wash & dry glass jars; fill dried oranges & seal",
+            "bodyAr": "اغسل ونشّف البرطمانات واملأها برتقال مجفف واقفلها"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Arrange speed-rail pourers, spoons & stirrers"
+            "body": "Arrange speed-rail pourers, spoons & stirrers",
+            "bodyAr": "رصّ أزايز السبيد ريل، المعالق والستيررز بنظام"
           }
-        ]
+        ],
+        "titleAr": "برطمانات العرض الإزاز والـ Speed Rail"
       },
       {
         "type": "group",
@@ -2128,14 +2388,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Heat espresso machine, flush groups & test wands"
+            "body": "Heat espresso machine, flush groups & test wands",
+            "bodyAr": "سخّن ماكينة الإسبريسو، اعمل فلاش للجروب وجرّب البخار"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Fill coffee beans, test grinder & stack clean cups"
+            "body": "Fill coffee beans, test grinder & stack clean cups",
+            "bodyAr": "املأ البن، جرّب المطحنة، نضّف التامبر واقلب الكوبايات"
           }
-        ]
+        ],
+        "titleAr": "ماكينة الإسبريسو والمطحنة والمعدات"
       },
       {
         "type": "item",
@@ -2150,14 +2413,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Soap-wash black bar top, rinse & wipe dry"
+            "body": "Soap-wash black bar top, rinse & wipe dry",
+            "bodyAr": "اغسل رخامة البار السودا بالصابون واشطف ونشّف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align bar stools; check ice, POS, lights & music"
+            "body": "Align bar stools; check ice, POS, lights & music",
+            "bodyAr": "رصّ الكراسي وشيك على الثلج والـ POS والنور والمزيكا"
           }
-        ]
+        ],
+        "titleAr": "غسيل كونتر البار بالصابون والكراسي"
       }
     ]
   },
@@ -2188,14 +2454,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Restock water, sodas & mixers (FIFO, labels front)"
+            "body": "Restock water, sodas & mixers (FIFO, labels front)",
+            "bodyAr": "زوّد الميه والكانز والمشروبات بنظام FIFO (الوش لقدام)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Spray glass cleaner on cooler doors, handles & seals"
+            "body": "Spray glass cleaner on cooler doors, handles & seals",
+            "bodyAr": "رش ملمّع إزاز على البيبان وعقّم المقابض والكاوتش"
           }
-        ]
+        ],
+        "titleAr": "ثلاجات العرض — التزويد والرش"
       },
       {
         "type": "item",
@@ -2210,14 +2479,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe cooler glass top-to-bottom streak-free"
+            "body": "Wipe cooler glass top-to-bottom streak-free",
+            "bodyAr": "امسح إزاز الثلاجات من فوق لتحت بدون أي خطوط"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check both cooler doors close & seal tightly"
+            "body": "Check both cooler doors close & seal tightly",
+            "bodyAr": "اتأكد إن بابين الثلاجات مقفولين كويس بإحكام"
           }
-        ]
+        ],
+        "titleAr": "ثلاجات العرض — التنشيف والقفل المحكم"
       },
       {
         "type": "group",
@@ -2236,14 +2508,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Run all used glassware through glasswasher"
+            "body": "Run all used glassware through glasswasher",
+            "bodyAr": "اغسل كل الكوبايات المستعملة في غسالة الكوبايات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Inspect for chips/spots & polish rims dry"
+            "body": "Inspect for chips/spots & polish rims dry",
+            "bodyAr": "افحصها في النور لو فيها كسر أو بقع ولمّع الحروف"
           }
-        ]
+        ],
+        "titleAr": "غسيل وفحص الكوبايات"
       },
       {
         "type": "item",
@@ -2258,14 +2533,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wash bar mats first, then stack tumblers inverted"
+            "body": "Wash bar mats first, then stack tumblers inverted",
+            "bodyAr": "اغسل مفارش البار الأول وبعدين اقلب الكوبايات فوقها"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wash, dry & organize shakers, jiggers, spoons & press"
+            "body": "Wash, dry & organize shakers, jiggers, spoons & press",
+            "bodyAr": "اغسل ونشّف الشيكرز والجيجرز والمصافي وعصارة الليمون"
           }
-        ]
+        ],
+        "titleAr": "مفارش البار والكوبايات والأدوات"
       },
       {
         "type": "group",
@@ -2284,14 +2562,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Backflush espresso, purge wands & clean grinder"
+            "body": "Backflush espresso, purge wands & clean grinder",
+            "bodyAr": "اعمل Backflush للإسبريسو ونضّف البخار والمطحنة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Clean blender & dehydrator; wipe syrups & chill milk"
+            "body": "Clean blender & dehydrator; wipe syrups & chill milk",
+            "bodyAr": "نضّف الخلاط والمجفف وامسح السيروب ودخّل اللبن الثلاجة"
           }
-        ]
+        ],
+        "titleAr": "معدات البار والإسبريسو والباك بار"
       },
       {
         "type": "item",
@@ -2306,14 +2587,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Remove trash bags & clear floor drain grates"
+            "body": "Remove trash bags & clear floor drain grates",
+            "bodyAr": "شيل أكياس الزبالة ونضّف شبك صفاية الأرض"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Scrub & mop entire behind-bar tile floor"
+            "body": "Scrub & mop entire behind-bar tile floor",
+            "bodyAr": "ادعك وامسح أرضية البلاط ورا البار كلها كويس"
           }
-        ]
+        ],
+        "titleAr": "دعك ومسح أرضية ورا البار"
       },
       {
         "type": "item",
@@ -2328,14 +2612,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check floor clean/dry & drains clear with no trash"
+            "body": "Check floor clean/dry & drains clear with no trash",
+            "bodyAr": "تأكد إن الأرض ناشفة والصفاية سالكة ومفيش زبالة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check coolers sealed & espresso/equipment OFF"
+            "body": "Check coolers sealed & espresso/equipment OFF",
+            "bodyAr": "تأكد إن الثلاجات مقفولة وماكينة الإسبريسو مطفية"
           }
-        ]
+        ],
+        "titleAr": "التشييك النهائي قبل الخروج"
       }
     ]
   },
@@ -2366,14 +2653,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check hood filters, grease tray & pipes oil-free"
+            "body": "Check hood filters, grease tray & pipes oil-free",
+            "bodyAr": "شيك على فلاتر الهود وصينية الدهون والمواسير نضيفة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Turn ON exhaust hoods, open gas & prep sanitizers"
+            "body": "Turn ON exhaust hoods, open gas & prep sanitizers",
+            "bodyAr": "شغّل الشفاطات، افتح الغاز وجهّز جرادل التعقيم"
           }
-        ]
+        ],
+        "titleAr": "نظافة الهود والشفاط وتشغيل الغاز"
       },
       {
         "type": "item",
@@ -2388,14 +2678,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check soup fridge temp is 0°C–4°C (5.5°C needs fix)"
+            "body": "Check soup fridge temp is 0°C–4°C (5.5°C needs fix)",
+            "bodyAr": "شيك حرارة ثلاجة الشوربة 0°C–4°C (5.5°C محتاج تظبيط)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm fan blows clear & door gasket seals tight"
+            "body": "Confirm fan blows clear & door gasket seals tight",
+            "bodyAr": "تأكد إن المروحة شغالة كويس والباب بيقفل محكم"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الشوربة — شاشة الحرارة"
       },
       {
         "type": "item",
@@ -2410,14 +2703,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check freezer setpoint (flag if near -5.1°C)"
+            "body": "Check freezer setpoint (flag if near -5.1°C)",
+            "bodyAr": "شيك على درجة الفريزر (بلّغ لو وصل -5.1°C)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm green cooling light ON & tight door seal"
+            "body": "Confirm green cooling light ON & tight door seal",
+            "bodyAr": "تأكد إن لمبة التبريد الخضرا منورة والكاوتش قافل"
           }
-        ]
+        ],
+        "titleAr": "فريزر الشوربة — شاشة الحرارة"
       },
       {
         "type": "item",
@@ -2432,14 +2728,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Log veg fridge temp at opening (report if >4°C)"
+            "body": "Log veg fridge temp at opening (report if >4°C)",
+            "bodyAr": "سجّل حرارة ثلاجة الخضار وقت الفتح (بلّغ لو فوق 4°C)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep doors closed cleanly between morning pulls"
+            "body": "Keep doors closed cleanly between morning pulls",
+            "bodyAr": "حافظ على قفل الأبواب كويس وقت استلام الصبح"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الخضار — شاشة الحرارة"
       },
       {
         "type": "item",
@@ -2454,14 +2753,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check grill fridge reads 0°C–4°C (~3.5°C target)"
+            "body": "Check grill fridge reads 0°C–4°C (~3.5°C target)",
+            "bodyAr": "تأكد إن ثلاجة الجريل 0°C–4°C (المثالي ~3.5°C)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe thermostat clean & keep power switch ON"
+            "body": "Wipe thermostat clean & keep power switch ON",
+            "bodyAr": "امسح شاشة الثرموستات وتأكد إن زرار الكهربا شغال"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الجريل — شاشة الحرارة"
       },
       {
         "type": "item",
@@ -2476,14 +2778,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check display (6.1°C too high — fix seal/cooling)"
+            "body": "Check display (6.1°C too high — fix seal/cooling)",
+            "bodyAr": "شيك على الشاشة (6.1°C عالي — شيك الكاوتش والتبريد)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Verify internal probe temp matches digital display"
+            "body": "Verify internal probe temp matches digital display",
+            "bodyAr": "قارن حرارة الترمومتر جوه بالشاشة الديجيتال"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الهوت استيشن — شاشة الحرارة"
       },
       {
         "type": "group",
@@ -2502,14 +2807,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check racks/floor clean & temp holds 0°C–4°C"
+            "body": "Check racks/floor clean & temp holds 0°C–4°C",
+            "bodyAr": "تأكد إن الرفوف والأرضية نضاف والحرارة 0°C–4°C"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Tie liners tight, snap lids & rotate sauces (FIFO)"
+            "body": "Tie liners tight, snap lids & rotate sauces (FIFO)",
+            "bodyAr": "اربط الكيس جوه الجردل، اقفل الغطا ولف بنظام FIFO"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة السالاد — جرادل الصوصات الكبيرة"
       },
       {
         "type": "item",
@@ -2524,14 +2832,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check every sauce pan/bowl wrapped & date labeled"
+            "body": "Check every sauce pan/bowl wrapped & date labeled",
+            "bodyAr": "تأكد إن كل صينية GN وبولة متغلفة باسترتش وعليها تاريخ"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check pesto, reductions & dressings fresh (no mold)"
+            "body": "Check pesto, reductions & dressings fresh (no mold)",
+            "bodyAr": "بص على البيستو والصوصات مفيهاش عفن أو فصل"
           }
-        ]
+        ],
+        "titleAr": "كل الصوصات وصواني التحضير — الاستيكرز"
       },
       {
         "type": "item",
@@ -2546,14 +2857,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check airflow clear, steady 0°C–4°C & neat shelves"
+            "body": "Check airflow clear, steady 0°C–4°C & neat shelves",
+            "bodyAr": "تأكد إن الهواء سالك والحرارة 0°C–4°C والرفوف مترتبة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check all soup tubs & wrapped pans clearly labeled"
+            "body": "Check all soup tubs & wrapped pans clearly labeled",
+            "bodyAr": "تأكد إن كل علب الشوربة والصواني عليها استيكر واضح"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الشورب والباتش"
       },
       {
         "type": "item",
@@ -2568,14 +2882,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check date stickers on sauces & meats; toss expired"
+            "body": "Check date stickers on sauces & meats; toss expired",
+            "bodyAr": "شيك على تواريخ الصوصات واللحوم وارمي أي حاجة منتهية"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check parsley & rosemary fresh with tight wrap"
+            "body": "Check parsley & rosemary fresh with tight wrap",
+            "bodyAr": "شيك على البقدونس والروزماري طازة ومغطيين كويس"
           }
-        ]
+        ],
+        "titleAr": "خط الهوت استيشن — الأعشاب والصوصات"
       },
       {
         "type": "group",
@@ -2594,14 +2911,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Keep ready GN pans above raw meat (no drip risk)"
+            "body": "Keep ready GN pans above raw meat (no drip risk)",
+            "bodyAr": "خلّي صواني الجاهز للأكل فوق اللحوم النيئة (منع التنقيط)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check prep dates on all pans & note morning refills"
+            "body": "Check prep dates on all pans & note morning refills",
+            "bodyAr": "شيك على تواريخ التحضير واكتب النواقص للصبح"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الهوت استيشن — الصواني والبروتين"
       },
       {
         "type": "item",
@@ -2616,14 +2936,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check buns, cream carton & tomato jar (no bloat/leaks)"
+            "body": "Check buns, cream carton & tomato jar (no bloat/leaks)",
+            "bodyAr": "افحص العيش، علبة الكريمة والبرطمان (مفيش انتفاخ أو تسريب)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Verify expiry dates before moving items to line"
+            "body": "Verify expiry dates before moving items to line",
+            "bodyAr": "شيك على تاريخ الصلاحية قبل الشغل"
           }
-        ]
+        ],
+        "titleAr": "الهوت استيشن — العيش والكريمة والمخزون"
       },
       {
         "type": "group",
@@ -2642,14 +2965,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check fryer fridge temp holds 0°C–4°C & tidy pans"
+            "body": "Check fryer fridge temp holds 0°C–4°C & tidy pans",
+            "bodyAr": "تأكد إن ثلاجة القلاية 0°C–4°C والصواني مترتبة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Store raw shrimp & chicken in drip-proof tagged pans"
+            "body": "Store raw shrimp & chicken in drip-proof tagged pans",
+            "bodyAr": "حط الجمبري والفراخ في صواني محكمة وعليها استيكر التاريخ"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة القلاية (الفراير) — الحرارة والبروتين"
       },
       {
         "type": "item",
@@ -2664,14 +2990,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check all date stickers; toss expired fish/marinade"
+            "body": "Check all date stickers; toss expired fish/marinade",
+            "bodyAr": "شيك على كل التواريخ وارمي أي سمك أو تتبيلة منتهية فوراً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Cling-wrap every steel pan & bowl separately"
+            "body": "Cling-wrap every steel pan & bowl separately",
+            "bodyAr": "غلف كل صينية استانلس وبولة لوحدها بالاسترتش"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة القلاية — السي فود والتتبيلات"
       },
       {
         "type": "item",
@@ -2686,14 +3015,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check Brie expiry, onion-ring tub & sauce bottle dates"
+            "body": "Check Brie expiry, onion-ring tub & sauce bottle dates",
+            "bodyAr": "شيك على تاريخ جبنة Brie، علبة حلقات البصل والصوص"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Discard soggy breaded rings or expired dairy"
+            "body": "Discard soggy breaded rings or expired dairy",
+            "bodyAr": "ارمي أي حلقات طرية أو ألبان منتهية الصلاحية"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة القلاية — حلقات البصل والجبنة البري"
       },
       {
         "type": "item",
@@ -2708,14 +3040,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Face date stickers outward on all meat & poultry"
+            "body": "Face date stickers outward on all meat & poultry",
+            "bodyAr": "خلي استيكر التاريخ باين لبره على كل أكياس اللحمة والفراخ"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep space below fan & replace any torn cling wrap"
+            "body": "Keep space below fan & replace any torn cling wrap",
+            "bodyAr": "سيب مسافة تحت المروحة وغير أي استرتش مقطوع"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة القلاية / اللحوم — الاستيكرز والقطعيات"
       },
       {
         "type": "item",
@@ -2730,14 +3065,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check calamari & steaks for freezer burn or torn bags"
+            "body": "Check calamari & steaks for freezer burn or torn bags",
+            "bodyAr": "افحص الكاليماري والستيك مفيش حرق تجميد أو كيس مقطوع"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm freezer ≤ -18°C & door seals tightly"
+            "body": "Confirm freezer ≤ -18°C & door seals tightly",
+            "bodyAr": "تأكد إن الفريزر ≤ -18°C والباب بيقفل كويس"
           }
-        ]
+        ],
+        "titleAr": "الفريزر — الكاليماري والستيك"
       },
       {
         "type": "item",
@@ -2752,14 +3090,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep gaskets & interior frost-free; GN pans on top"
+            "body": "Keep gaskets & interior frost-free; GN pans on top",
+            "bodyAr": "امسح الكاوتش وتأكد مفيش ثلج زيادة وصواني GN فوق"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check clear prep/expiry labels on all chicken trays"
+            "body": "Check clear prep/expiry labels on all chicken trays",
+            "bodyAr": "شيك على وضوح استيكرات التاريخ على كل صواني الفراخ"
           }
-        ]
+        ],
+        "titleAr": "الفريزر — صواني الفراخ وصواني GN"
       }
     ]
   },
@@ -2790,14 +3131,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease hood baffle filters & grease troughs clean"
+            "body": "Degrease hood baffle filters & grease troughs clean",
+            "bodyAr": "اغسل ونضّف فلاتر الهود ومجرى الدهون من الزيت تماماً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check fire-suppression nozzles & pipes oil-free"
+            "body": "Check fire-suppression nozzles & pipes oil-free",
+            "bodyAr": "شيك على رشاشات الحريق والمواسير مفيهاش دهون"
           }
-        ]
+        ],
+        "titleAr": "فلاتر هود الشفاط"
       },
       {
         "type": "item",
@@ -2812,14 +3156,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease inner hood canopy, ceiling & cage light"
+            "body": "Degrease inner hood canopy, ceiling & cage light",
+            "bodyAr": "نضّف ولمّع سقف الهود من جوه وجراب اللمبة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm zero grease drops over cooking line"
+            "body": "Confirm zero grease drops over cooking line",
+            "bodyAr": "تأكد مفيش أي نقط دهون فوق معدات الطبخ"
           }
-        ]
+        ],
+        "titleAr": "جسم الهود من جوه وكشاف الإضاءة"
       },
       {
         "type": "item",
@@ -2834,14 +3181,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Turn OFF gas & power on both grills; scrape & polish"
+            "body": "Turn OFF gas & power on both grills; scrape & polish",
+            "bodyAr": "اقفل محابس الغاز والكهربا، اكحت الجريل ولمّعه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease control knobs, vents & side splashes"
+            "body": "Degrease control knobs, vents & side splashes",
+            "bodyAr": "نضّف المفاتيح الحمر والسود والفتحات والجناب من الدهون"
           }
-        ]
+        ],
+        "titleAr": "الجريلّين — تنظيف عميق وفصل الغاز"
       },
       {
         "type": "item",
@@ -2856,14 +3206,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Clear & sanitize prep tables and lower shelves"
+            "body": "Clear & sanitize prep tables and lower shelves",
+            "bodyAr": "فضّي وعقّم ترابيزات التحضير والرفوف اللي تحت"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Scrub red tile floor & squeegee toward drains"
+            "body": "Scrub red tile floor & squeegee toward drains",
+            "bodyAr": "ادعك البلاط الأحمر واسحب الميه ناحية البلاعات"
           }
-        ]
+        ],
+        "titleAr": "ترابيزات التحضير وأرضية الممر الرئيسي"
       },
       {
         "type": "item",
@@ -2878,14 +3231,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease stove grates, cover fryers & wipe counters"
+            "body": "Degrease stove grates, cover fryers & wipe counters",
+            "bodyAr": "نضّف شبك البوتاجاز، غطي القلايات وامسح الكونترات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Scrub hot-station floor & squeegee dry"
+            "body": "Scrub hot-station floor & squeegee dry",
+            "bodyAr": "ادعك أرضية الهوت استيشن واسحبها ناشفة"
           }
-        ]
+        ],
+        "titleAr": "كونترات الهوت استيشن والقلايات والأرض"
       },
       {
         "type": "item",
@@ -2900,14 +3256,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Lift grates, clear debris & sanitize floor trench"
+            "body": "Lift grates, clear debris & sanitize floor trench",
+            "bodyAr": "ارفع الشبك، شيل الفضلات وعقّم مجرى الاستانلس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wash grates & place them back flush with floor"
+            "body": "Wash grates & place them back flush with floor",
+            "bodyAr": "اغسل الغطيان المخرمة ورجّعها مظبوط في الأرض"
           }
-        ]
+        ],
+        "titleAr": "مجاري صرف أرضية المطبخ (الجريليات)"
       },
       {
         "type": "item",
@@ -2922,14 +3281,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Empty grease trap baskets; scrub baffles with soap"
+            "body": "Empty grease trap baskets; scrub baffles with soap",
+            "bodyAr": "فضّي سلال الفضلات وادعك الحواجز بميه سخنة وصابون"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Flush trap clean so water drains with zero odor"
+            "body": "Flush trap clean so water drains with zero odor",
+            "bodyAr": "شطّف المصيدة عشان الصرف يجري من غير ريحة"
           }
-        ]
+        ],
+        "titleAr": "مصيدة الدهون (Grease Trap)"
       },
       {
         "type": "group",
@@ -2948,14 +3310,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe racks & interior clean; keep crates off floor"
+            "body": "Wipe racks & interior clean; keep crates off floor",
+            "bodyAr": "امسح الرفوف والجسم من جوه وارفع البرنيكات عن الأرض"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wrap all GN pans & produce bags tightly"
+            "body": "Wrap all GN pans & produce bags tightly",
+            "bodyAr": "لف كل صواني GN وأكياس الخضار بالاسترتش كويس"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الخضار — التنظيف والبرنيكات"
       },
       {
         "type": "item",
@@ -2970,14 +3335,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep ready-to-eat items above washed greens & crates"
+            "body": "Keep ready-to-eat items above washed greens & crates",
+            "bodyAr": "خلّي الجاهز للأكل فوق الخضار المغسول والبرنيكات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check legible prep & use-by labels on every pan"
+            "body": "Check legible prep & use-by labels on every pan",
+            "bodyAr": "اتأكد من وجود استيكر تاريخ واضح على كل صينية"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الخضار — الترتيب والاستيكرز"
       },
       {
         "type": "item",
@@ -2992,14 +3360,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe stainless doors, handles & rubber gaskets"
+            "body": "Wipe stainless doors, handles & rubber gaskets",
+            "bodyAr": "امسح البيبان الاستانلس والمقابض وكاوتش الثلاجة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep both compartments organized with clean floor"
+            "body": "Keep both compartments organized with clean floor",
+            "bodyAr": "رتّب الجنبين كويس واتأكد إن الأرضية جوه نضيفة"
           }
-        ]
+        ],
+        "titleAr": "الثلاجة الواقفة بابين (Toxinox)"
       },
       {
         "type": "item",
@@ -3014,14 +3385,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check expiry on Brie, butter, cream & mushrooms"
+            "body": "Check expiry on Brie, butter, cream & mushrooms",
+            "bodyAr": "شيك على صلاحية الجبنة البري، الزبدة، الكريمة والمشروم"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wrap cheddar & opened cheese tight with date tags"
+            "body": "Wrap cheddar & opened cheese tight with date tags",
+            "bodyAr": "لف الشيدر والجبن المفتوحة كويس وحط استيكر التاريخ"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الجبن والألبان — فحص التواريخ"
       },
       {
         "type": "item",
@@ -3036,14 +3410,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe stainless drawers & walls clean of food bits"
+            "body": "Wipe stainless drawers & walls clean of food bits",
+            "bodyAr": "امسح الأدراج الاستانلس والجناب من بواقي الجبنة واللحمة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wrap cheddar, meat bowl & patties with date tags"
+            "body": "Wrap cheddar, meat bowl & patties with date tags",
+            "bodyAr": "لف صينية الشيدر واللحمة والبرجر وحط استيكر التاريخ"
           }
-        ]
+        ],
+        "titleAr": "أدراج تحت الجريل — قسم 1"
       },
       {
         "type": "item",
@@ -3058,14 +3435,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep burger patties separate from cheese/fruit pans"
+            "body": "Keep burger patties separate from cheese/fruit pans",
+            "bodyAr": "افصل برجر اللحمة عن صواني الجبنة والأناناس والعنب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check prep/expiry date sticker on every pan & bowl"
+            "body": "Check prep/expiry date sticker on every pan & bowl",
+            "bodyAr": "شيك على استيكر التاريخ على كل صينية وبولة"
           }
-        ]
+        ],
+        "titleAr": "أدراج تحت الجريل — قسم 2"
       },
       {
         "type": "item",
@@ -3080,14 +3460,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe shelf/floor; keep yogurt & Kiri upright"
+            "body": "Wipe shelf/floor; keep yogurt & Kiri upright",
+            "bodyAr": "امسح الرف والأرضية وخلي الزبادي والكيري واقفين"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm tight wrap & valid dates on bowls & pans"
+            "body": "Confirm tight wrap & valid dates on bowls & pans",
+            "bodyAr": "تأكد من الغلف المحكم والتواريخ على كل البولات والصواني"
           }
-        ]
+        ],
+        "titleAr": "دولاب تحت الجريل — الصوصات والألبان"
       },
       {
         "type": "group",
@@ -3106,14 +3489,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Confirm 0°C–4°C & wipe dressing drips off racks"
+            "body": "Confirm 0°C–4°C & wipe dressing drips off racks",
+            "bodyAr": "تأكد إن الحرارة 0°C–4°C وامسح الرفوف من نقط الدريسنج"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Tie inner bucket liners, snap lids & check dates"
+            "body": "Tie inner bucket liners, snap lids & check dates",
+            "bodyAr": "اربط الكيس الداخلي واقفل الغطيان وشيك التواريخ"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة السالاد 1 — جرادل المايونيز"
       },
       {
         "type": "item",
@@ -3128,14 +3514,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Group squeeze bottles, jars, pesto & bowls neatly"
+            "body": "Group squeeze bottles, jars, pesto & bowls neatly",
+            "bodyAr": "رتّب أزايز الصوص والبرطمانات والبيستو والهالابينو"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm tight wrap & intact date tags on all pans"
+            "body": "Confirm tight wrap & intact date tags on all pans",
+            "bodyAr": "تأكد من الاسترتش المحكم والاستيكرات على كل البولات"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة السالاد 2 — الصوصات والتحضير"
       },
       {
         "type": "item",
@@ -3150,14 +3539,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Inspect middle & bottom pans clean with fresh wrap"
+            "body": "Inspect middle & bottom pans clean with fresh wrap",
+            "bodyAr": "شيك على صواني النص واللي تحت إنها نضيفة ومتغلفة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check clear prep/expiry date on every bowl & pan"
+            "body": "Check clear prep/expiry date on every bowl & pan",
+            "bodyAr": "تأكد من تاريخ واضح على كل بولة وصينية"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة السالاد 3 — التوبينج والاستيكرز"
       },
       {
         "type": "group",
@@ -3176,14 +3568,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe racks/floor; check Lamar cream & Heinz dates"
+            "body": "Wipe racks/floor; check Lamar cream & Heinz dates",
+            "bodyAr": "امسح الرفوف وشيك على تواريخ كريمة لمار وبرطمان هاينز"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep dough & buns wrapped tight on upper rack"
+            "body": "Keep dough & buns wrapped tight on upper rack",
+            "bodyAr": "خلي العيش والعجين متغلفين كويس على الرف اللي فوق"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الهوت استيشن 1 — العيش والكريمة"
       },
       {
         "type": "item",
@@ -3198,14 +3593,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Stack wrapped meat & poultry neatly (no torn film)"
+            "body": "Stack wrapped meat & poultry neatly (no torn film)",
+            "bodyAr": "رصّ صواني اللحمة والفراخ بنظام بدون استرتش مقطوع"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Face item & date labels outward on every tray"
+            "body": "Face item & date labels outward on every tray",
+            "bodyAr": "خلي استيكر الصنف والتاريخ باين لبره على كل صينية"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الهوت استيشن 2 — اللحوم والفراخ"
       },
       {
         "type": "item",
@@ -3220,14 +3618,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Keep clear box & trays on top; calamari & meat below"
+            "body": "Keep clear box & trays on top; calamari & meat below",
+            "bodyAr": "خلي العلبة الشفافة والصواني فوق والكاليماري واللحمة تحت"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check airtight wraps & door shuts with no ice"
+            "body": "Check airtight wraps & door shuts with no ice",
+            "bodyAr": "تأكد من قفل الأكياس والباب من غير ثلج زيادة"
           }
-        ]
+        ],
+        "titleAr": "فريزر الهوت استيشن 3 — الكاليماري والقطعيات"
       },
       {
         "type": "item",
@@ -3242,14 +3643,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep wrapped GN pans strictly above raw protein"
+            "body": "Keep wrapped GN pans strictly above raw protein",
+            "bodyAr": "حط صواني GN المتغلفة فوق البروتين النيئ دايماً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check date tags on shrimp & chicken portion bags"
+            "body": "Check date tags on shrimp & chicken portion bags",
+            "bodyAr": "شيك على تواريخ أكياس الجمبري والفراخ تحت"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الفراير 1 — البورشنات"
       },
       {
         "type": "item",
@@ -3264,14 +3668,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check expiry/use-by dates on all pans & meat trays"
+            "body": "Check expiry/use-by dates on all pans & meat trays",
+            "bodyAr": "شيك على تواريخ كل الصواني والبولات وصواني اللحمة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Replace loose wrap & wipe racks/walls clean"
+            "body": "Replace loose wrap & wipe racks/walls clean",
+            "bodyAr": "غيّر الاسترتش السايب وامسح الرفوف والجناب"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الفراير 2 — فحص الصلاحية"
       },
       {
         "type": "item",
@@ -3286,14 +3693,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe shelves & align soup tubs, bread & wrapped pans"
+            "body": "Wipe shelves & align soup tubs, bread & wrapped pans",
+            "bodyAr": "امسح الرفوف ورصّ علب الشوربة والعيش والصواني"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check date tags on tubs & verify 0°C–4°C cooling"
+            "body": "Check date tags on tubs & verify 0°C–4°C cooling",
+            "bodyAr": "شيك على استيكرات العلب وتأكد إن التبريد 0°C–4°C"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الشورب والتخزين"
       }
     ]
   },
@@ -3324,14 +3734,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep crumbs & dust under all terrace tables/chairs"
+            "body": "Sweep crumbs & dust under all terrace tables/chairs",
+            "bodyAr": "اكنس الفتافيت والتراب تحت كل الترابيزات والكراسي بره"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Straighten throws off floor & wipe table bases"
+            "body": "Straighten throws off floor & wipe table bases",
+            "bodyAr": "ارفع شالات الكراسي عن الأرض وامسح قواعد الترابيزات"
           }
-        ]
+        ],
+        "titleAr": "أرضية التراس — بين الترابيزات والكراسي"
       },
       {
         "type": "item",
@@ -3346,14 +3759,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check behind tree, planters & corners for zero trash"
+            "body": "Check behind tree, planters & corners for zero trash",
+            "bodyAr": "شيك ورا الشجرة والأحواض الخشب والأركان مفيش زبالة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Spot-mop any sticky drink or grease marks clean"
+            "body": "Spot-mop any sticky drink or grease marks clean",
+            "bodyAr": "امسح أي بقع عصير أو دهون فوراً بالمنظف"
           }
-        ]
+        ],
+        "titleAr": "حدود التراس والتشييك النهائي للأرض"
       },
       {
         "type": "item",
@@ -3368,14 +3784,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep tiles outside glass entrance & around heaters"
+            "body": "Sweep tiles outside glass entrance & around heaters",
+            "bodyAr": "اكنس البلاط قدام باب الدخول الإزاز وحوالين الدفايات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep brooms, dustpans & debris out of guest view"
+            "body": "Keep brooms, dustpans & debris out of guest view",
+            "bodyAr": "شيل المقاشات والجاروف بعيد عن عين الضيوف"
           }
-        ]
+        ],
+        "titleAr": "مدخل المطعم ومنطقة الدفايات"
       },
       {
         "type": "item",
@@ -3390,14 +3809,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check stainless hood baffles, canopy & pipes clean"
+            "body": "Check stainless hood baffles, canopy & pipes clean",
+            "bodyAr": "شيك على فلاتر الهود والغطا والمواسير مفيش زيت"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Report any missed grease buildup to kitchen crew"
+            "body": "Report any missed grease buildup to kitchen crew",
+            "bodyAr": "بلّغ طاقم نضافة المطبخ لو فيه أي دهون متسابه"
           }
-        ]
+        ],
+        "titleAr": "مراجعة نظافة هود المطبخ"
       },
       {
         "type": "group",
@@ -3416,14 +3838,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Clean entrance glass both sides & black frames"
+            "body": "Clean entrance glass both sides & black frames",
+            "bodyAr": "رش ولمّع إزاز باب الدخول من جوه وبره والفريم الأسود"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe fingerprints off handles & bottom edges"
+            "body": "Wipe fingerprints off handles & bottom edges",
+            "bodyAr": "امسح البصمات حوالين المقابض والأطراف اللي تحت"
           }
-        ]
+        ],
+        "titleAr": "إزاز باب الدخول الرئيسي"
       },
       {
         "type": "item",
@@ -3438,14 +3863,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Polish all interior mirrors & reflective panels"
+            "body": "Polish all interior mirrors & reflective panels",
+            "bodyAr": "لمّع كل المرايات جوه والألواح الإزاز بملمّع وفوطة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Dust mirror wood frames & ledges clean"
+            "body": "Dust mirror wood frames & ledges clean",
+            "bodyAr": "امسح الفريمات الخشب والرف اللي تحت المرايات من التراب"
           }
-        ]
+        ],
+        "titleAr": "مرايات وإزاز المطعم جوه"
       },
       {
         "type": "item",
@@ -3460,14 +3888,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep under banquettes, table bases & chair legs"
+            "body": "Sweep under banquettes, table bases & chair legs",
+            "bodyAr": "اكنس كويس تحت الكنب الجلد وقواعد الترابيزات والكراسي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Damp-mop main walkways dry & streak-free"
+            "body": "Damp-mop main walkways dry & streak-free",
+            "bodyAr": "امسح الممرات الرئيسية بممسحة مبلولة ونشّفها بدون علامات"
           }
-        ]
+        ],
+        "titleAr": "أرضية الصالة جوه — أماكن الجلوس"
       },
       {
         "type": "item",
@@ -3482,14 +3913,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Ensure lamps OFF/cool; gently wipe Edison bulbs & cords"
+            "body": "Ensure lamps OFF/cool; gently wipe Edison bulbs & cords",
+            "bodyAr": "اتأكد إن اللمبات مطفية وباردة؛ امسح الإزاز والسلك بفوطة ناشفة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Report any flickering or burned-out bulbs"
+            "body": "Report any flickering or burned-out bulbs",
+            "bodyAr": "بلّغ فوراً لو فيه أي لمبة بتتهز أو محروقة"
           }
-        ]
+        ],
+        "titleAr": "نجف الشباك — لمبات إديسون"
       },
       {
         "type": "item",
@@ -3504,14 +3938,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Dust all ceiling/bar/window pendant lamps cleanly"
+            "body": "Dust all ceiling/bar/window pendant lamps cleanly",
+            "bodyAr": "نفض التراب من كل النجف في الصالة والبار والشبابيك"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check hanging planters, ornaments & sills tidy"
+            "body": "Check hanging planters, ornaments & sills tidy",
+            "bodyAr": "تأكد إن الزرع المتعلق والديكور والشبابيك نضاف بدون خيوط"
           }
-        ]
+        ],
+        "titleAr": "باقي النجف والمعلقات في الصالة والبار"
       }
     ]
   },
@@ -3542,14 +3979,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe glass tabletops spotless (no dust or streaks)"
+            "body": "Wipe glass tabletops spotless (no dust or streaks)",
+            "bodyAr": "لمّع الترابيزات الإزاز كويس من التراب والبصمات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check QR stickers intact; brush & align cushions"
+            "body": "Check QR stickers intact; brush & align cushions",
+            "bodyAr": "تأكد إن استيكرات QR سليمة ونفض واعدل الكوشنز الرمادي"
           }
-        ]
+        ],
+        "titleAr": "قاعدة التراس اللاونج"
       },
       {
         "type": "item",
@@ -3564,14 +4004,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Set cream 'Le Garage' pillows upright, logo outward"
+            "body": "Set cream 'Le Garage' pillows upright, logo outward",
+            "bodyAr": "رصّ مخدات Le Garage البيج واقفة واللوجو لبره"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check pillows dry/clean & sweep around sofa frames"
+            "body": "Check pillows dry/clean & sweep around sofa frames",
+            "bodyAr": "شيك إن المخدات نضيفة وناشفة واكنس حوالين الكنب"
           }
-        ]
+        ],
+        "titleAr": "ترتيب الكنب ومخدات Le Garage"
       },
       {
         "type": "item",
@@ -3586,14 +4029,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize glass tabletops, wood seats & chair backs"
+            "body": "Sanitize glass tabletops, wood seats & chair backs",
+            "bodyAr": "عقّم الترابيزات الإزاز وامسح قعدة وضهر الكراسي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align chairs evenly; open umbrellas & lock pins"
+            "body": "Align chairs evenly; open umbrellas & lock pins",
+            "bodyAr": "رصّ الكراسي مظبوط؛ افتح الشمسيات وثبّت البنز"
           }
-        ]
+        ],
+        "titleAr": "ترابيزات وكراسي ممشى المارينا"
       },
       {
         "type": "item",
@@ -3608,14 +4054,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check gas tanks full/ready & wipe black housings"
+            "body": "Check gas tanks full/ready & wipe black housings",
+            "bodyAr": "تأكد إن أنابيب الغاز مليانة وامسح جسم الدفاية الأسود"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check guards & wheels stable; keep gas off till dusk"
+            "body": "Check guards & wheels stable; keep gas off till dusk",
+            "bodyAr": "شيك على الشبك والعجل واقفل الغاز لحد بالليل"
           }
-        ]
+        ],
+        "titleAr": "دفايات الغاز الخارجية"
       },
       {
         "type": "item",
@@ -3630,14 +4079,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Set 1 clean ashtray & intact QR sticker per table"
+            "body": "Set 1 clean ashtray & intact QR sticker per table",
+            "bodyAr": "حط طفاية نضيفة واستيكر QR سليم على كل ترابيزة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe glass edges & check Welcome chalkboard clean"
+            "body": "Wipe glass edges & check Welcome chalkboard clean",
+            "bodyAr": "امسح حروف الإزاز وشيك على نظافة سبورة الترحيب"
           }
-        ]
+        ],
+        "titleAr": "ترابيزات الجنب والطفايات والسبورة"
       },
       {
         "type": "item",
@@ -3652,14 +4104,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check all umbrellas & heaters sit in standard spots"
+            "body": "Check all umbrellas & heaters sit in standard spots",
+            "bodyAr": "تأكد إن كل الشمسيات والدفايات في أماكنها الصح"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Clean entry glass, wipe stools & keep aisles clear"
+            "body": "Clean entry glass, wipe stools & keep aisles clear",
+            "bodyAr": "لمّع إزاز الدخول وكراسي البار وخلي الممر فاضي"
           }
-        ]
+        ],
+        "titleAr": "التراس بالكامل والدفايات والشمسيات"
       }
     ]
   },
@@ -3690,14 +4145,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Bring all grey sofa cushions & pillows indoors"
+            "body": "Bring all grey sofa cushions & pillows indoors",
+            "bodyAr": "دخّل كل كوشنز الكنب الرمادي والمخدات جوه المطعم"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Clear & wipe bare wooden benches & coffee tables"
+            "body": "Clear & wipe bare wooden benches & coffee tables",
+            "bodyAr": "فضّي وامسح الدكك الخشب وترابيزات القهوة"
           }
-        ]
+        ],
+        "titleAr": "تخزين كوشنز التراس جوه المطعم"
       },
       {
         "type": "item",
@@ -3712,14 +4170,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Clear tables; wipe glass tops, seats & backrests"
+            "body": "Clear tables; wipe glass tops, seats & backrests",
+            "bodyAr": "فضّي الترابيزات وامسح الإزاز والكراسي والضهر"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align chairs neatly along sides and ends of tables"
+            "body": "Align chairs neatly along sides and ends of tables",
+            "bodyAr": "دخّل الكراسي بنظام على الجنبين والأطراف"
           }
-        ]
+        ],
+        "titleAr": "تنظيف ترابيزات وكراسي الممشى"
       },
       {
         "type": "item",
@@ -3734,14 +4195,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Align benches, coffee tables & chairs for closing"
+            "body": "Align benches, coffee tables & chairs for closing",
+            "bodyAr": "رصّ الدكك الخشب والترابيزات والكراسي بوضع القفل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep any trash or debris around terrace seating"
+            "body": "Sweep any trash or debris around terrace seating",
+            "bodyAr": "اكنس أي زبالة أو ورق حوالين القعدة بره"
           }
-        ]
+        ],
+        "titleAr": "ترتيب ترابيزات ودكك التراس"
       },
       {
         "type": "item",
@@ -3756,14 +4220,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Set patio umbrellas over outdoor tables & seating"
+            "body": "Set patio umbrellas over outdoor tables & seating",
+            "bodyAr": "اضبط وضع الشمسيات فوق الترابيزات والقعدة بره"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Center weighted rolling bases & lock pins"
+            "body": "Center weighted rolling bases & lock pins",
+            "bodyAr": "وسطن القواعد الثقيلة واقفل مسمار التثبيت"
           }
-        ]
+        ],
+        "titleAr": "شمسيات التراس — تغطية القعدة"
       },
       {
         "type": "item",
@@ -3778,14 +4245,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Turn OFF all patio heaters & shut gas valves tight"
+            "body": "Turn OFF all patio heaters & shut gas valves tight",
+            "bodyAr": "طفي كل دفايات التراس واقفل محبس الأنبوبة تماماً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Let heaters cool & park neatly between benches"
+            "body": "Let heaters cool & park neatly between benches",
+            "bodyAr": "سيب الدفايات تبرد واركنها بنظام بين الدكك"
           }
-        ]
+        ],
+        "titleAr": "دفايات الغاز — الطفي وقفل المحبس"
       },
       {
         "type": "item",
@@ -3800,14 +4270,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Inspect whole terrace: seating, umbrellas & heaters"
+            "body": "Inspect whole terrace: seating, umbrellas & heaters",
+            "bodyAr": "راجع التراس كله: القعدة، الشمسيات والدفايات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm cushions inside, doors locked & lights OFF"
+            "body": "Confirm cushions inside, doors locked & lights OFF",
+            "bodyAr": "تأكد إن الكوشنز جوه، الأبواب مقفولة والأنوار مطفية"
           }
-        ]
+        ],
+        "titleAr": "التشييك النهائي للتراس قبل القفل"
       }
     ]
   },
@@ -3838,14 +4311,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe tables, banquettes & mirror; sweep & mop floor"
+            "body": "Wipe tables, banquettes & mirror; sweep & mop floor",
+            "bodyAr": "امسح الترابيزات والكنب والمراية واكنس وامسح الأرض"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align stools/chairs; turn ON A/C units, fans & lights"
+            "body": "Align stools/chairs; turn ON A/C units, fans & lights",
+            "bodyAr": "رصّ الكراسي؛ شغّل التكييف والمراوح والأنوار"
           }
-        ]
+        ],
+        "titleAr": "الصالة جوه — تنظيف وترتيب"
       },
       {
         "type": "item",
@@ -3860,14 +4336,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize black stone counter & align green bar mats"
+            "body": "Sanitize black stone counter & align green bar mats",
+            "bodyAr": "عقّم الرخامة السودا واعدل مفارش البار الخضرا"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Stack clean black plates/boards above & restock coolers"
+            "body": "Stack clean black plates/boards above & restock coolers",
+            "bodyAr": "رصّ الأطباق السودا والأخشاب فوق وزوّد الثلاجات"
           }
-        ]
+        ],
+        "titleAr": "منطقة البيك أب وكونتر البار"
       },
       {
         "type": "item",
@@ -3882,14 +4361,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Stack trays & wrapped items neatly under counter"
+            "body": "Stack trays & wrapped items neatly under counter",
+            "bodyAr": "رصّ الصواني والحاجات المتغلفة بنظام على الرفوف تحت"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize ice bucket; keep spray bottles separate"
+            "body": "Sanitize ice bucket; keep spray bottles separate",
+            "bodyAr": "عقّم جردل الثلج وخلي بخاخات التنظيف بعيد"
           }
-        ]
+        ],
+        "titleAr": "التخزين تحت كونتر البار"
       },
       {
         "type": "item",
@@ -3904,14 +4386,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe wood cutlery boxes & line with fresh napkins"
+            "body": "Wipe wood cutlery boxes & line with fresh napkins",
+            "bodyAr": "امسح علب الشوك الخشب وافرشها بمناديل نضيفة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Stock cutlery, ketchup/BBQ bottles, hot sauce & shakers"
+            "body": "Stock cutlery, ketchup/BBQ bottles, hot sauce & shakers",
+            "bodyAr": "زوّد الشوك والسكاكين والكاتشب والباربكيو والهوت صوص"
           }
-        ]
+        ],
+        "titleAr": "علب الشوك الخشب وحوامل الصوص"
       },
       {
         "type": "item",
@@ -3926,14 +4411,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe cashier counter; organize menus, cash & tip box"
+            "body": "Wipe cashier counter; organize menus, cash & tip box",
+            "bodyAr": "امسح الكاشير ورتّب المنيوهات والدرج وصندوق التيبس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check 3 POS machines charged, safe locked & pass clear"
+            "body": "Check 3 POS machines charged, safe locked & pass clear",
+            "bodyAr": "تأكد إن الـ 3 مكنات بنك مشحونة، الخزنة مقفولة والممر فاضي"
           }
-        ]
+        ],
+        "titleAr": "منطقة الكاشير والـ POS والخزنة"
       }
     ]
   },
@@ -3964,14 +4452,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe wood cutlery boxes & line with fresh napkins"
+            "body": "Wipe wood cutlery boxes & line with fresh napkins",
+            "bodyAr": "امسح علب الشوك الخشب وافرش قاعها بمناديل جديدة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Restock cutlery, shakers, toothpicks & clean sauces"
+            "body": "Restock cutlery, shakers, toothpicks & clean sauces",
+            "bodyAr": "زوّد الشوك، الملاحات، خلة الأسنان وأزايز الصوص النضيفة"
           }
-        ]
+        ],
+        "titleAr": "علب الشوك الخشب وحوامل الصوص"
       },
       {
         "type": "item",
@@ -3986,14 +4477,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe pass ledge, counter front & steel pickup clean"
+            "body": "Wipe pass ledge, counter front & steel pickup clean",
+            "bodyAr": "امسح حرف الباس وواجهة الكونتر والاستانلس كويس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Stack black plates, bowls & boards; pass lights OFF"
+            "body": "Stack black plates, bowls & boards; pass lights OFF",
+            "bodyAr": "رصّ الأطباق السودا والخشب فوق واطفي أنوار الباس"
           }
-        ]
+        ],
+        "titleAr": "منطقة البيك أب / باس المطبخ والرفوف"
       },
       {
         "type": "item",
@@ -4008,14 +4502,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Stack outdoor cushions neatly at indoor tables 2 & 3"
+            "body": "Stack outdoor cushions neatly at indoor tables 2 & 3",
+            "bodyAr": "رصّ كوشنز التراس بنظام على ترابيزة وكنب 2 و 3 جوه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe indoor tables, align stools & sweep/mop floor"
+            "body": "Wipe indoor tables, align stools & sweep/mop floor",
+            "bodyAr": "امسح الترابيزات، اظبط كراسي البار واكنس وامسح الأرض"
           }
-        ]
+        ],
+        "titleAr": "الصالة جوه وتخزين الكوشنز (ترابيزة 2-3)"
       }
     ]
   },
@@ -4046,14 +4543,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check ice bin clean inside & making fresh ice"
+            "body": "Check ice bin clean inside & making fresh ice",
+            "bodyAr": "شيك على نظافة الثلاجة من جوه وإنها بتعمل ثلج جديد"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize scoop (keep outside bin) & close flap"
+            "body": "Sanitize scoop (keep outside bin) & close flap",
+            "bodyAr": "عقّم الجاروف وخليه في حامله بره الثلاجة واقفل الغطا"
           }
-        ]
+        ],
+        "titleAr": "ماكينة الثلج Brema"
       },
       {
         "type": "item",
@@ -4068,14 +4568,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check all 3 freezer drawers seal tight & stay frozen"
+            "body": "Check all 3 freezer drawers seal tight & stay frozen",
+            "bodyAr": "تأكد إن الـ 3 أدراج بيقفلوا كويس والحاجة مجمدة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check date labels on fruit purees & rotate FIFO"
+            "body": "Check date labels on fruit purees & rotate FIFO",
+            "bodyAr": "شيك على تواريخ بيوريه الفاكهة ولف بنظام FIFO"
           }
-        ]
+        ],
+        "titleAr": "فريزر البار الصغير"
       },
       {
         "type": "item",
@@ -4090,14 +4593,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm 2°C–5°C & restock top shelves (FIFO)"
+            "body": "Confirm 2°C–5°C & restock top shelves (FIFO)",
+            "bodyAr": "تأكد إن الحرارة 2°C–5°C وزوّد الرفوف اللي فوق (FIFO)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check chilled beer mugs/wine glasses & dated lemon juice"
+            "body": "Check chilled beer mugs/wine glasses & dated lemon juice",
+            "bodyAr": "شيك على كوبايات البيرة والنبيذ المثلجة وإزازة عصير الليمون"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة هاينكن (البيرة والنبيذ)"
       },
       {
         "type": "item",
@@ -4112,14 +4618,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Restock sodas, Red Bull & water neatly (FIFO)"
+            "body": "Restock sodas, Red Bull & water neatly (FIFO)",
+            "bodyAr": "زوّد الكانز وريد بول والميه بنظام FIFO"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check chilled highballs, coconut milk & juice dates"
+            "body": "Check chilled highballs, coconut milk & juice dates",
+            "bodyAr": "شيك على كوبايات الهاي بول وحليب جوز الهند وتواريخ العصائر"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة بيبسي (الكانز والعصائر)"
       },
       {
         "type": "group",
@@ -4138,14 +4647,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Prep cut limes, fresh mint & lemons in dated trays"
+            "body": "Prep cut limes, fresh mint & lemons in dated trays",
+            "bodyAr": "قطّع الليمون والنعناع الفريش في علب نظيفة عليها تاريخ"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize bar mats, metal scoop, ice pan & crusher"
+            "body": "Sanitize bar mats, metal scoop, ice pan & crusher",
+            "bodyAr": "عقّم مفارش البار، الجاروف المعدن وكسارة الثلج"
           }
-        ]
+        ],
+        "titleAr": "تحضير البار وكسارة الثلج"
       },
       {
         "type": "item",
@@ -4160,14 +4672,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe Monin syrups, sauces, bottles & check pourers"
+            "body": "Wipe Monin syrups, sauces, bottles & check pourers",
+            "bodyAr": "امسح أزايز سيروب Monin والصوصات وشيك على البورات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check bar tools, dried citrus, Wi-Fi, speaker & cups"
+            "body": "Check bar tools, dried citrus, Wi-Fi, speaker & cups",
+            "bodyAr": "شيك على أدوات البار، الليمون المجفف، الواي فاي، السماعة والكوبايات"
           }
-        ]
+        ],
+        "titleAr": "رفوف الباك بار والأزايز والمجفف"
       },
       {
         "type": "item",
@@ -4182,14 +4697,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize both sink basins, strainers & steel counter"
+            "body": "Sanitize both sink basins, strainers & steel counter",
+            "bodyAr": "عقّم الحوضين والمصافي والكونتر الاستانلس كويس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Clean brushes/sponge, fill wash soap & test water taps"
+            "body": "Clean brushes/sponge, fill wash soap & test water taps",
+            "bodyAr": "نضّف الفرش والليفة، حط صابون وجرّب الحنفيات والفلتر"
           }
-        ]
+        ],
+        "titleAr": "حوض البار المزدوج ومحطة الغسيل"
       },
       {
         "type": "item",
@@ -4204,14 +4722,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Turn ON espresso machine, flush groups & purge wands"
+            "body": "Turn ON espresso machine, flush groups & purge wands",
+            "bodyAr": "شغّل الماكينة، اعمل فلاش للجروب ونضّف أنابيب البخار"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Empty drip tray & stack clean cups/saucers inverted"
+            "body": "Empty drip tray & stack clean cups/saucers inverted",
+            "bodyAr": "فضّي صينية التنقيط واقلب الكوبايات والأطباق النضيفة"
           }
-        ]
+        ],
+        "titleAr": "ماكينة الإسبريسو Saimaza"
       }
     ]
   },
@@ -4242,14 +4763,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wash green bar mats, scrub sinks & wipe counter"
+            "body": "Wash green bar mats, scrub sinks & wipe counter",
+            "bodyAr": "اغسل مفارش البار الخضرا، ادعك الأحواض وامسح الكونتر"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wash, sanitize & invert glasses on overhead racks"
+            "body": "Wash, sanitize & invert glasses on overhead racks",
+            "bodyAr": "اغسل وعقّم واقلب الكوبايات على الرفوف اللي فوق"
           }
-        ]
+        ],
+        "titleAr": "كونتر البار والأحواض والمفارش"
       },
       {
         "type": "item",
@@ -4264,14 +4788,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe syrups & bottles; check date tags & dehydrator"
+            "body": "Wipe syrups & bottles; check date tags & dehydrator",
+            "bodyAr": "امسح السيروب والأزايز؛ شيك على التواريخ ونضّف المجفف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check water filter dry/leak-free & stow bar stool"
+            "body": "Check water filter dry/leak-free & stow bar stool",
+            "bodyAr": "تأكد إن فلتر الميه ناشف ومفيش تسريب ودخّل كرسي البار"
           }
-        ]
+        ],
+        "titleAr": "الباك بار والتواريخ والأمان"
       },
       {
         "type": "item",
@@ -4286,14 +4813,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Backflush groups, purge wands & scrub drip tray"
+            "body": "Backflush groups, purge wands & scrub drip tray",
+            "bodyAr": "اعمل Backflush ونضّف البخار وادعك صينية التنقيط"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Stack clean cups on top & turn OFF main power switch"
+            "body": "Stack clean cups on top & turn OFF main power switch",
+            "bodyAr": "رصّ الكوبايات فوق السخان واقفل مفتاح الكهربا الرئيسي"
           }
-        ]
+        ],
+        "titleAr": "ماكينة الإسبريسو Saimaza"
       },
       {
         "type": "group",
@@ -4312,14 +4842,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Restock bottles & chilled glasses (labels forward)"
+            "body": "Restock bottles & chilled glasses (labels forward)",
+            "bodyAr": "زوّد الأزايز والكوبايات المثلجة واللوجو باصص لقدام"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe shelves, gaskets & glass door; check expiry dates"
+            "body": "Wipe shelves, gaskets & glass door; check expiry dates",
+            "bodyAr": "امسح الرفوف والكاوتش والإزاز وشيك على الصلاحية"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة مشروبات هاينكن"
       },
       {
         "type": "item",
@@ -4334,14 +4867,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Refill sodas, water & juices; stage chilled glasses"
+            "body": "Refill sodas, water & juices; stage chilled glasses",
+            "bodyAr": "زوّد الكانز والميه والعصائر وجهّز الكوبايات الساقعة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Remove any expired stock; wipe racks & door glass"
+            "body": "Remove any expired stock; wipe racks & door glass",
+            "bodyAr": "شيل أي حاجة منتهية الصلاحية؛ امسح الرفوف والإزاز"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة عرض بيبسي"
       },
       {
         "type": "item",
@@ -4356,14 +4892,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check both coolers clean, full & labels facing front"
+            "body": "Check both coolers clean, full & labels facing front",
+            "bodyAr": "تأكد إن الثلاجتين نضاف ومليانين والأزايز وشها لقدام"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm cooling temp OK & both doors closed tight"
+            "body": "Confirm cooling temp OK & both doors closed tight",
+            "bodyAr": "تأكد إن التبريد مظبوط والبيبان مقفولة كويس"
           }
-        ]
+        ],
+        "titleAr": "الثلاجات — التشييك النهائي قبل الخروج"
       },
       {
         "type": "group",
@@ -4382,14 +4921,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Refill squeeze & hot sauce bottles; wipe sides clean"
+            "body": "Refill squeeze & hot sauce bottles; wipe sides clean",
+            "bodyAr": "املأ أزايز الصوص والهوت صوص وامسحها من بره"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Remove all red & clear caps/nozzles for sanitizing"
+            "body": "Remove all red & clear caps/nozzles for sanitizing",
+            "bodyAr": "فك كل الغطيان الحمر والشفافة عشان تتغسل وتتعقّم"
           }
-        ]
+        ],
+        "titleAr": "أزايز الصوص (Squeeze Bottles) — غسيل وتعبئة"
       },
       {
         "type": "item",
@@ -4404,14 +4946,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Scrub all red caps & nozzle tips clean of sauce"
+            "body": "Scrub all red caps & nozzle tips clean of sauce",
+            "bodyAr": "ادعك كل الغطيان الحمر وفتحات البوز كويس من بواقي الصوص"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Lay clean sanitized red caps on dry paper towels"
+            "body": "Lay clean sanitized red caps on dry paper towels",
+            "bodyAr": "رصّ الغطيان المعقمة على مناديل ورق ناشفة"
           }
-        ]
+        ],
+        "titleAr": "غطيان الأزايز الحمر — تنظيف عميق"
       },
       {
         "type": "item",
@@ -4426,14 +4971,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Arrange clean red & clear nozzles on dry paper towels"
+            "body": "Arrange clean red & clear nozzles on dry paper towels",
+            "bodyAr": "رصّ كل الغطيان الحمر والشفافة على ورق تنشيف نضيف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Make sure zero water drops remain inside tips"
+            "body": "Make sure zero water drops remain inside tips",
+            "bodyAr": "تأكد مفيش أي نقطة ميه باقية جوه الغطيان"
           }
-        ]
+        ],
+        "titleAr": "الغطيان الشفافة والحمر — التنشيف"
       }
     ]
   },
@@ -4464,14 +5012,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check chicken trays sealed tight with no tears"
+            "body": "Check chicken trays sealed tight with no tears",
+            "bodyAr": "تأكد إن أطباق الفراخ متغلفة كويس ومش مقطوعة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check white date tags (FIFO) & zero heavy frost"
+            "body": "Check white date tags (FIFO) & zero heavy frost",
+            "bodyAr": "شيك على الاستيكرز البيضا (FIFO) ومفيش ثلج زيادة"
           }
-        ]
+        ],
+        "titleAr": "فريزر الفراخ الواقف"
       },
       {
         "type": "item",
@@ -4486,14 +5037,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check shrimp drawer & shelves clean; zero frost"
+            "body": "Check shrimp drawer & shelves clean; zero frost",
+            "bodyAr": "شيك على درج الجمبري والرفوف نضاف ومفيش ثلج زيادة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep cling-wrapped fish trays sealed & labeled front"
+            "body": "Keep cling-wrapped fish trays sealed & labeled front",
+            "bodyAr": "خلي أطباق السمك متغلفة كويس والتاريخ باين لقدام"
           }
-        ]
+        ],
+        "titleAr": "فريزر السي فود والأطباق المتقسمة"
       },
       {
         "type": "item",
@@ -4508,14 +5062,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Stack orange-tied bun bags airtight on top shelf"
+            "body": "Stack orange-tied bun bags airtight on top shelf",
+            "bodyAr": "رصّ أكياس العيش المربوطة بأورانج مقفولة على الرف فوق"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check tags on buns & Domty mozzarella; door tight"
+            "body": "Check tags on buns & Domty mozzarella; door tight",
+            "bodyAr": "شيك على تواريخ العيش وموزاريلا Domty واقفل الباب كويس"
           }
-        ]
+        ],
+        "titleAr": "فريزر العيش والموزاريلا"
       },
       {
         "type": "item",
@@ -4530,14 +5087,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Rotate older burger patties to top of red crate (FIFO)"
+            "body": "Rotate older burger patties to top of red crate (FIFO)",
+            "bodyAr": "طلّع البرجر الأقدم فوق في القفص الأحمر (FIFO)"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check white date tags on steak trays & seal lid tight"
+            "body": "Check white date tags on steak trays & seal lid tight",
+            "bodyAr": "شيك على استيكرز الستيك واقفل غطا الديب فريزر كويس"
           }
-        ]
+        ],
+        "titleAr": "ديب فريزر — البرجر والستيك"
       },
       {
         "type": "item",
@@ -4552,14 +5112,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check freezer ≤ -18°C, clean walls & intact packs"
+            "body": "Check freezer ≤ -18°C, clean walls & intact packs",
+            "bodyAr": "تأكد إن الفريزر ≤ -18°C والحيطان نضيفة والأكياس سليمة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check white date tags on wrapped trays (FIFO)"
+            "body": "Check white date tags on wrapped trays (FIFO)",
+            "bodyAr": "شيك على الاستيكرز البيضا على الأطباق المتغلفة (FIFO)"
           }
-        ]
+        ],
+        "titleAr": "ديب فريزر — الفراخ الكاملة Confidence"
       },
       {
         "type": "item",
@@ -4574,14 +5137,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Separate Cyril packs, yellow trays & bulk poultry"
+            "body": "Separate Cyril packs, yellow trays & bulk poultry",
+            "bodyAr": "افصل أكياس Cyril عن الأطباق الصفرا والفراخ السايبة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check legible prep/expiry date tags on all trays"
+            "body": "Check legible prep/expiry date tags on all trays",
+            "bodyAr": "تأكد إن كل الأطباق عليها استيكر تحضير وصلاحية واضح"
           }
-        ]
+        ],
+        "titleAr": "ديب فريزر — Cyril وقطعيات الفراخ"
       },
       {
         "type": "item",
@@ -4596,14 +5162,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Keep fry & wedge bags separated & stacked flat"
+            "body": "Keep fry & wedge bags separated & stacked flat",
+            "bodyAr": "افصل أكياس البطاطس عن الودجز ورصّهم مفرودين"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Count 2500g bags for shift & rotate older stock up"
+            "body": "Count 2500g bags for shift & rotate older stock up",
+            "bodyAr": "عدّ الأكياس 2500 جم للشيفت وطلّع القديم فوق"
           }
-        ]
+        ],
+        "titleAr": "ديب فريزر البطاطس والودجز"
       },
       {
         "type": "group",
@@ -4622,14 +5191,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check expiry on cream, Brie, Domty & cheddar; wipe racks"
+            "body": "Check expiry on cream, Brie, Domty & cheddar; wipe racks",
+            "bodyAr": "شيك صلاحية الكريمة، البري، Domty والشيدر وامسح الرفوف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep raw patty crates strictly below cheese & dairy"
+            "body": "Keep raw patty crates strictly below cheese & dairy",
+            "bodyAr": "خلي أقفاص البرجر النيئ تحت الجبن والألبان دايماً"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الجبن والبرجر الواقفة"
       },
       {
         "type": "item",
@@ -4644,14 +5216,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Check wrap & date tags on desserts, yogurt & Kiri"
+            "body": "Check wrap & date tags on desserts, yogurt & Kiri",
+            "bodyAr": "شيك على الاسترتش وتاريخ الحلو والزبادي والكيري"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check apples, greens, peppers & tomatoes fresh"
+            "body": "Check apples, greens, peppers & tomatoes fresh",
+            "bodyAr": "افحص التفاح، الجرجير، الفلفل والطماطم طازة"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الحلو والألبان والخضار"
       },
       {
         "type": "item",
@@ -4666,14 +5241,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep 6 GN pans clean, tightly wrapped & date tagged"
+            "body": "Keep 6 GN pans clean, tightly wrapped & date tagged",
+            "bodyAr": "خلّي الـ 6 صواني GN نضاف ومتغلفين وعليهم استيكر التاريخ"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Place perforated pans strictly above solid pans"
+            "body": "Place perforated pans strictly above solid pans",
+            "bodyAr": "حط الصواني المخرمة فوق الصواني المقفولة دايماً"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة السالاد — صواني التحضير GN"
       },
       {
         "type": "item",
@@ -4688,14 +5266,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep salad fridge clean & GN pans neat on shelf"
+            "body": "Keep salad fridge clean & GN pans neat on shelf",
+            "bodyAr": "خلي الثلاجة نضيفة وصواني GN مترتبة على الرف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check tight cling film & valid dates on sliced veg"
+            "body": "Check tight cling film & valid dates on sliced veg",
+            "bodyAr": "شيك على الاسترتش المحكم وتاريخ الخضار المتقطع"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة السالاد — الخضار المتقطع GN"
       },
       {
         "type": "item",
@@ -4710,14 +5291,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe salad top, hinges, louvers & floor clean"
+            "body": "Wipe salad top, hinges, louvers & floor clean",
+            "bodyAr": "امسح السطح والمفصلات والشبك والأرضية حوالين الثلاجة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check thermostat reads 0°C–4°C (report if above)"
+            "body": "Check thermostat reads 0°C–4°C (report if above)",
+            "bodyAr": "تأكد إن الشاشة بتقرا 0°C–4°C (بلّغ فوراً لو أعلى)"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة السالاد — الخارج والحرارة"
       },
       {
         "type": "item",
@@ -4732,14 +5316,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Stack GN pans & steel bowls neatly on clean racks"
+            "body": "Stack GN pans & steel bowls neatly on clean racks",
+            "bodyAr": "رصّ صواني GN والبولات الاستانلس بنظام على الرفوف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check tight cling wrap & valid prep date on every pan"
+            "body": "Check tight cling wrap & valid prep date on every pan",
+            "bodyAr": "شيك على الاسترتش المحكم وتاريخ التحضير على كل صينية"
           }
-        ]
+        ],
+        "titleAr": "البارد والسالاد — الصوصات والبولات"
       },
       {
         "type": "group",
@@ -4758,14 +5345,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep top roast/bread on solid tray above open sauces"
+            "body": "Keep top roast/bread on solid tray above open sauces",
+            "bodyAr": "خلي الروستو والعيش فوق صينية مقفولة فوق الصوصات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check wrap & date tags on sauces, bowl & fresh herbs"
+            "body": "Check wrap & date tags on sauces, bowl & fresh herbs",
+            "bodyAr": "شيك على الاسترتش وتاريخ الصوصات والبولة والأعشاب"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الهوت استيشن — الصوصات والأعشاب"
       },
       {
         "type": "item",
@@ -4780,14 +5370,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Keep perforated shelf, walls & tubs spotless"
+            "body": "Keep perforated shelf, walls & tubs spotless",
+            "bodyAr": "خلي الرف المخرم والحيطان والعلب نضاف تماماً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check tight wrap & date tags on meat tray & bowls"
+            "body": "Check tight wrap & date tags on meat tray & bowls",
+            "bodyAr": "شيك على الاسترتش وتاريخ صينية اللحمة والبولات"
           }
-        ]
+        ],
+        "titleAr": "ثلاجة الهوت استيشن تحت الكونتر"
       },
       {
         "type": "item",
@@ -4802,14 +5395,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe perforated shelf, walls & Mayo buckets clean"
+            "body": "Wipe perforated shelf, walls & Mayo buckets clean",
+            "bodyAr": "امسح الرف المخرم والحيطان وجرادل المايونيز كويس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check wrap & valid date tags on bowls & squeeze bottle"
+            "body": "Check wrap & valid date tags on bowls & squeeze bottle",
+            "bodyAr": "شيك على الاسترتش وتاريخ البولات وأزايز الصوص"
           }
-        ]
+        ],
+        "titleAr": "الثلاجة تحت الجريل"
       }
     ]
   },
@@ -4840,14 +5436,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease grates, burners, knobs & stainless cooker"
+            "body": "Degrease grates, burners, knobs & stainless cooker",
+            "bodyAr": "نضّف الشبك والشعلات والمفاتيح والاستانلس من الدهون"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Replace burner foil & turn all gas valves OFF"
+            "body": "Replace burner foil & turn all gas valves OFF",
+            "bodyAr": "غيّر فويل الشعلات واقفل كل محابس الغاز تماماً"
           }
-        ]
+        ],
+        "titleAr": "البوتاجاز والقلاية اللي جنبه"
       },
       {
         "type": "item",
@@ -4862,14 +5461,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Scrape small grill plate, vents & drip tray spotless"
+            "body": "Scrape small grill plate, vents & drip tray spotless",
+            "bodyAr": "اكحت بلاطة الجريل والفتحات ومجرى الزيت كويس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe surrounding tiles, sockets & knobs dry"
+            "body": "Wipe surrounding tiles, sockets & knobs dry",
+            "bodyAr": "امسح السيراميك والفيش والمفاتيح اللي حواليه ناشفة"
           }
-        ]
+        ],
+        "titleAr": "الجريل الصغير والقلاية المزدوجة"
       },
       {
         "type": "item",
@@ -4884,14 +5486,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease fryer bodies, lids, baskets & knobs"
+            "body": "Degrease fryer bodies, lids, baskets & knobs",
+            "bodyAr": "نضّف جسم القلايات والغطيان والسلال والمفاتيح من الدهون"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Turn fryers OFF, check/filter oil & wipe side ledge"
+            "body": "Turn fryers OFF, check/filter oil & wipe side ledge",
+            "bodyAr": "اطفي القلايات، شيك/فلتر الزيت وامسح الجنب"
           }
-        ]
+        ],
+        "titleAr": "مجموعة القلايات (4 سلال)"
       },
       {
         "type": "item",
@@ -4906,14 +5511,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Turn grill OFF, scrape spotless, empty trap & cover"
+            "body": "Turn grill OFF, scrape spotless, empty trap & cover",
+            "bodyAr": "اطفي الجريل، اكحته نضيف، فضّي مصيدة الدهون وغطيه"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease rear vents, wall tiles, shelf & knobs"
+            "body": "Degrease rear vents, wall tiles, shelf & knobs",
+            "bodyAr": "نضّف الفتحات والسيراميك والرف اللي فوق والمفاتيح"
           }
-        ]
+        ],
+        "titleAr": "الجريل الرئيسي (Plancha)"
       },
       {
         "type": "item",
@@ -4928,14 +5536,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Degrease oven interior walls, floor, rails & glass"
+            "body": "Degrease oven interior walls, floor, rails & glass",
+            "bodyAr": "نضّف حيطان الفرن من جوه والأرضية والسكك والإزاز من الدهون"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Turn power OFF & rinse away all soap residue"
+            "body": "Turn power OFF & rinse away all soap residue",
+            "bodyAr": "افصل الكهربا واشطف أي بواقي صابون من جوه"
           }
-        ]
+        ],
+        "titleAr": "الفرن الكبير — من جوه والرفوف"
       },
       {
         "type": "item",
@@ -4950,14 +5561,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Check all hood filters degreased, dry & seated tight"
+            "body": "Check all hood filters degreased, dry & seated tight",
+            "bodyAr": "تأكد إن كل فلاتر الهود متنظفة وناشفة ومتركبة مظبوط"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe hood rim, wall tiles, hanging tools & oil bottles"
+            "body": "Wipe hood rim, wall tiles, hanging tools & oil bottles",
+            "bodyAr": "امسح حرف الهود والسيراميك والماسك وأزايز الزيت"
           }
-        ]
+        ],
+        "titleAr": "فلاتر الهود — خط السخن"
       },
       {
         "type": "item",
@@ -4972,14 +5586,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe grill-line hood filters & lower grease lip clean"
+            "body": "Wipe grill-line hood filters & lower grease lip clean",
+            "bodyAr": "امسح فلاتر الجريل ومجرى الدهون اللي تحت نضيف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check cast-iron skillets & trays clean on lower shelf"
+            "body": "Check cast-iron skillets & trays clean on lower shelf",
+            "bodyAr": "تأكد إن طاسات الزهر والصواني نضاف ومترصين تحت"
           }
-        ]
+        ],
+        "titleAr": "فلاتر الهود — خط الجريل"
       },
       {
         "type": "group",
@@ -4998,14 +5615,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wash & sanitize top, middle & lower steel tables"
+            "body": "Wash & sanitize top, middle & lower steel tables",
+            "bodyAr": "اغسل وعقّم الترابيزات الاستانلس فوق وفي النص وتحت"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep Knorr bases, gloves, wrapped bowls & box tidy"
+            "body": "Keep Knorr bases, gloves, wrapped bowls & box tidy",
+            "bodyAr": "رتّب علب Knorr والجوانتيات والبولات المتغلفة"
           }
-        ]
+        ],
+        "titleAr": "الترابيزات والرفوف الاستانلس"
       },
       {
         "type": "item",
@@ -5020,14 +5640,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize center island counter, spice rack & microwave"
+            "body": "Sanitize center island counter, spice rack & microwave",
+            "bodyAr": "عقّم الترابيزة اللي في النص ورف التوابل والميكروويف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep & mop kitchen floor around island dry & clear"
+            "body": "Sweep & mop kitchen floor around island dry & clear",
+            "bodyAr": "اكنس وامسح الأرض حوالين الجزيرة ونشّفها"
           }
-        ]
+        ],
+        "titleAr": "الجزيرة اللي في النص ورف التوابل"
       },
       {
         "type": "item",
@@ -5042,14 +5665,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wash, rinse, sanitize & dry all steel wall counters"
+            "body": "Wash, rinse, sanitize & dry all steel wall counters",
+            "bodyAr": "اغسل واشطف وعقّم ونشّف كل الكونترات الاستانلس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Remove personal items, loose rags & packaging"
+            "body": "Remove personal items, loose rags & packaging",
+            "bodyAr": "شيل أي حاجات شخصية أو فوط أو كراتين فاضية"
           }
-        ]
+        ],
+        "titleAr": "الكونترات الاستانلس على الحيط الرئيسي"
       },
       {
         "type": "item",
@@ -5064,14 +5690,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wash & sanitize stainless pass & black granite top"
+            "body": "Wash & sanitize stainless pass & black granite top",
+            "bodyAr": "اغسل وعقّم باس الاستانلس والكونتر الجرانيت الأسود"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe completely dry with zero water or crumbs"
+            "body": "Wipe completely dry with zero water or crumbs",
+            "bodyAr": "نشّفه تماماً بدون أي نقطة ميه أو فتافيت"
           }
-        ]
+        ],
+        "titleAr": "الباس والرخامة الجرانيت"
       },
       {
         "type": "item",
@@ -5086,14 +5715,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Stack clean fry baskets, boards & skillets above pass"
+            "body": "Stack clean fry baskets, boards & skillets above pass",
+            "bodyAr": "رصّ سلال البطاطس النحاس والأخشاب والطاسات والأطباق فوق"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Check utensil bucket stocked & KDS screen clean"
+            "body": "Check utensil bucket stocked & KDS screen clean",
+            "bodyAr": "شيك على علبة المعالق ونظافة شاشة KDS للأوردرات"
           }
-        ]
+        ],
+        "titleAr": "رفوف الباس اللي فوق وأدوات الخدمة"
       },
       {
         "type": "item",
@@ -5108,14 +5740,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wash, sanitize & dry all chef knives on magnet rack"
+            "body": "Wash, sanitize & dry all chef knives on magnet rack",
+            "bodyAr": "اغسل وعقّم ونشّف كل سكاكين الشيف على المغناطيس"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Keep color-coded knives (red/green/blue/yellow/white)"
+            "body": "Keep color-coded knives (red/green/blue/yellow/white)",
+            "bodyAr": "تأكد من اكتمال السكاكين بالألوان (أحمر/أخضر/أزرق/أصفر/أبيض)"
           }
-        ]
+        ],
+        "titleAr": "حامل السكاكين المغناطيس"
       },
       {
         "type": "item",
@@ -5130,14 +5765,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe dishwasher, steel table & overhead bowl shelf"
+            "body": "Wipe dishwasher, steel table & overhead bowl shelf",
+            "bodyAr": "امسح غسالة الأطباق والترابيزة ورف البولات اللي فوق"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Store clean dry color-coded cutting boards upright"
+            "body": "Store clean dry color-coded cutting boards upright",
+            "bodyAr": "رصّ ألواح التقطيع الملونة النضيفة والناشفة واقفة تحت"
           }
-        ]
+        ],
+        "titleAr": "منطقة الاستيوارد وغسالة الأطباق"
       },
       {
         "type": "item",
@@ -5152,14 +5790,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize both steward sinks, clear drains & wipe tiles"
+            "body": "Sanitize both steward sinks, clear drains & wipe tiles",
+            "bodyAr": "عقّم الحوضين وسلّك المصافي وامسح السيراميك والسكرابر"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Organize buckets, chemical jugs & aprons below sink"
+            "body": "Organize buckets, chemical jugs & aprons below sink",
+            "bodyAr": "رتّب الجرادل وجراكن المنظفات والمرايل تحت الحوض"
           }
-        ]
+        ],
+        "titleAr": "حوض الاستيوارد المزدوج والتخزين"
       }
     ]
   },
@@ -5190,14 +5831,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep & damp-mop corridor floor; wipe metal walls"
+            "body": "Sweep & damp-mop corridor floor; wipe metal walls",
+            "bodyAr": "اكنس وامسح أرضية الطرقة ولمّع الحيطان المعدن"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Dust bike & plates; wipe restroom doors & latches"
+            "body": "Dust bike & plates; wipe restroom doors & latches",
+            "bodyAr": "امسح العجلة الديكور واللوحات وأبواب الحمامات والأقفال"
           }
-        ]
+        ],
+        "titleAr": "طرقة الحمامات والمدخل"
       },
       {
         "type": "item",
@@ -5212,14 +5856,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Scrub urinal, toilet, drain, chrome & white tiles"
+            "body": "Scrub urinal, toilet, drain, chrome & white tiles",
+            "bodyAr": "ادعك الموبيلة والتواليت والصفاية والكروم والسيراميك"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Refill towels, rolls & soap; polish mirror & scent"
+            "body": "Refill towels, rolls & soap; polish mirror & scent",
+            "bodyAr": "زوّد المناديل والبكر والصابون ولمّع المراية والريحة"
           }
-        ]
+        ],
+        "titleAr": "حمام الرجالة — تنظيف وتزويد"
       },
       {
         "type": "item",
@@ -5234,14 +5881,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Sanitize toilet, sink, drain & tiles; empty waste bin"
+            "body": "Sanitize toilet, sink, drain & tiles; empty waste bin",
+            "bodyAr": "عقّم التواليت والحوض والصفاية وفضّي الباسكت"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Refill towels, 65-TBK rolls & soap; check air freshener"
+            "body": "Refill towels, 65-TBK rolls & soap; check air freshener",
+            "bodyAr": "زوّد المناديل وبكر 65-TBK والصابون وشيك على المعطر"
           }
-        ]
+        ],
+        "titleAr": "حمام الستات — تنظيف وتزويد ومعطر"
       },
       {
         "type": "group",
@@ -5260,14 +5910,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe wooden table legs, crossbars & chair/barrel bases"
+            "body": "Wipe wooden table legs, crossbars & chair/barrel bases",
+            "bodyAr": "امسح أرجل الترابيزات الخشب والبراميل والكراسي المعدن"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep & damp-mop indoor wood-plank floor streak-free"
+            "body": "Sweep & damp-mop indoor wood-plank floor streak-free",
+            "bodyAr": "اكنس وامسح الأرضية الباركيه بدون بقع ميه"
           }
-        ]
+        ],
+        "titleAr": "الأرضية جوه وأرجل الترابيزات والكراسي"
       },
       {
         "type": "item",
@@ -5282,14 +5935,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sweep & mop under communal tables, benches & chairs"
+            "body": "Sweep & mop under communal tables, benches & chairs",
+            "bodyAr": "اكنس وامسح تحت الترابيزات الكبيرة والكنب والكراسي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe grey benches & keep extinguisher area clear"
+            "body": "Wipe grey benches & keep extinguisher area clear",
+            "bodyAr": "امسح الكنب الرمادي وخلي مكان طفايات الحريق فاضي"
           }
-        ]
+        ],
+        "titleAr": "الأرض تحت الترابيزات والكنب"
       },
       {
         "type": "item",
@@ -5304,14 +5960,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wash & sanitize black baby chairs, trays & bases"
+            "body": "Wash & sanitize black baby chairs, trays & bases",
+            "bodyAr": "اغسل وعقّم كراسي الأطفال السودا والصواني والأرجل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe chrome wine stands, window edge & floor below"
+            "body": "Wipe chrome wine stands, window edge & floor below",
+            "bodyAr": "امسح استاندات النبيذ الكروم وحرف الشباك والأرض تحته"
           }
-        ]
+        ],
+        "titleAr": "كراسي الأطفال واستاندات النبيذ"
       },
       {
         "type": "group",
@@ -5330,14 +5989,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Sweep sand, leaves & butts off stone pavers"
+            "body": "Sweep sand, leaves & butts off stone pavers",
+            "bodyAr": "اكنس الرمل والورق وأعقاب السجاير من بين البلاط"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Spot-wash stains, wipe heater/chair legs & dry floor"
+            "body": "Spot-wash stains, wipe heater/chair legs & dry floor",
+            "bodyAr": "اغسل أي بقع وامسح أرجل الدفايات والكراسي ونشّف الأرض"
           }
-        ]
+        ],
+        "titleAr": "أرضية التراس بره والبلاط الحجري"
       },
       {
         "type": "item",
@@ -5352,14 +6014,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Dust & wipe red tuk-tuk body, glass, plates & lights"
+            "body": "Dust & wipe red tuk-tuk body, glass, plates & lights",
+            "bodyAr": "امسح التراب من صاج التوكتوك الأحمر والإزاز واللوحات"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe black rubber curtains & inside shelf cleanly"
+            "body": "Wipe black rubber curtains & inside shelf cleanly",
+            "bodyAr": "امسح الستارة المطاط السودا والرف اللي جوه كويس"
           }
-        ]
+        ],
+        "titleAr": "التوكتوك الأحمر الديكور"
       }
     ]
   },
@@ -5390,14 +6055,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Remove all outdoor bench & chair cushions at close"
+            "body": "Remove all outdoor bench & chair cushions at close",
+            "bodyAr": "شيل كل كوشنز الكنب والكراسي من التراس وقت القفل"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Brush off crumbs & stack neatly on indoor booths"
+            "body": "Brush off crumbs & stack neatly on indoor booths",
+            "bodyAr": "نفض الفتافيت ورصّهم بنظام على الكنب جوه"
           }
-        ]
+        ],
+        "titleAr": "تجميع الكوشنز والمخدات (1/2 — كوشنز الكنب)"
       },
       {
         "type": "item",
@@ -5412,14 +6080,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Collect all terrace throw pillows into blue bags"
+            "body": "Collect all terrace throw pillows into blue bags",
+            "bodyAr": "لمّ كل المخدات المشجرة والبيضا من التراس في الشنط الزرقا"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Tie bags shut & store indoors off floor aisles"
+            "body": "Tie bags shut & store indoors off floor aisles",
+            "bodyAr": "اربط الشنط كويس وخزّنها جوه بعيد عن الممرات"
           }
-        ]
+        ],
+        "titleAr": "تجميع الكوشنز والمخدات (2/2 — المخدات)"
       },
       {
         "type": "item",
@@ -5434,14 +6105,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Clear glassware, menus & ashtrays; wipe black tables"
+            "body": "Clear glassware, menus & ashtrays; wipe black tables",
+            "bodyAr": "شيل الكوبايات والمنيوهات والطفايات وامسح الترابيزات السودا"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Tuck rattan chairs, sweep deck & shut patio heaters"
+            "body": "Tuck rattan chairs, sweep deck & shut patio heaters",
+            "bodyAr": "دخّل كراسي الرتان، اكنس الدك الخشب واقفل الدفايات"
           }
-        ]
+        ],
+        "titleAr": "تراس البرجولا والقعدة على السور الإزاز"
       },
       {
         "type": "item",
@@ -5456,14 +6130,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe lower deck tables & sweep completely underneath"
+            "body": "Wipe lower deck tables & sweep completely underneath",
+            "bodyAr": "امسح ترابيزات الدور اللي تحت واكنس تحت الكراسي تماماً"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Confirm zero glasses, cushions or trash left outside"
+            "body": "Confirm zero glasses, cushions or trash left outside",
+            "bodyAr": "تأكد مفيش أي كوبايات أو كوشنز أو زبالة باقية بره"
           }
-        ]
+        ],
+        "titleAr": "التراس السفلي والأرضية بره"
       }
     ]
   },
@@ -5494,19 +6171,23 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Wipe & refill salt/pepper, tissue cups & toothpicks"
+            "body": "Wipe & refill salt/pepper, tissue cups & toothpicks",
+            "bodyAr": "امسح واملأ الملح والفلفل والمناديل وخلة الأسنان"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Collect menus & decor; stack check folders & plates"
+            "body": "Collect menus & decor; stack check folders & plates",
+            "bodyAr": "لمّ المنيوهات والديكور؛ رصّ شيك فولدرات الحساب والأطباق"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Plug in all tablets, Banque Misr POS & cashier to charge"
+            "body": "Plug in all tablets, Banque Misr POS & cashier to charge",
+            "bodyAr": "وصّل التابلتات ومكن Banque Misr والكاشير في الشاحن"
           }
-        ]
+        ],
+        "titleAr": "تقفيل الستيشن الرئيسي (5 نقاط)"
       },
       {
         "type": "item",
@@ -5521,14 +6202,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Collect gold bar lamps, wipe bases & plug to charge"
+            "body": "Collect gold bar lamps, wipe bases & plug to charge",
+            "bodyAr": "لمّ اللمبات الدهبي من الترابيزات، امسحها ووصلها بالشاحن"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Gather glass candle holders onto tray & snuff wicks"
+            "body": "Gather glass candle holders onto tray & snuff wicks",
+            "bodyAr": "اجمع كوبايات الشموع على صينية واطفي الفتيل"
           }
-        ]
+        ],
+        "titleAr": "شحن الأباجورات ولمّ الشموع (1/2)"
       },
       {
         "type": "item",
@@ -5543,14 +6227,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Collect all brass ashtrays from dining & terrace"
+            "body": "Collect all brass ashtrays from dining & terrace",
+            "bodyAr": "لمّ كل الطفايات النحاس من الصالة والتراس بره"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wash, wipe completely dry & stack neatly at bar"
+            "body": "Wash, wipe completely dry & stack neatly at bar",
+            "bodyAr": "اغسلها ونشّفها تماماً ورصّها بنظام على البار"
           }
-        ]
+        ],
+        "titleAr": "شحن الأباجورات والطفايات النحاس (2/2)"
       },
       {
         "type": "item",
@@ -5565,14 +6252,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Polish forks, knives & spoons; sort in gray trays"
+            "body": "Polish forks, knives & spoons; sort in gray trays",
+            "bodyAr": "لمّع الشوك والسكاكين والمعالق ورصّها في الصواني الرمادي"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Fold & roll white napkins beside plates & wood bowls"
+            "body": "Fold & roll white napkins beside plates & wood bowls",
+            "bodyAr": "لف الفوط البيضا وحطها جنب الأطباق والبولات الخشب"
           }
-        ]
+        ],
+        "titleAr": "السايد ستيشن 2 — الفضيات والفوط"
       }
     ]
   },
@@ -5603,14 +6293,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Backflush groups, scrub portafilters, empty & turn OFF"
+            "body": "Backflush groups, scrub portafilters, empty & turn OFF",
+            "bodyAr": "اعمل Backflush وادعك البورتافلتر وفضّي البن واطفي الماكينة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Purge/wipe steam wands; wash & dry pitchers & tamper"
+            "body": "Purge/wipe steam wands; wash & dry pitchers & tamper",
+            "bodyAr": "نضّف أنابيب البخار واغسل ونشّف الكانكات والتامبر"
           }
-        ]
+        ],
+        "titleAr": "تنظيف ماكينة الإسبريسو وأدوات القهوة"
       },
       {
         "type": "item",
@@ -5625,14 +6318,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Empty blue bin under bar sink & fit clean bag liner"
+            "body": "Empty blue bin under bar sink & fit clean bag liner",
+            "bodyAr": "فضّي الباسكت الأزرق تحت الحوض وركّب كيس زبالة نضيف"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wash bar sink, clear drain & wipe counter edge dry"
+            "body": "Wash bar sink, clear drain & wipe counter edge dry",
+            "bodyAr": "اغسل حوض البار، نضّف الصفاية ونشّف الحرف"
           }
-        ]
+        ],
+        "titleAr": "تفريغ الزبالة (1/2 — باسكت تحت حوض البار)"
       },
       {
         "type": "item",
@@ -5647,14 +6343,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Empty stainless pedal bin, sanitize lid & reline bag"
+            "body": "Empty stainless pedal bin, sanitize lid & reline bag",
+            "bodyAr": "فضّي باسكت الدواسة الاستانلس، عقّم الغطا وحط كيس جديد"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Take sealed bags to main waste & leave zone odor-free"
+            "body": "Take sealed bags to main waste & leave zone odor-free",
+            "bodyAr": "ودّي الأكياس لمكان الزبالة الرئيسي وتأكد مفيش ريحة"
           }
-        ]
+        ],
+        "titleAr": "تفريغ الزبالة (2/2 — باسكت الدواسة)"
       },
       {
         "type": "item",
@@ -5669,14 +6368,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wash & dry yellow board, knives, jiggers & shakers"
+            "body": "Wash & dry yellow board, knives, jiggers & shakers",
+            "bodyAr": "اغسل ونشّف البلانشة الصفرا والسكاكين والجيجر والشيكر"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe Monin syrups & pourers; place dry on bar mats"
+            "body": "Wipe Monin syrups & pourers; place dry on bar mats",
+            "bodyAr": "امسح أزايز سيروب Monin والبورات ورصّهم على مفارش ناشفة"
           }
-        ]
+        ],
+        "titleAr": "أدوات البار والبلانشة والسيروب (1/3)"
       },
       {
         "type": "item",
@@ -5691,14 +6393,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Sanitize granite bar top, drain tray & gooseneck tap"
+            "body": "Sanitize granite bar top, drain tray & gooseneck tap",
+            "bodyAr": "عقّم الجرانيت وصفاية الاستانلس والحنفية بدون خطوط"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Refill wrapped straws & leave small bar sink dry"
+            "body": "Refill wrapped straws & leave small bar sink dry",
+            "bodyAr": "زوّد الشاليموه المتغلف وخلي الحوض الصغير ناشف وبيلمع"
           }
-        ]
+        ],
+        "titleAr": "كونتر البار الأمامي والشاليموه والحنفية (2/3)"
       },
       {
         "type": "item",
@@ -5713,14 +6418,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Wipe full length of dark granite bar clean of drips"
+            "body": "Wipe full length of dark granite bar clean of drips",
+            "bodyAr": "امسح رخامة البار الجرانيت بطولها من أي بقع أو تراب"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align bar stools, tidy plant & keep back hall clear"
+            "body": "Align bar stools, tidy plant & keep back hall clear",
+            "bodyAr": "اظبط كراسي البار والزرعة وخلي الممر الخلفي فاضي"
           }
-        ]
+        ],
+        "titleAr": "رخامة البار بالكامل وخط الباس (3/3)"
       },
       {
         "type": "item",
@@ -5735,14 +6443,17 @@
           {
             "alert": false,
             "lead": "",
-            "body": "Polish all glasses & decanters; stack inverted in rows"
+            "body": "Polish all glasses & decanters; stack inverted in rows",
+            "bodyAr": "لمّع كل الكاسات والدوارق واقلبها في صفوف مستقيمة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Dust wood shelves & align spirits & tea boxes"
+            "body": "Dust wood shelves & align spirits & tea boxes",
+            "bodyAr": "امسح الرفوف الخشب من التراب ورصّ الأزايز وعلب الشاي"
           }
-        ]
+        ],
+        "titleAr": "رفوف الكوبايات والدوارق والشاي ورا البار"
       },
       {
         "type": "item",
@@ -5757,14 +6468,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Polish mirror panels & display glasses spotless"
+            "body": "Polish mirror panels & display glasses spotless",
+            "bodyAr": "لمّع المرايات وكاسات العرض بملمّع الإزاز بدون بقع"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Align wine/figurines; wipe ice maker & washer doors"
+            "body": "Align wine/figurines; wipe ice maker & washer doors",
+            "bodyAr": "اظبط الأزايز والتماثيل وامسح باب ماكينة الثلج والغسالة"
           }
-        ]
+        ],
+        "titleAr": "المرايات وعرض النبيذ والتماثيل (1/2)"
       },
       {
         "type": "item",
@@ -5779,14 +6493,17 @@
           {
             "alert": true,
             "lead": "",
-            "body": "Polish front display glasses & align rows straight"
+            "body": "Polish front display glasses & align rows straight",
+            "bodyAr": "لمّع كاسات العرض كلها ورصّ الصفوف مستقيمة"
           },
           {
             "alert": false,
             "lead": "",
-            "body": "Clean showcase mirrors, mop floor & turn lights OFF"
+            "body": "Clean showcase mirrors, mop floor & turn lights OFF",
+            "bodyAr": "نضّف مرايات الفاترينة، امسح الأرضية واطفي أنوار البار"
           }
-        ]
+        ],
+        "titleAr": "فاترينة العرض الإزاز قدام البار (2/2)"
       }
     ]
   }
