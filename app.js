@@ -1036,7 +1036,6 @@
       steps: [],
     };
     state.walk = { inspector: "", signatureDataUrl: "", items: {} };
-    if ($("#walkInspector")) $("#walkInspector").value = "";
     if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
     persistActive();
     syncFormFromChecklist();
@@ -1058,7 +1057,6 @@
     state.walkPickedStation = false;
     state.walkStepIdx = 0;
     state.walk = { inspector: "", signatureDataUrl: "", items: {} };
-    if ($("#walkInspector")) $("#walkInspector").value = "";
     if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
     clearSignatureCanvas();
     persistActive();
@@ -1454,7 +1452,6 @@
       .map((r) => `<option value="${escapeHtml(r)}" ${r === state.walkRestaurant ? "selected" : ""}>${escapeHtml(r)}</option>`)
       .join("");
 
-    $("#walkTopInspectorField")?.classList.remove("hidden");
     $("#walkCards")?.classList.remove("hidden");
     $("#walkFooterPanel")?.classList.remove("hidden");
 
@@ -1503,7 +1500,6 @@
     state.walk.items = {};
     state.walk.signatureDataUrl = "";
     state.walkStepIdx = 0;
-    if ($("#walkInspector")) $("#walkInspector").value = "";
     if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
     clearSignatureCanvas();
     hydratePresetTranslations(state.checklist);
@@ -1609,7 +1605,7 @@
   }
 
   function buildIssueMessage(s, w) {
-    const inspector = $("#walkInspector").value.trim() || state.checklist.preparedBy || "Staff";
+    const inspector = (state.walk.inspector || $("#walkInspectorBottom")?.value || state.checklist.preparedBy || "Staff").trim();
     const tempLine = s.needsTemp && w.temp ? `\nTemp: ${w.temp}°C` : "";
     return (
       `${t("alertHeader")}\n` +
@@ -1654,8 +1650,7 @@
     const total = state.checklist.steps.length;
     $("#walkTitleDisplay").textContent = `${state.checklist.restaurant} — ${stationLabelFor(state.checklist.station)} (${shiftLabelFor(state.checklist.shiftType)})`;
     $("#walkMetaDisplay").textContent = `${total} ${t("lblStationsCount")}`;
-    $("#walkInspector").value = state.walk.inspector || "";
-    $("#walkInspectorBottom").value = state.walk.inspector || "";
+    if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = state.walk.inspector || "";
     restoreSignatureCanvas();
 
     const container = $("#walkCards");
@@ -2415,15 +2410,13 @@
       switchTab("walk");
     });
 
-    // Walk events (synced top + bottom Checked By name, signature, bottom Save -> Print/PDF view)
+    // Walk events (Checked By inside sign-off card, signature, bottom Save -> Print/PDF view)
     const syncInspectorName = (val) => {
       state.walk.inspector = val;
-      if ($("#walkInspector").value !== val) $("#walkInspector").value = val;
-      if ($("#walkInspectorBottom").value !== val) $("#walkInspectorBottom").value = val;
+      if ($("#walkInspectorBottom") && $("#walkInspectorBottom").value !== val) $("#walkInspectorBottom").value = val;
       persistActive();
     };
-    $("#walkInspector").addEventListener("input", () => syncInspectorName($("#walkInspector").value));
-    $("#walkInspectorBottom").addEventListener("input", () => syncInspectorName($("#walkInspectorBottom").value));
+    $("#walkInspectorBottom")?.addEventListener("input", () => syncInspectorName($("#walkInspectorBottom").value));
     $("#btnClearSig").addEventListener("click", () => {
       clearSignatureCanvas();
       persistActive();
