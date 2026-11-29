@@ -29,6 +29,7 @@
   ];
 
   const REPORT_DISPATCH_URL = "https://saigongouna.com/api/checklist-report";
+  const REPORT_PDF_URL = "https://saigongouna.com/api/checklist-pdf";
   const REPORT_DISPATCH_KEY = "lc-checklist-2026-gouna";
 
   const RESTAURANT_PINS = {
@@ -170,6 +171,7 @@
       inspector: "",
       completedAt: "",
       sent: false,
+      savedPdf: false,
       signatureDataUrl: "",
       items: {}, // { [stepIdx]: { status: 'ok'|'issue'|'', temp: '', note: '', issuePhoto: '' } }
     },
@@ -200,9 +202,54 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isPrintReviewLocked() {
+    return Boolean(
+      state.activeTab === "print" &&
+      state.checklist.steps.length > 0 &&
+      Object.keys(state.walk.items || {}).length > 0 &&
+      !state.walk.sent &&
+      !state.walk.savedPdf
+    );
+  }
+
+  function syncPrintLockUI() {
+    const locked = isPrintReviewLocked();
+    const sent = Boolean(state.walk.sent);
+    const savedPdf = Boolean(state.walk.savedPdf);
+    $("#printLockNotice")?.classList.toggle("hidden", !locked);
+    if ($("#btnPrintBackToStations")) $("#btnPrintBackToStations").disabled = locked;
+    if ($("#btnPrintBackBottom")) $("#btnPrintBackBottom").disabled = locked;
+    const pill = $("#printSentPill");
+    if (pill) {
+      if (sent) {
+        pill.textContent = t("badgeSentControl");
+        pill.classList.remove("hidden");
+      } else if (savedPdf) {
+        pill.textContent = t("badgePdfSaved");
+        pill.classList.remove("hidden");
+      } else {
+        pill.classList.add("hidden");
+      }
+    }
+  }
+
+  function warnPrintReviewLocked() {
+    showToast(t("msgMustSendOrSavePdf"), true);
+    const bar = $("#viewPrintBottomBar");
+    if (bar) {
+      bar.scrollIntoView({ behavior: "smooth", block: "center" });
+      bar.classList.add("panel-highlight-pulse");
+      setTimeout(() => bar.classList.remove("panel-highlight-pulse"), 1400);
+    }
+  }
+
   function persistActive() {
     try {
-      localStorage.setItem(STORAGE_ACTIVE, JSON.stringify({ checklist: state.checklist, walk: state.walk }));
+      const pendingPrintReview = isPrintReviewLocked();
+      localStorage.setItem(
+        STORAGE_ACTIVE,
+        JSON.stringify({ checklist: state.checklist, walk: state.walk, pendingPrintReview })
+      );
     } catch (_) {}
   }
 
@@ -1034,7 +1081,7 @@
       preparedBy: "",
       steps: [],
     };
-    state.walk = { inspector: "", signatureDataUrl: "", items: {} };
+    state.walk = { inspector: "", completedAt: "", sent: false, savedPdf: false, signatureDataUrl: "", items: {} };
     if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
     persistActive();
     syncFormFromChecklist();
@@ -1045,6 +1092,10 @@
   }
 
   function logoutRestaurant() {
+    if (isPrintReviewLocked()) {
+      warnPrintReviewLocked();
+      return;
+    }
     state.loggedInRestaurant = "";
     try {
       localStorage.removeItem(STORAGE_LOGGED_REST);
@@ -1055,7 +1106,7 @@
     state.walkPickedRestaurant = false;
     state.walkPickedStation = false;
     state.walkStepIdx = 0;
-    state.walk = { inspector: "", signatureDataUrl: "", items: {} };
+    state.walk = { inspector: "", completedAt: "", sent: false, savedPdf: false, signatureDataUrl: "", items: {} };
     if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
     clearSignatureCanvas();
     persistActive();
@@ -1372,11 +1423,11 @@
       (st.key && !st.disabled && state.doneToday[`${today}|${rest}|${st.key}`]) ||
       state.doneToday[makeDoneSlotKey(rest, st.station, st.shift)] ||
       null;
-    if (!rec || rec.sent !== true || !isValidInspectorName(rec.inspector)) return null;
+    if (!rec || (rec.sent !== true && rec.savedPdf !== true) || !isValidInspectorName(rec.inspector)) return null;
     return rec;
   }
 
-  function markChecklistDoneToday(c, inspectorName) {
+  function markChecklistDoneToday(c, inspectorName, flags = { sent: true }) {
     if (!isValidInspectorName(inspectorName)) return;
     const today = getTodayDateStr();
     const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -1387,8 +1438,9 @@
       time: nowTime,
       okCount,
       totalCount: steps.length,
-      sent: true,
-      sentAt: new Date().toISOString(),
+      sent: Boolean(flags.sent),
+      savedPdf: Boolean(flags.savedPdf),
+      completedAt: new Date().toISOString(),
     };
     state.doneToday[makeDoneSlotKey(c.restaurant, c.station, c.shiftType)] = record;
     if (c.sourcePresetId) state.doneToday[`${today}|${c.restaurant}|preset:${c.sourcePresetId}`] = record;
@@ -1511,6 +1563,7 @@
     state.walk.inspector = "";
     state.walk.completedAt = "";
     state.walk.sent = false;
+    state.walk.savedPdf = false;
     state.walk.items = {};
     state.walk.signatureDataUrl = "";
     state.walkStepIdx = 0;
@@ -1906,7 +1959,7 @@
   // ==================== A4 PRINT / PDF ====================
   function buildPrintSheetHtml(forceLang = null) {
     const c = state.checklist;
-    const includeWalk = $("#chkIncludeWalk")?.checked ?? true;
+    const includeWalk = true;
     const isAr = forceLang ? forceLang === "ar" : (c.sourcePresetId ? state.lang : c.outputLang) === "ar";
     const lbl = window.I18N[isAr ? "ar" : "en"];
 
@@ -2034,7 +2087,7 @@
     if (waBtn) {
       waBtn.textContent = t(getReportSendConfig(c.restaurant).labelKey);
     }
-    $("#printSentPill")?.classList.toggle("hidden", !state.walk.sent);
+    syncPrintLockUI();
     const { html, isAr } = buildPrintSheetHtml();
     const sheet = $("#printSheet");
     sheet.setAttribute("dir", isAr ? "rtl" : "ltr");
@@ -2137,7 +2190,7 @@
     const { html: inner } = buildPrintSheetHtml("en");
     if (!window.__cachedReportCss) {
       try {
-        window.__cachedReportCss = await (await fetch("./styles.css?v=43")).text();
+        window.__cachedReportCss = await (await fetch("./styles.css?v=44")).text();
       } catch (_) {
         window.__cachedReportCss = "";
       }
@@ -2182,7 +2235,7 @@
       const rawDone = JSON.parse(localStorage.getItem(STORAGE_DONE_TODAY) || "{}") || {};
       const prunedDone = {};
       Object.entries(rawDone).forEach(([k, v]) => {
-        if (k.startsWith(todayPrefix) && v && v.sent === true && isValidInspectorName(v.inspector)) {
+        if (k.startsWith(todayPrefix) && v && (v.sent === true || v.savedPdf === true) && isValidInspectorName(v.inspector)) {
           prunedDone[k] = v;
         }
       });
@@ -2238,14 +2291,25 @@
       state.walkPickedRestaurant = false;
     }
 
+    let resumePrintReview = false;
     try {
       const active = JSON.parse(localStorage.getItem(STORAGE_ACTIVE) || "null");
       if (active && active.checklist && Array.isArray(active.checklist.steps)) {
         if (!savedRest || active.checklist.restaurant === savedRest) {
           state.checklist = active.checklist;
-          state.walk = Object.assign({ inspector: "", signatureDataUrl: "", items: {} }, active.walk || {});
+          state.walk = Object.assign({ inspector: "", completedAt: "", sent: false, savedPdf: false, signatureDataUrl: "", items: {} }, active.walk || {});
           if (savedRest) state.walkRestaurant = savedRest;
           else if (state.checklist.restaurant) state.walkRestaurant = state.checklist.restaurant;
+          if (
+            active.pendingPrintReview &&
+            savedRest &&
+            !state.walk.sent &&
+            !state.walk.savedPdf &&
+            Object.keys(state.walk.items || {}).length > 0 &&
+            isValidInspectorName(state.walk.inspector)
+          ) {
+            resumePrintReview = true;
+          }
         }
       }
     } catch (_) {}
@@ -2260,7 +2324,13 @@
     syncCreateStage();
 
     // Home Hub Cards, Brand Home Link, Login/Logout
-    $("#brandHomeLink")?.addEventListener("click", () => switchTab(state.loggedInRestaurant ? "home" : "login"));
+    $("#brandHomeLink")?.addEventListener("click", () => {
+      if (isPrintReviewLocked()) {
+        warnPrintReviewLocked();
+        return;
+      }
+      switchTab(state.loggedInRestaurant ? "home" : "login");
+    });
     $("#btnLogout")?.addEventListener("click", logoutRestaurant);
     $("#btnClosePin")?.addEventListener("click", closePinModal);
     $("#btnCancelPin2")?.addEventListener("click", closePinModal);
@@ -2272,10 +2342,20 @@
       submitPinModal();
     });
     const goPrintBackToStations = () => {
+      if (isPrintReviewLocked()) {
+        warnPrintReviewLocked();
+        return;
+      }
       state.walkPickedRestaurant = true;
       state.walkPickedStation = false;
       switchTab("walk");
     };
+    window.addEventListener("beforeunload", (e) => {
+      if (isPrintReviewLocked()) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
     $("#btnPrintBackToStations")?.addEventListener("click", goPrintBackToStations);
     $("#btnPrintBackBottom")?.addEventListener("click", goPrintBackToStations);
     $("#homeCardCreate")?.addEventListener("click", () => {
@@ -2443,16 +2523,17 @@
       state.walkStepIdx = 0;
       state.walk.inspector = "";
       state.walk.completedAt = "";
+      state.walk.sent = false;
+      state.walk.savedPdf = false;
       state.walk.items = {};
       state.walk.signatureDataUrl = "";
-      if ($("#walkInspector")) $("#walkInspector").value = "";
       if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
       clearSignatureCanvas();
       persistActive();
       switchTab("walk");
     });
 
-    // Walk events (Checked By inside sign-off card, signature, bottom Save -> Print/PDF view)
+    // Walk events (Checked By inside sign-off card, signature, bottom Finish & Review -> Print/Send view)
     const syncInspectorName = (val) => {
       state.walk.inspector = val;
       if ($("#walkInspectorBottom") && $("#walkInspectorBottom").value !== val) $("#walkInspectorBottom").value = val;
@@ -2467,9 +2548,9 @@
       state.walk.inspector = "";
       state.walk.completedAt = "";
       state.walk.sent = false;
+      state.walk.savedPdf = false;
       state.walk.items = {};
       state.walkStepIdx = 0;
-      if ($("#walkInspector")) $("#walkInspector").value = "";
       if ($("#walkInspectorBottom")) $("#walkInspectorBottom").value = "";
       clearSignatureCanvas();
       persistActive();
@@ -2520,9 +2601,9 @@
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         state.walk.sent = true;
-        markChecklistDoneToday(state.checklist, inspectorName);
+        markChecklistDoneToday(state.checklist, inspectorName, { sent: true, savedPdf: state.walk.savedPdf });
         persistActive();
-        $("#printSentPill")?.classList.remove("hidden");
+        syncPrintLockUI();
         showToast(t(cfg.toastKey));
         return true;
       } catch (_) {
@@ -2532,6 +2613,69 @@
         if (btn) {
           btn.disabled = false;
           btn.textContent = t(restoreLabelKey || cfg.labelKey);
+        }
+      }
+    }
+
+    async function saveChecklistPdfToDevice() {
+      const btn = $("#btnSavePdf");
+      const inspectorName = (state.walk.inspector || "").trim();
+      if (!inspectorName) {
+        showToast(t("msgNeedSignatureOrName"), true);
+        return false;
+      }
+      if (!isValidInspectorName(inspectorName)) {
+        showToast(t("msgInvalidInspectorName"), true);
+        return false;
+      }
+      if (!state.walk.completedAt) state.walk.completedAt = new Date().toISOString();
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = t("btnSavingPdf");
+      }
+      try {
+        const reportHtml = await buildServerPrintHtml();
+        const c = state.checklist;
+        const filenameBase = `${c.restaurant}_${c.station}_${c.shiftType}_${getTodayDateStr()}`;
+        const safeName = filenameBase.replace(/[^a-zA-Z0-9_-]+/g, "_") + ".pdf";
+        const res = await fetch(REPORT_PDF_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Checklist-Key": REPORT_DISPATCH_KEY,
+          },
+          body: JSON.stringify({
+            restaurant: c.restaurant,
+            station: c.station,
+            shiftType: c.shiftType,
+            reportHtml,
+            filenameBase,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        if (!blob || blob.size < 500) throw new Error("empty_pdf");
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = safeName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        state.walk.savedPdf = true;
+        markChecklistDoneToday(state.checklist, inspectorName, { sent: state.walk.sent, savedPdf: true });
+        persistActive();
+        syncPrintLockUI();
+        showToast(t("msgPdfSaved"));
+        return true;
+      } catch (_) {
+        showToast(t("msgSendFailed"), true);
+        return false;
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = t("btnSavePdf");
         }
       }
     }
@@ -2549,6 +2693,8 @@
         return;
       }
       state.walk.completedAt = new Date().toISOString();
+      state.walk.sent = false;
+      state.walk.savedPdf = false;
       try {
         await fetch("/api/inspections", {
           method: "POST",
@@ -2564,18 +2710,13 @@
           }),
         });
       } catch (_) {}
-      persistActive();
-      $("#chkIncludeWalk").checked = true;
       switchTab("print");
+      persistActive();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Print & Send Completed Report
-    $("#chkIncludeWalk").addEventListener("change", renderPrintSheet);
-    $("#btnPrintPdf").addEventListener("click", () => {
-      renderPrintSheet();
-      window.print();
-    });
+    // Save PDF & Send Completed Report
+    $("#btnSavePdf")?.addEventListener("click", saveChecklistPdfToDevice);
 
     $("#btnSendReportWa").addEventListener("click", async () => {
       await dispatchReportToControl($("#btnSendReportWa"), "btnSendReportWa");
@@ -2618,7 +2759,7 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    state.activeTab = state.loggedInRestaurant ? "home" : "login";
+    state.activeTab = resumePrintReview ? "print" : (state.loggedInRestaurant ? "home" : "login");
     applyLang();
   }
 

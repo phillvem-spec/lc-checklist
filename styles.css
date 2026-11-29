@@ -1234,6 +1234,22 @@ input:focus, select:focus, textarea:focus {
   color: var(--muted);
 }
 
+.print-lock-notice {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.panel-highlight-pulse {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28) !important;
+}
+
 .sig-pad-wrap {
   border: 2px dashed #94a3b8;
   border-radius: 10px;
