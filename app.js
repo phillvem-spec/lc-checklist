@@ -170,6 +170,7 @@
     },
     walk: {
       inspector: "",
+      completedAt: "",
       signatureDataUrl: "",
       items: {}, // { [stepIdx]: { status: 'ok'|'issue'|'', temp: '', note: '', issuePhoto: '' } }
     },
@@ -1498,6 +1499,7 @@
       if (p) state.checklist = convertPresetToSimpleChecklist(p);
     }
     state.walk.inspector = "";
+    state.walk.completedAt = "";
     state.walk.items = {};
     state.walk.signatureDataUrl = "";
     state.walkStepIdx = 0;
@@ -1956,6 +1958,22 @@
     const shLbl = shiftLabelFor(c.shiftType, isAr);
     const okCount = c.steps.filter((_, i) => state.walk.items[i]?.status === "ok").length;
     const issCount = c.steps.filter((_, i) => state.walk.items[i]?.status === "issue").length;
+    const hasWalkData =
+      includeWalk &&
+      (Object.keys(state.walk.items || {}).length > 0 ||
+        Boolean(state.walk.inspector) ||
+        Boolean(state.walk.signatureDataUrl) ||
+        Boolean(state.walk.completedAt));
+    const checkDt = state.walk.completedAt ? new Date(state.walk.completedAt) : new Date();
+    const formattedDate = hasWalkData ? checkDt.toLocaleDateString() : "";
+    const formattedTime = hasWalkData ? checkDt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+    const staffStampHtml = hasWalkData
+      ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+           <strong>${escapeHtml(state.walk.inspector || "")}</strong>
+           ${formattedDate || formattedTime ? `<span style="font-size:7.6px;color:#475569;">${escapeHtml([formattedDate, formattedTime].filter(Boolean).join(" · "))}</span>` : ""}
+         </div>
+         ${state.walk.signatureDataUrl ? `<img src="${state.walk.signatureDataUrl}" alt="Signature" style="max-height:38px;max-width:170px;object-fit:contain;display:block;margin-top:3px;" />` : ""}`
+      : "";
     sheet.innerHTML = `
       <div class="a4-header">
         <div class="a4-header-top">
@@ -1966,10 +1984,10 @@
           <div class="a4-pill">${escapeHtml(isAr ? shLbl : c.shiftType.toUpperCase())}</div>
         </div>
         <div class="a4-meta-grid">
-          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printDate)}</div><div class="a4-meta-line">${includeWalk && Object.keys(state.walk.items).length ? new Date().toLocaleDateString() : ""}</div></div>
-          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printTime)}</div><div class="a4-meta-line"></div></div>
+          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printDate)}</div><div class="a4-meta-line">${escapeHtml(formattedDate)}</div></div>
+          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printTime)}</div><div class="a4-meta-line">${escapeHtml(formattedTime)}</div></div>
           <div><div class="a4-meta-lbl">${escapeHtml(lbl.printStaff)}</div><div class="a4-meta-line">${escapeHtml(c.preparedBy || "")}</div></div>
-          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printMod)}</div><div class="a4-meta-line">${includeWalk ? escapeHtml(state.walk.inspector || "") : ""}</div></div>
+          <div><div class="a4-meta-lbl">${escapeHtml(lbl.printMod)}</div><div class="a4-meta-line">${hasWalkData ? escapeHtml(state.walk.inspector || "") : ""}</div></div>
         </div>
       </div>
 
@@ -1998,11 +2016,8 @@
             : ""
         }</td></tr>
         <tr>
-          <td class="lbl">${escapeHtml(lbl.printSignStaff)}</td><td style="width:28%;height:34px;">${escapeHtml(c.preparedBy || "")}</td>
-          <td class="lbl">${escapeHtml(lbl.printSignMod)}</td><td style="width:28%;height:34px;">
-            ${includeWalk ? `<div>${escapeHtml(state.walk.inspector || "")}</div>` : ""}
-            ${includeWalk && state.walk.signatureDataUrl ? `<img src="${state.walk.signatureDataUrl}" alt="Signature" style="max-height:32px;max-width:160px;display:block;margin-top:2px;" />` : ""}
-          </td>
+          <td class="lbl">${escapeHtml(lbl.printSignStaff)}</td><td style="width:28%;height:46px;vertical-align:top;">${staffStampHtml}</td>
+          <td class="lbl">${escapeHtml(lbl.printSignMod)}</td><td style="width:28%;height:46px;vertical-align:top;"></td>
         </tr>
       </table>
     `;
@@ -2390,6 +2405,7 @@
       state.walkPickedStation = true;
       state.walkStepIdx = 0;
       state.walk.inspector = "";
+      state.walk.completedAt = "";
       state.walk.items = {};
       state.walk.signatureDataUrl = "";
       if ($("#walkInspector")) $("#walkInspector").value = "";
@@ -2414,6 +2430,7 @@
     });
     $("#btnResetWalk").addEventListener("click", () => {
       state.walk.inspector = "";
+      state.walk.completedAt = "";
       state.walk.items = {};
       state.walkStepIdx = 0;
       if ($("#walkInspector")) $("#walkInspector").value = "";
@@ -2429,6 +2446,7 @@
         $("#walkInspectorBottom").focus();
         return;
       }
+      state.walk.completedAt = new Date().toISOString();
       try {
         await fetch("/api/inspections", {
           method: "POST",
