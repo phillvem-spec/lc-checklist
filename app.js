@@ -55,20 +55,33 @@
     return /le\s*garage/i.test(restName || "");
   }
 
-  function getWhatsAppRecipient(restName) {
+  function getWhatsAppRecipients(restName) {
     if (isLeGarageRestaurant(restName)) {
       return {
-        role: "ludmila",
-        name: "Ms Ludmila",
-        phone: DEFAULT_LUDMILA_PHONE,
         labelKey: "btnSendReportLudmila",
+        recipients: [
+          {
+            role: "ludmila",
+            labelKey: "waRecLudmila",
+            phone: DEFAULT_LUDMILA_PHONE,
+          },
+        ],
       };
     }
     return {
-      role: "controller",
-      name: "Anna",
-      phone: DEFAULT_CONTROLLER_PHONE,
       labelKey: "btnSendReportWa",
+      recipients: [
+        {
+          role: "controller",
+          labelKey: "waRecController",
+          phone: DEFAULT_CONTROLLER_PHONE,
+        },
+        {
+          role: "ludmila",
+          labelKey: "waRecLudmila",
+          phone: DEFAULT_LUDMILA_PHONE,
+        },
+      ],
     };
   }
 
@@ -1911,8 +1924,9 @@
     const lbl = window.I18N[isAr ? "ar" : "en"];
     const waBtn = $("#btnSendReportWa");
     if (waBtn) {
-      waBtn.textContent = t(getWhatsAppRecipient(c.restaurant).labelKey);
+      waBtn.textContent = t(getWhatsAppRecipients(c.restaurant).labelKey);
     }
+    $("#waDualFallbackBar")?.classList.add("hidden");
 
     const rowsHtml = c.steps
       .map((s, idx) => {
@@ -2503,9 +2517,24 @@
       }
       markChecklistDoneToday(state.checklist, inspectorName);
       showToast(t("msgReportSent"));
-      const rec = getWhatsAppRecipient(state.checklist.restaurant);
+      const { recipients } = getWhatsAppRecipients(state.checklist.restaurant);
       const msg = encodeURIComponent(buildFullReportMessage());
-      window.open(rec.phone ? `https://wa.me/${rec.phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
+      const dualBar = $("#waDualFallbackBar");
+      const dualLinks = $("#waDualLinks");
+      if (recipients.length > 1 && dualBar && dualLinks) {
+        dualLinks.innerHTML = recipients
+          .map(
+            (r) =>
+              `<a class="btn btn-sm btn-ok" style="text-decoration:none;" href="https://wa.me/${encodeURIComponent(r.phone)}?text=${msg}" target="_blank" rel="noopener">${escapeHtml(t(r.labelKey))}</a>`
+          )
+          .join("");
+        dualBar.classList.remove("hidden");
+      } else if (dualBar) {
+        dualBar.classList.add("hidden");
+      }
+      recipients.forEach((r) => {
+        window.open(r.phone ? `https://wa.me/${r.phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
+      });
     });
 
     $("#btnShareReport")?.addEventListener("click", async () => {

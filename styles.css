@@ -1217,6 +1217,23 @@ input:focus, select:focus, textarea:focus {
   width: 100%;
 }
 
+.wa-dual-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wa-dual-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .sig-pad-wrap {
   border: 2px dashed #94a3b8;
   border-radius: 10px;
