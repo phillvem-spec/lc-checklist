@@ -28,8 +28,8 @@
     "Saigon Restaurant & Bar",
   ];
 
-  const DEFAULT_CONTROLLER_PHONE = "491622336150"; // Anna (BOHO & Saigon)
-  const DEFAULT_LUDMILA_PHONE = "201273905425"; // Ms Ludmila (Le Garage El Gouna & Cairo)
+  const REPORT_DISPATCH_URL = "https://saigongouna.com/api/checklist-report";
+  const REPORT_DISPATCH_KEY = "lc-checklist-2026-gouna";
 
   const RESTAURANT_PINS = {
     "Le Garage El Gouna": "1001",
@@ -55,33 +55,18 @@
     return /le\s*garage/i.test(restName || "");
   }
 
-  function getWhatsAppRecipients(restName) {
+  function getReportSendConfig(restName) {
     if (isLeGarageRestaurant(restName)) {
       return {
+        mode: "email",
         labelKey: "btnSendReportLudmila",
-        recipients: [
-          {
-            role: "ludmila",
-            labelKey: "waRecLudmila",
-            phone: DEFAULT_LUDMILA_PHONE,
-          },
-        ],
+        toastKey: "msgSentEmail",
       };
     }
     return {
+      mode: "dual",
       labelKey: "btnSendReportWa",
-      recipients: [
-        {
-          role: "controller",
-          labelKey: "waRecController",
-          phone: DEFAULT_CONTROLLER_PHONE,
-        },
-        {
-          role: "ludmila",
-          labelKey: "waRecLudmila",
-          phone: DEFAULT_LUDMILA_PHONE,
-        },
-      ],
+      toastKey: "msgSentDual",
     };
   }
 
@@ -1924,9 +1909,8 @@
     const lbl = window.I18N[isAr ? "ar" : "en"];
     const waBtn = $("#btnSendReportWa");
     if (waBtn) {
-      waBtn.textContent = t(getWhatsAppRecipients(c.restaurant).labelKey);
+      waBtn.textContent = t(getReportSendConfig(c.restaurant).labelKey);
     }
-    $("#waDualFallbackBar")?.classList.add("hidden");
 
     const rowsHtml = c.steps
       .map((s, idx) => {
@@ -2134,6 +2118,20 @@
     };
     canvas.addEventListener("pointerup", endStroke);
     canvas.addEventListener("pointercancel", endStroke);
+  }
+
+  async function buildServerPrintHtml() {
+    renderPrintSheet();
+    const isAr = (state.checklist.sourcePresetId ? state.lang : state.checklist.outputLang) === "ar";
+    if (!window.__cachedReportCss) {
+      try {
+        window.__cachedReportCss = await (await fetch("./styles.css?v=40")).text();
+      } catch (_) {
+        window.__cachedReportCss = "";
+      }
+    }
+    const inner = $("#printSheet")?.innerHTML || "";
+    return `<!DOCTYPE html><html lang="${isAr ? "ar" : "en"}" dir="${isAr ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><title>${escapeHtml(state.checklist.restaurant)} — ${escapeHtml(state.checklist.station)}</title><style>${window.__cachedReportCss}\nbody{background:#fff;margin:0;}.print-sheet-wrapper{border:none;box-shadow:none;margin:0;padding:0;max-width:none;}</style></head><body><div class="print-sheet-wrapper" dir="${isAr ? "rtl" : "ltr"}">${inner}</div></body></html>`;
   }
 
   async function buildStandaloneHtmlBlob() {
@@ -2505,7 +2503,8 @@
       window.print();
     });
 
-    $("#btnSendReportWa").addEventListener("click", () => {
+    $("#btnSendReportWa").addEventListener("click", async () => {
+      const btn = $("#btnSendReportWa");
       const inspectorName = (state.walk.inspector || "").trim();
       if (!inspectorName) {
         showToast(t("msgNeedSignatureOrName"), true);
@@ -2515,26 +2514,42 @@
         showToast(t("msgInvalidInspectorName"), true);
         return;
       }
-      markChecklistDoneToday(state.checklist, inspectorName);
-      showToast(t("msgReportSent"));
-      const { recipients } = getWhatsAppRecipients(state.checklist.restaurant);
-      const msg = encodeURIComponent(buildFullReportMessage());
-      const dualBar = $("#waDualFallbackBar");
-      const dualLinks = $("#waDualLinks");
-      if (recipients.length > 1 && dualBar && dualLinks) {
-        dualLinks.innerHTML = recipients
-          .map(
-            (r) =>
-              `<a class="btn btn-sm btn-ok" style="text-decoration:none;" href="https://wa.me/${encodeURIComponent(r.phone)}?text=${msg}" target="_blank" rel="noopener">${escapeHtml(t(r.labelKey))}</a>`
-          )
-          .join("");
-        dualBar.classList.remove("hidden");
-      } else if (dualBar) {
-        dualBar.classList.add("hidden");
+      const cfg = getReportSendConfig(state.checklist.restaurant);
+      btn.disabled = true;
+      btn.textContent = t("btnSendingReport");
+      try {
+        const reportHtml = await buildServerPrintHtml();
+        const c = state.checklist;
+        const filenameBase = `${c.restaurant}_${c.station}_${c.shiftType}_${getTodayDateStr()}`;
+        const res = await fetch(REPORT_DISPATCH_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Checklist-Key": REPORT_DISPATCH_KEY,
+          },
+          body: JSON.stringify({
+            restaurant: c.restaurant,
+            station: c.station,
+            shiftType: c.shiftType,
+            inspector: inspectorName,
+            completedAt: state.walk.completedAt || new Date().toISOString(),
+            summaryText: buildFullReportMessage(),
+            reportHtml,
+            filenameBase,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        markChecklistDoneToday(state.checklist, inspectorName);
+        showToast(t(cfg.toastKey));
+      } catch (_) {
+        showToast(t("msgSendFailed"), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t(cfg.labelKey);
       }
-      recipients.forEach((r) => {
-        window.open(r.phone ? `https://wa.me/${r.phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
-      });
     });
 
     $("#btnShareReport")?.addEventListener("click", async () => {
