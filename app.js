@@ -2137,7 +2137,7 @@
     const { html: inner } = buildPrintSheetHtml("en");
     if (!window.__cachedReportCss) {
       try {
-        window.__cachedReportCss = await (await fetch("./styles.css?v=42")).text();
+        window.__cachedReportCss = await (await fetch("./styles.css?v=43")).text();
       } catch (_) {
         window.__cachedReportCss = "";
       }
@@ -2565,12 +2565,9 @@
         });
       } catch (_) {}
       persistActive();
-      const sentOk = await dispatchReportToControl($("#btnSaveWalk"), "btnSaveWalk");
-      if (sentOk) {
-        $("#chkIncludeWalk").checked = true;
-        switchTab("print");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      $("#chkIncludeWalk").checked = true;
+      switchTab("print");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     // Print & Send Completed Report
