@@ -2190,7 +2190,7 @@
     const { html: inner } = buildPrintSheetHtml("en");
     if (!window.__cachedReportCss) {
       try {
-        window.__cachedReportCss = await (await fetch("./styles.css?v=45")).text();
+        window.__cachedReportCss = await (await fetch("./styles.css?v=46")).text();
       } catch (_) {
         window.__cachedReportCss = "";
       }
@@ -2239,6 +2239,15 @@
           prunedDone[k] = v;
         }
       });
+      const bohoTerracePurgeFlag = "lc_cleared_boho_terrace_20261129_v2";
+      if (!localStorage.getItem(bohoTerracePurgeFlag)) {
+        Object.keys(prunedDone).forEach((k) => {
+          if (k.startsWith("2026-11-29|BOHO Cafe & Restaurant|") && /terrace/i.test(k)) {
+            delete prunedDone[k];
+          }
+        });
+        localStorage.setItem(bohoTerracePurgeFlag, "1");
+      }
       state.doneToday = prunedDone;
       localStorage.setItem(STORAGE_DONE_TODAY, JSON.stringify(prunedDone));
     } catch (_) {
