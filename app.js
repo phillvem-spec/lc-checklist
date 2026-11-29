@@ -1357,25 +1357,39 @@
     return "📋";
   }
 
+  function isValidInspectorName(name) {
+    const clean = String(name || "").trim();
+    if (clean.length < 3) return false;
+    const letters = clean.replace(/[\s\d._-]+/g, "");
+    if (letters.length < 2) return false;
+    if (new Set(letters.toLowerCase()).size < 2) return false;
+    if (/^(test|demo|asdf|qwerty|xxx|zzz|none|admin)$/i.test(clean) || /\btest\b/i.test(clean)) return false;
+    return true;
+  }
+
   function getDoneTodayInfo(rest, st) {
     const today = getTodayDateStr();
-    if (st.key && !st.disabled) {
-      const byKey = state.doneToday[`${today}|${rest}|${st.key}`];
-      if (byKey) return byKey;
-    }
-    return state.doneToday[makeDoneSlotKey(rest, st.station, st.shift)] || null;
+    const rec =
+      (st.key && !st.disabled && state.doneToday[`${today}|${rest}|${st.key}`]) ||
+      state.doneToday[makeDoneSlotKey(rest, st.station, st.shift)] ||
+      null;
+    if (!rec || rec.sent !== true || !isValidInspectorName(rec.inspector)) return null;
+    return rec;
   }
 
   function markChecklistDoneToday(c, inspectorName) {
+    if (!isValidInspectorName(inspectorName)) return;
     const today = getTodayDateStr();
     const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const steps = Array.isArray(c.steps) ? c.steps : [];
     const okCount = steps.filter((_, idx) => state.walk.items[idx]?.status === "ok").length;
     const record = {
-      inspector: inspectorName,
+      inspector: String(inspectorName).trim(),
       time: nowTime,
       okCount,
       totalCount: steps.length,
+      sent: true,
+      sentAt: new Date().toISOString(),
     };
     state.doneToday[makeDoneSlotKey(c.restaurant, c.station, c.shiftType)] = record;
     if (c.sourcePresetId) state.doneToday[`${today}|${c.restaurant}|preset:${c.sourcePresetId}`] = record;
@@ -2145,9 +2159,12 @@
       const rawDone = JSON.parse(localStorage.getItem(STORAGE_DONE_TODAY) || "{}") || {};
       const prunedDone = {};
       Object.entries(rawDone).forEach(([k, v]) => {
-        if (k.startsWith(todayPrefix) && v) prunedDone[k] = v;
+        if (k.startsWith(todayPrefix) && v && v.sent === true && isValidInspectorName(v.inspector)) {
+          prunedDone[k] = v;
+        }
       });
       state.doneToday = prunedDone;
+      localStorage.setItem(STORAGE_DONE_TODAY, JSON.stringify(prunedDone));
     } catch (_) {
       state.doneToday = {};
     }
@@ -2210,8 +2227,8 @@
       }
     } catch (_) {}
 
-    // Always start with an empty Checked By field unless a walk with checked items is actively resumed
-    if (!Object.keys(state.walk.items || {}).length) {
+    // Always start with an empty Checked By field unless a walk with checked items and valid name is actively resumed
+    if (!Object.keys(state.walk.items || {}).length || !isValidInspectorName(state.walk.inspector)) {
       state.walk.inspector = "";
     }
 
@@ -2439,6 +2456,11 @@
         $("#walkInspectorBottom").focus();
         return;
       }
+      if (!isValidInspectorName(inspectorName)) {
+        showToast(t("msgInvalidInspectorName"), true);
+        $("#walkInspectorBottom").focus();
+        return;
+      }
       state.walk.completedAt = new Date().toISOString();
       try {
         await fetch("/api/inspections", {
@@ -2456,7 +2478,6 @@
         });
       } catch (_) {}
       persistActive();
-      markChecklistDoneToday(state.checklist, inspectorName);
       $("#chkIncludeWalk").checked = true;
       showToast(t("msgMarkedReady"));
       switchTab("print");
@@ -2471,6 +2492,17 @@
     });
 
     $("#btnSendReportWa").addEventListener("click", () => {
+      const inspectorName = (state.walk.inspector || "").trim();
+      if (!inspectorName) {
+        showToast(t("msgNeedSignatureOrName"), true);
+        return;
+      }
+      if (!isValidInspectorName(inspectorName)) {
+        showToast(t("msgInvalidInspectorName"), true);
+        return;
+      }
+      markChecklistDoneToday(state.checklist, inspectorName);
+      showToast(t("msgReportSent"));
       const rec = getWhatsAppRecipient(state.checklist.restaurant);
       const msg = encodeURIComponent(buildFullReportMessage());
       window.open(rec.phone ? `https://wa.me/${rec.phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener");
