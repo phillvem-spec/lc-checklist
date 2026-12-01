@@ -549,7 +549,7 @@
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          const maxDim = 960;
+          const maxDim = 720;
           let w = img.naturalWidth || img.width;
           let h = img.naturalHeight || img.height;
           if (w > maxDim || h > maxDim) {
@@ -565,7 +565,7 @@
           canvas.width = w;
           canvas.height = h;
           canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", 0.84));
+          resolve(canvas.toDataURL("image/jpeg", 0.72));
         };
         img.onerror = reject;
         img.src = reader.result;
@@ -1125,13 +1125,62 @@
     return Array.from(set);
   }
 
+  function openChecklistsIdb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("no_idb"));
+      const req = indexedDB.open("opscheck_idb_v1", 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("idb_open_failed"));
+    });
+  }
+
+  async function idbLoadSavedChecklists() {
+    try {
+      const db = await openChecklistsIdb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction("kv", "readonly");
+        const getReq = tx.objectStore("kv").get(STORAGE_SAVED);
+        getReq.onsuccess = () => resolve(Array.isArray(getReq.result) ? getReq.result : []);
+        getReq.onerror = () => resolve([]);
+      });
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function idbSaveSavedChecklists(list) {
+    try {
+      const db = await openChecklistsIdb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(list, STORAGE_SAVED);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function persistSavedChecklists(list) {
+    let lsOk = false;
+    try {
+      localStorage.setItem(STORAGE_SAVED, JSON.stringify(list));
+      lsOk = true;
+    } catch (_) {}
+    const idbOk = await idbSaveSavedChecklists(list);
+    return lsOk || idbOk;
+  }
+
   async function deleteChecklistRecord({ savedId = "", presetId = "" }) {
     if (!window.confirm(t("confirmDeleteChecklist"))) return;
     if (savedId) {
       state.savedChecklists = state.savedChecklists.filter((c) => c.id !== savedId);
-      try {
-        localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedChecklists));
-      } catch (_) {}
+      await persistSavedChecklists(state.savedChecklists);
       try {
         await fetch(`/api/checklists/${encodeURIComponent(savedId)}`, { method: "DELETE" });
       } catch (_) {}
@@ -1616,22 +1665,26 @@
     if (idx >= 0) state.savedChecklists[idx] = copy;
     else state.savedChecklists.unshift(copy);
 
-    try {
-      localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedChecklists));
-    } catch (_) {}
+    const savedLocallyOk = await persistSavedChecklists(state.savedChecklists);
 
+    let savedServerOk = false;
     try {
-      await fetch("/api/checklists", {
+      const res = await fetch("/api/checklists", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(copy),
       });
+      savedServerOk = res.ok;
     } catch (_) {}
 
     hydratePresetTranslations(state.checklist);
     syncFormFromChecklist();
     persistActive();
     renderSavedDropdowns();
+    if (!savedLocallyOk && !savedServerOk) {
+      showToast("Storage full! Please reduce photo count or delete old drafts.", true);
+      return;
+    }
     showToast(status === "ready" ? t("msgMarkedReady") : t("msgSavedDraft"));
   }
 
@@ -2299,16 +2352,17 @@
     try {
       localSaved = JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]");
     } catch (_) {}
+    const idbSaved = await idbLoadSavedChecklists();
+    let serverSaved = [];
     try {
       const s = await (await fetch("/api/checklists")).json();
-      const map = new Map();
-      [...localSaved, ...(s.checklists || [])].forEach((c) => {
-        if (c && Array.isArray(c.steps)) map.set(c.id, c);
-      });
-      state.savedChecklists = Array.from(map.values());
-    } catch (_) {
-      state.savedChecklists = localSaved.filter((c) => c && Array.isArray(c.steps));
-    }
+      serverSaved = s.checklists || [];
+    } catch (_) {}
+    const savedMap = new Map();
+    [...localSaved, ...idbSaved, ...serverSaved].forEach((c) => {
+      if (c && Array.isArray(c.steps)) savedMap.set(c.id, c);
+    });
+    state.savedChecklists = Array.from(savedMap.values());
 
     const allRests = getAllRestaurants();
     let savedRest = "";
@@ -2397,7 +2451,7 @@
         });
         if (savedChanged) {
           state.savedChecklists = cleanedSaved;
-          localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedChecklists));
+          await persistSavedChecklists(state.savedChecklists);
         }
         if (looksLikeBohoTerrace(state.checklist)) {
           state.checklist.station = "Terrace";
