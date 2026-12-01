@@ -2422,7 +2422,9 @@
           if (!c || c.restaurant !== "BOHO Cafe & Restaurant" || c.station !== "Kitchen") return false;
           if (/^terrace_/i.test(String(c.sourcePresetId || ""))) return true;
           const text = (c.steps || []).map((s) => `${s.title || ""} ${s.rule || ""}`).join(" ");
-          return /(terrace|pergola|marina|umbrella|heater|cushion|pillow|patio|potted plant|wall fan|doorstep)/i.test(text);
+          const hasKitchenWords = /(kitchen|fridge|freezer|chiller|grill|fryer|oven|salamander|bain|prep|sink|hood|cook)/i.test(text);
+          const terraceHits = (text.match(/(pergola|patio heater|umbrella|marina|potted plant|bench cushion)/gi) || []).length;
+          return !hasKitchenWords && terraceHits >= 2;
         };
         const looksLikeSaigonTerrace = (c) => {
           if (!c || c.restaurant !== "Saigon Restaurant & Bar" || c.station === "Terrace") return false;
