@@ -2352,6 +2352,43 @@
       }
     } catch (_) {}
 
+    // One-time recovery: restore hidden Saigon/BOHO Terrace presets and fix BOHO Terrace saved under Kitchen
+    try {
+      const recoveryFlag = "lc_recover_saigon_boho_20261201_v1";
+      if (!localStorage.getItem(recoveryFlag)) {
+        const nextHidden = (state.hiddenPresets || []).filter(
+          (id) => !/_saigon$/i.test(id) && !/^terrace_.*_boho$/i.test(id)
+        );
+        if (nextHidden.length !== (state.hiddenPresets || []).length) {
+          state.hiddenPresets = nextHidden;
+          localStorage.setItem(STORAGE_HIDDEN_PRESETS, JSON.stringify(state.hiddenPresets));
+        }
+
+        const looksLikeBohoTerrace = (c) => {
+          if (!c || c.restaurant !== "BOHO Cafe & Restaurant" || c.station !== "Kitchen") return false;
+          if (/^terrace_/i.test(String(c.sourcePresetId || ""))) return true;
+          const text = (c.steps || []).map((s) => `${s.title || ""} ${s.rule || ""}`).join(" ");
+          return /(terrace|pergola|marina|umbrella|heater|cushion|pillow|patio|potted plant|wall fan)/i.test(text) &&
+            !/(grill|fryer|salamander|bain|prep station)/i.test(text);
+        };
+        let savedChanged = false;
+        (state.savedChecklists || []).forEach((c) => {
+          if (looksLikeBohoTerrace(c)) {
+            c.station = "Terrace";
+            savedChanged = true;
+          }
+        });
+        if (savedChanged) {
+          localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedChecklists));
+        }
+        if (looksLikeBohoTerrace(state.checklist)) {
+          state.checklist.station = "Terrace";
+          persistActive();
+        }
+        localStorage.setItem(recoveryFlag, "1");
+      }
+    } catch (_) {}
+
     // Always start with an empty Checked By field unless a walk with checked items and valid name is actively resumed
     if (!Object.keys(state.walk.items || {}).length || !isValidInspectorName(state.walk.inspector)) {
       state.walk.inspector = "";
