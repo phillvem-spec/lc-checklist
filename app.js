@@ -937,7 +937,7 @@
               ? `<img src="${s.photoUrl}" alt="" /><span class="swap-photo-pill">${escapeHtml(t("lblSwapPhoto"))}</span>`
               : `<span style="font-size:24px;">📷</span><strong style="font-size:12px;color:#0f172a;margin-top:4px;">${escapeHtml(t("lblAddPhotoSlot"))}</strong>`
           }
-          <input type="file" accept="image/*,.heic,.HEIC" capture="environment" class="hidden draft-photo-input" data-idx="${idx}" />
+          <input type="file" accept="image/*,.heic,.HEIC" class="hidden draft-photo-input" data-idx="${idx}" />
         </label>
         <div>
           <div class="row-flex" style="justify-content: space-between; margin-bottom: 8px;">
@@ -2352,9 +2352,9 @@
       }
     } catch (_) {}
 
-    // One-time recovery: restore hidden Saigon/BOHO Terrace presets and fix BOHO Terrace saved under Kitchen
+    // One-time recovery: restore hidden Saigon/BOHO Terrace presets, prune empty drafts, and fix BOHO/Saigon Terrace stations
     try {
-      const recoveryFlag = "lc_recover_saigon_boho_20261201_v1";
+      const recoveryFlag = "lc_recover_saigon_boho_20261201_v2";
       if (!localStorage.getItem(recoveryFlag)) {
         const nextHidden = (state.hiddenPresets || []).filter(
           (id) => !/_saigon$/i.test(id) && !/^terrace_.*_boho$/i.test(id)
@@ -2368,20 +2368,42 @@
           if (!c || c.restaurant !== "BOHO Cafe & Restaurant" || c.station !== "Kitchen") return false;
           if (/^terrace_/i.test(String(c.sourcePresetId || ""))) return true;
           const text = (c.steps || []).map((s) => `${s.title || ""} ${s.rule || ""}`).join(" ");
-          return /(terrace|pergola|marina|umbrella|heater|cushion|pillow|patio|potted plant|wall fan)/i.test(text) &&
-            !/(grill|fryer|salamander|bain|prep station)/i.test(text);
+          return /(terrace|pergola|marina|umbrella|heater|cushion|pillow|patio|potted plant|wall fan|doorstep)/i.test(text);
         };
+        const looksLikeSaigonTerrace = (c) => {
+          if (!c || c.restaurant !== "Saigon Restaurant & Bar" || c.station === "Terrace") return false;
+          if (c.sourcePresetId === "terrace_closing_checklist_saigon") return true;
+          const text = (c.steps || []).map((s) => `${s.title || ""} ${s.rule || ""}`).join(" ");
+          return /(pergola|balustrade|lower deck|bench cushions|throw pillows)/i.test(text);
+        };
+
         let savedChanged = false;
+        const cleanedSaved = [];
         (state.savedChecklists || []).forEach((c) => {
+          if (!c || !Array.isArray(c.steps) || c.steps.length === 0) {
+            savedChanged = true;
+            return;
+          }
           if (looksLikeBohoTerrace(c)) {
             c.station = "Terrace";
             savedChanged = true;
           }
+          if (looksLikeSaigonTerrace(c)) {
+            c.station = "Terrace";
+            if (!c.shiftType) c.shiftType = "Closing";
+            savedChanged = true;
+          }
+          cleanedSaved.push(c);
         });
         if (savedChanged) {
+          state.savedChecklists = cleanedSaved;
           localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedChecklists));
         }
         if (looksLikeBohoTerrace(state.checklist)) {
+          state.checklist.station = "Terrace";
+          persistActive();
+        }
+        if (looksLikeSaigonTerrace(state.checklist)) {
           state.checklist.station = "Terrace";
           persistActive();
         }
