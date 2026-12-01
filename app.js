@@ -30,6 +30,7 @@
 
   const REPORT_DISPATCH_URL = "https://saigongouna.com/api/checklist-report";
   const REPORT_PDF_URL = "https://saigongouna.com/api/checklist-pdf";
+  const CHECKLISTS_SYNC_URL = "https://saigongouna.com/api/lc-checklists";
   const REPORT_DISPATCH_KEY = "lc-checklist-2026-gouna";
 
   const RESTAURANT_PINS = {
@@ -1182,6 +1183,12 @@
       state.savedChecklists = state.savedChecklists.filter((c) => c.id !== savedId);
       await persistSavedChecklists(state.savedChecklists);
       try {
+        await fetch(`${CHECKLISTS_SYNC_URL}/${encodeURIComponent(savedId)}`, {
+          method: "DELETE",
+          headers: { "X-Checklist-Key": REPORT_DISPATCH_KEY },
+        });
+      } catch (_) {}
+      try {
         await fetch(`/api/checklists/${encodeURIComponent(savedId)}`, { method: "DELETE" });
       } catch (_) {}
     }
@@ -1659,6 +1666,7 @@
   async function saveChecklistWithStatus(status) {
     state.checklist.status = status;
     if (!state.checklist.id) state.checklist.id = "cl_" + Date.now().toString(36);
+    state.checklist.updatedAt = new Date().toISOString();
     const copy = JSON.parse(JSON.stringify(state.checklist));
 
     const idx = state.savedChecklists.findIndex((x) => x.id === copy.id);
@@ -1669,12 +1677,23 @@
 
     let savedServerOk = false;
     try {
-      const res = await fetch("/api/checklists", {
+      const res = await fetch(CHECKLISTS_SYNC_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Checklist-Key": REPORT_DISPATCH_KEY,
+        },
+        body: JSON.stringify(copy),
+      });
+      savedServerOk = res.ok;
+    } catch (_) {}
+    try {
+      const resLocal = await fetch("/api/checklists", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(copy),
       });
-      savedServerOk = res.ok;
+      if (resLocal.ok) savedServerOk = true;
     } catch (_) {}
 
     hydratePresetTranslations(state.checklist);
@@ -2353,16 +2372,70 @@
       localSaved = JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]");
     } catch (_) {}
     const idbSaved = await idbLoadSavedChecklists();
+    const combinedLocalMap = new Map();
+    [...localSaved, ...idbSaved].forEach((c) => {
+      if (c && Array.isArray(c.steps) && c.steps.length > 0) combinedLocalMap.set(c.id, c);
+    });
+    const combinedLocal = Array.from(combinedLocalMap.values());
+
     let serverSaved = [];
+    let serverDeleted = {};
+    let remoteSyncOk = false;
+    try {
+      const remoteRes = await fetch(CHECKLISTS_SYNC_URL, {
+        headers: { "X-Checklist-Key": REPORT_DISPATCH_KEY },
+      });
+      if (remoteRes.ok) {
+        const remoteData = await remoteRes.json();
+        serverSaved = Array.isArray(remoteData.checklists) ? remoteData.checklists : [];
+        serverDeleted = remoteData.deletedIds && typeof remoteData.deletedIds === "object" ? remoteData.deletedIds : {};
+        remoteSyncOk = true;
+
+        const serverIds = new Set(serverSaved.map((c) => c.id));
+        const toUpload = combinedLocal.filter((c) => c.id && !serverIds.has(c.id) && !serverDeleted[c.id]);
+        if (toUpload.length > 0) {
+          const mergeRes = await fetch(`${CHECKLISTS_SYNC_URL}/sync`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Checklist-Key": REPORT_DISPATCH_KEY,
+            },
+            body: JSON.stringify({ checklists: toUpload }),
+          });
+          if (mergeRes.ok) {
+            const merged = await mergeRes.json();
+            if (Array.isArray(merged.checklists)) serverSaved = merged.checklists;
+            if (merged.deletedIds) serverDeleted = merged.deletedIds;
+          }
+        }
+      }
+    } catch (_) {}
+
+    let localApiSaved = [];
     try {
       const s = await (await fetch("/api/checklists")).json();
-      serverSaved = s.checklists || [];
+      localApiSaved = s.checklists || [];
     } catch (_) {}
+
     const savedMap = new Map();
-    [...localSaved, ...idbSaved, ...serverSaved].forEach((c) => {
-      if (c && Array.isArray(c.steps)) savedMap.set(c.id, c);
-    });
-    state.savedChecklists = Array.from(savedMap.values());
+    if (remoteSyncOk) {
+      combinedLocal.forEach((c) => {
+        if (!serverDeleted[c.id]) savedMap.set(c.id, c);
+      });
+      localApiSaved.forEach((c) => {
+        if (c && Array.isArray(c.steps) && !serverDeleted[c.id]) savedMap.set(c.id, c);
+      });
+      serverSaved.forEach((c) => {
+        if (c && Array.isArray(c.steps)) savedMap.set(c.id, c);
+      });
+      state.savedChecklists = Array.from(savedMap.values());
+      await persistSavedChecklists(state.savedChecklists);
+    } else {
+      [...combinedLocal, ...localApiSaved].forEach((c) => {
+        if (c && Array.isArray(c.steps)) savedMap.set(c.id, c);
+      });
+      state.savedChecklists = Array.from(savedMap.values());
+    }
 
     const allRests = getAllRestaurants();
     let savedRest = "";
