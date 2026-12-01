@@ -1162,6 +1162,47 @@
   }
 
   // ==================== SAVE DRAFTS & LOAD EXISTING ====================
+  function resetChecklistForCreate(station = "", shiftType = "") {
+    const rest = state.checklist?.restaurant || state.loggedInRestaurant || RESTAURANTS[0];
+    const coverage = getSlotCoverageForRestaurant(rest);
+    const firstMissing = coverage.find((s) => !s.exists);
+    const validStations = $("#selStation") ? Array.from($("#selStation").options).map((o) => o.value) : [];
+    const validShifts = $("#selShift") ? Array.from($("#selShift").options).map((o) => o.value) : [];
+    const fallbackStation = validStations.includes(state.checklist?.station)
+      ? state.checklist.station
+      : (validStations[0] || "Terrace");
+    const fallbackShift = validShifts.includes(state.checklist?.shiftType)
+      ? state.checklist.shiftType
+      : (validShifts[0] || "Opening");
+
+    state.checklist = {
+      id: "cl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+      status: "draft",
+      restaurant: rest,
+      station: station || (firstMissing ? firstMissing.station : fallbackStation),
+      shiftType: shiftType || (firstMissing ? firstMissing.shift : fallbackShift),
+      outputLang: state.lang,
+      preparedBy: "",
+      steps: [],
+    };
+    state.walk.items = {};
+    state.walk.signatureDataUrl = "";
+    state.walk.sent = false;
+    state.walk.savedPdf = false;
+    state.walkStepIdx = 0;
+    state.createMode = "create";
+    state.createStage = "add";
+    state.queuePhotos = [];
+    if ($("#rawInstructions")) $("#rawInstructions").value = "";
+    if ($("#bulkListInput")) $("#bulkListInput").value = "";
+    renderQueue();
+    renderBulkPreview();
+    hydratePresetTranslations(state.checklist);
+    syncFormFromChecklist();
+    syncCreateStage();
+    persistActive();
+  }
+
   function renderExistingList() {
     const container = $("#existingList");
     if (!container) return;
@@ -1252,19 +1293,7 @@
 
     container.querySelectorAll("[data-create-slot-st]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.checklist.id = "draft_" + Date.now().toString(36);
-        delete state.checklist.sourcePresetId;
-        state.checklist.status = "draft";
-        state.checklist.station = btn.dataset.createSlotSt;
-        state.checklist.shiftType = btn.dataset.createSlotSh;
-        state.checklist.steps = [];
-        state.walk.items = {};
-        state.walk.signatureDataUrl = "";
-        state.createMode = "create";
-        hydratePresetTranslations(state.checklist);
-    syncFormFromChecklist();
-        syncCreateStage();
-        persistActive();
+        resetChecklistForCreate(btn.dataset.createSlotSt, btn.dataset.createSlotSh);
       });
     });
 
@@ -2407,29 +2436,7 @@
 
     // Step 1 Mode selection: Create new checklist vs Open existing for selected restaurant
     $("#btnModeCreate").addEventListener("click", () => {
-      if (!state.checklist.id || !String(state.checklist.id).startsWith("draft_") || state.checklist.status === "ready") {
-        state.checklist.id = "draft_" + Date.now().toString(36);
-        state.checklist.status = "draft";
-        state.checklist.steps = [];
-        state.walk.items = {};
-        state.walk.signatureDataUrl = "";
-      }
-      const coverage = getSlotCoverageForRestaurant(state.checklist.restaurant);
-      const firstMissing = coverage.find((s) => !s.exists);
-      if (firstMissing) {
-        state.checklist.station = firstMissing.station;
-        state.checklist.shiftType = firstMissing.shift;
-      } else {
-        const validStations = Array.from($("#selStation").options).map((o) => o.value);
-        if (!validStations.includes(state.checklist.station)) state.checklist.station = validStations[0];
-        const validShifts = Array.from($("#selShift").options).map((o) => o.value);
-        if (!validShifts.includes(state.checklist.shiftType)) state.checklist.shiftType = validShifts[0];
-      }
-      state.createMode = "create";
-      hydratePresetTranslations(state.checklist);
-    syncFormFromChecklist();
-      syncCreateStage();
-      persistActive();
+      resetChecklistForCreate();
     });
 
     $("#btnModeExisting").addEventListener("click", () => {
