@@ -2795,6 +2795,22 @@
         const reportHtml = await buildServerPrintHtml();
         const c = state.checklist;
         const filenameBase = `${c.restaurant}_${c.station}_${c.shiftType}_${getTodayDateStr()}`;
+        let okCount = 0;
+        let issueCount = 0;
+        const issues = [];
+        (c.steps || []).forEach((s, idx) => {
+          const w = state.walk.items?.[idx];
+          if (w?.status === "ok") okCount += 1;
+          else if (w?.status === "issue") {
+            issueCount += 1;
+            issues.push({
+              num: s.num || String(idx + 1).padStart(2, "0"),
+              title: s.title || "",
+              note: (w.note || "").trim(),
+              temp: s.needsTemp && w.temp ? String(w.temp) : "",
+            });
+          }
+        });
         const res = await fetch(REPORT_DISPATCH_URL, {
           method: "POST",
           headers: {
@@ -2807,6 +2823,10 @@
             shiftType: c.shiftType,
             inspector: inspectorName,
             completedAt: state.walk.completedAt,
+            okCount,
+            issueCount,
+            totalSteps: (c.steps || []).length,
+            issues,
             summaryText: buildFullReportMessage(),
             reportHtml,
             filenameBase,
