@@ -1896,12 +1896,18 @@
         </div>`;
 
     const drawerHtml = isIssueScreen
-      ? `<div class="issue-drawer" style="text-align:center;">
-          ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" style="margin:0 auto 10px;" alt="Issue Photo" />` : ""}
-          <label class="btn btn-dark">
-            📷 ${escapeHtml(w.issuePhoto ? t("btnRetakeIssuePhoto") : t("btnTakeIssuePhoto"))}
-            <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
+      ? `<div class="issue-drawer" style="text-align:left;">
+          <label style="display:block;font-size:12px;font-weight:800;color:#991b1b;margin-bottom:6px;">
+            ${escapeHtml(t("lblIssueNote"))} <span style="color:#dc2626;">*</span>
           </label>
+          <textarea rows="2" class="walk-issue-note" data-issue-note="${idx}" placeholder="${escapeHtml(t("phIssueNote"))}" style="width:100%;margin-bottom:10px;border:1.5px solid #fca5a5;border-radius:10px;padding:8px 10px;font-size:13.5px;background:#fff;">${escapeHtml(w.note || "")}</textarea>
+          <div style="text-align:center;">
+            ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="evidence-preview" style="margin:0 auto 10px;" alt="Issue Photo" />` : ""}
+            <label class="btn btn-dark">
+              📷 ${escapeHtml(w.issuePhoto ? t("btnRetakeIssuePhoto") : t("btnTakeIssuePhoto"))}
+              <input type="file" accept="image/*" capture="environment" class="hidden walk-cam-input" data-idx="${idx}" />
+            </label>
+          </div>
         </div>`
       : `<div class="walk-photo-hint" style="cursor:default;">
           <span>📷</span>
@@ -1985,7 +1991,28 @@
       renderWalkCards();
     });
 
+    const validateAllIssueNotes = () => {
+      const missingIdx = state.checklist.steps.findIndex((_, i) => {
+        const item = state.walk.items[i];
+        return item?.status === "issue" && !(item.note || "").trim();
+      });
+      if (missingIdx >= 0) {
+        state.walkStepIdx = missingIdx;
+        renderWalkCards();
+        setTimeout(() => container.querySelector(".walk-issue-note")?.focus(), 20);
+        showToast(t("msgNeedIssueNote"), true);
+        return false;
+      }
+      return true;
+    };
+
     $("#btnWalkNext")?.addEventListener("click", () => {
+      const curItem = state.walk.items[state.walkStepIdx];
+      if (curItem?.status === "issue" && !(curItem.note || "").trim()) {
+        container.querySelector(".walk-issue-note")?.focus();
+        showToast(t("msgNeedIssueNote"), true);
+        return;
+      }
       if (state.walkStepIdx < total - 1) state.walkStepIdx += 1;
       renderWalkCards();
     });
@@ -1993,8 +2020,19 @@
     $("#btnWalkFinish")?.addEventListener("click", () => {
       const doneCount = state.checklist.steps.filter((_, i) => state.walk.items[i]?.status).length;
       if (doneCount < total) return;
+      if (!validateAllIssueNotes()) return;
       state.walkStepIdx = total;
       renderWalkCards();
+    });
+
+    container.querySelectorAll(".walk-issue-note").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        const i = Number(ta.dataset.issueNote);
+        const cur = state.walk.items[i] || { status: "issue", temp: "", note: "", issuePhoto: "" };
+        cur.note = ta.value;
+        state.walk.items[i] = cur;
+        persistActive();
+      });
     });
 
     $("#btnWalkBackSteps")?.addEventListener("click", () => {
@@ -2082,6 +2120,7 @@
           includeWalk && w.status === "issue"
             ? `<div class="a4-issue-box">
                 <div class="a4-issue-badge">${escapeHtml(lbl.badgeNotDoneWord)}</div>
+                ${w.note ? `<div style="font-size:8px;color:#991b1b;font-weight:700;margin-top:3px;">${escapeHtml(w.note)}</div>` : ""}
                 ${w.issuePhoto ? `<img src="${w.issuePhoto}" class="a4-issue-photo" alt="Issue Photo" />` : ""}
               </div>`
             : "";
